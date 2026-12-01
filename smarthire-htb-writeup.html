@@ -166,7 +166,14 @@ pre{max-width:100%}
 .draft-content pre.term{position:relative}
 .draft-content pre.term code .p{color:#e74c3c;font-weight:700}
 .draft-content pre.term code .c{color:#5a5a5a}
-</style>
+
+    pre{scrollbar-width:thin;scrollbar-color:#7b241c #0d0d0d}
+    pre::-webkit-scrollbar{height:8px;width:8px}
+    pre::-webkit-scrollbar-track{background:#0d0d0d}
+    pre::-webkit-scrollbar-thumb{background:#7b241c;border-radius:4px}
+    pre::-webkit-scrollbar-thumb:hover{background:#e74c3c}
+    pre::-webkit-scrollbar-corner{background:#0d0d0d}
+  </style>
   <style>/* ============================================================
    Svfear portfolio — article pages
    Brings the write-up pages into the main site's palette so a
