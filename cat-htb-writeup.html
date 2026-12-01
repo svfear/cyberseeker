@@ -1373,7 +1373,7 @@ p a,li a,td a{overflow-wrap:anywhere;word-break:break-word}
 <h3>Cracking Hashes &amp; Accessing rosa</h3>
 <p>Extracting the username:hash pairs from the dumped users table and cracking the MD5 hashes (-m 0) with hashcat recovers the password for rosa:</p>
 <pre class="term"><code><span class="p">$</span> hashcat loot/hashes_sqli /usr/share/wordlists/rockyou.txt -m 0 --username
-<span class="c"># Cracked: rosa -&gt; ################</span></code></pre>
+<span class="c"># Cracked: rosa -&gt; soyunaprincesa----</span></code></pre>
 <p>(Note: Submitting a stored XSS payload in a cat contest entry with a callback listener can also capture a session cookie when an admin reviews entries, though dumping and cracking credentials from the SQLite database provides a direct path to user access.) Testing rosa's recovered password against SSH succeeds, granting shell access and the user flag:</p>
 <pre class="term"><code><span class="p">$</span> ssh rosa@cat.htb
 <span class="p">$</span> cat ~/user.txt
