@@ -13,6 +13,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://svfear.github.io/cyberseeker/administrator-htb-writeup.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://svfear.github.io/cyberseeker/smarthire-htb-writeup.html</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
