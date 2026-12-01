@@ -69,8 +69,22 @@
             border-radius: 0 8px 8px 0;
         }
     </style>
+  <!-- Article theme: matches the main site palette -->
+  <link rel="stylesheet" href="article.css">
+  <!-- Interaction layer: command palette, filters, progress, reveals -->
+  <link rel="stylesheet" href="ui.css">
+  <script src="ui.js" defer></script>
 </head>
 <body>
+<div class="site-bar">
+  <a class="site-bar-logo" href="index.html" aria-label="Ahmed Mahmoud, home">AM<span>//</span>PENTEST</a>
+  <div class="site-bar-links">
+    <span class="site-bar-read"></span>
+    <a href="writeups.html">All write-ups</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+</div>
+
 
     <h1>HTB Footprinting Lab - Hard</h1>
     <p style="text-align: center; color: #8b949e;">A comprehensive write-up detailing the exploitation path from SNMP enumeration to Database access.</p>
@@ -147,3 +161,4 @@
 
 </body>
 </html>
+
