@@ -110,8 +110,22 @@
     footer{margin-top:26px;color:var(--muted);font-size:13px;}
     .tag{display:inline-block;background:rgba(42,168,118,0.12);color:var(--muted);padding:6px 8px;border-radius:8px;margin-right:8px;font-size:12px;}
   </style>
+  <!-- Article theme: matches the main site palette -->
+  <link rel="stylesheet" href="article.css">
+  <!-- Interaction layer: command palette, filters, progress, reveals -->
+  <link rel="stylesheet" href="ui.css">
+  <script src="ui.js" defer></script>
 </head>
 <body>
+<div class="site-bar">
+  <a class="site-bar-logo" href="index.html" aria-label="Ahmed Mahmoud, home">AM<span>//</span>PENTEST</a>
+  <div class="site-bar-links">
+    <span class="site-bar-read"></span>
+    <a href="writeups.html">All write-ups</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+</div>
+
   <div class="container">
     <header>
       <div class="logo">day-0</div>
@@ -311,3 +325,4 @@ get task.txt</code></pre>
   </div>
 </body>
 </html>
+
