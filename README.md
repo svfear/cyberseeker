@@ -1,0 +1,46 @@
+# cyberseeker
+
+Personal portfolio and write-up site for **Ahmed Mahmoud (svfear)** — Jr Penetration Tester / Jr Offensive Security Engineer.
+
+Live: https://svfear.github.io/cyberseeker/
+
+## What is here
+
+| Path | What it is |
+| --- | --- |
+| `index.html` | Portfolio: hero, about, experience, projects, HTB rank, capabilities, write-up highlights, colophon, contact |
+| `writeups.html` | Write-up index with live search, category and tag filters |
+| `web-pen-methedology.html` | Web application penetration testing methodology |
+| `htb-footprinting-lab-hard.html` | HTB Academy footprinting lab (hard) |
+| `htb-footprinting-lab-medium.html` | HTB Academy footprinting lab (medium) |
+| `information-gathering-web-skill-assessment.html` | HTB Academy information gathering skills assessment |
+| `cowboyhacker.html` | TryHackMe CowBoyHacker walkthrough |
+| `fowsniff.html` | TryHackMe FowSniff walkthrough |
+| `learn-cybersec.html` | Getting-started guide for beginners |
+| `ui.css`, `ui.js` | Shared interaction layer: command palette, scroll progress, section spy, reveals, counters, write-up filters, reading time |
+| `article.css` | Shared article theme so write-up pages match the main site |
+| `assets/`, `assets2/` | Screenshots used by the write-ups |
+| `resume.pdf` | CV |
+
+## How it is built
+
+Hand-written HTML, CSS and vanilla JavaScript. No framework, no build step, no package manager, no trackers.
+
+- `ui.js` is a single ~24 KB file. It builds the command palette (Ctrl/Cmd+K or `/`) from the page itself, so every page gets search without a second copy of the index.
+- Motion respects `prefers-reduced-motion`. Content is visible without JavaScript: the script only adds classes.
+- Keyboard: skip link, focus-visible outlines, arrow keys and Enter in the palette, `/` to search.
+
+## Running locally
+
+Open `index.html` in a browser, or serve the folder:
+
+```
+python3 -m http.server 8000
+```
+
+## Contact
+
+- Email: ahmedmahmou5577@gmail.com
+- GitHub: https://github.com/svfear
+- HTB: https://profile.hackthebox.com/profile/019c50c2-1b66-726c-9c02-517ea6343702
+- LinkedIn: https://www.linkedin.com/in/ahmed-mahmoud-svfear4036742bb
