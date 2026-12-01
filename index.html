@@ -582,33 +582,28 @@
     /* ── POSTS ── */
     #posts { background: var(--bg2); }
 
-    .posts-list { list-style: none; }
-    .post-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 1.1rem 0;
-      border-bottom: 1px solid var(--border);
-      text-decoration: none;
-      color: var(--gray-lite);
-      transition: color 0.2s, padding-left 0.3s;
-      font-size: 0.92rem;
-    }
-    .post-item:hover { color: var(--white); padding-left: 0.75rem; }
-    .post-item:hover .post-arrow { color: var(--red-lite); }
+    .wu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; list-style: none; }
+    .wu-wide { grid-column: 1 / -1; }
+    .wu-card { display: flex; flex-direction: column; height: 100%; padding: 1.5rem; background: var(--bg3); border: 1px solid var(--border); text-decoration: none; color: var(--gray-lite); transition: border-color .25s, transform .25s; }
+    .wu-card:hover { border-color: var(--red-dim); transform: translateY(-3px); color: var(--white); }
+    .wu-meta { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.8rem; }
+    .wu-cat { color: var(--red-lite); white-space: nowrap; }
+    .wu-level { color: var(--gray); }
+    .wu-title { font-family: var(--head); font-size: 1.3rem; font-weight: 700; color: var(--white); line-height: 1.25; margin-bottom: 0.6rem; }
+    .wu-sum { font-size: 0.88rem; line-height: 1.65; margin-bottom: 1rem; }
+    .wu-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; padding-top: 0.5rem; }
+    .wu-tag { font-family: var(--mono); font-size: 0.68rem; color: var(--gray); border: 1px solid var(--border); padding: 0.15rem 0.5rem; }
+    .wu-read { font-family: var(--mono); font-size: 0.78rem; color: var(--red-lite); margin-top: 1rem; }
+    .wu-wide .wu-title { font-size: 1.5rem; }
+    .wu-wide .wu-sum { max-width: 720px; }
+    .wu-more { display: flex; justify-content: center; margin-top: 2.5rem; }
 
-    .post-main { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
-    .post-kind {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      letter-spacing: 1px;
-      color: var(--red-lite);
-      text-transform: uppercase;
-      min-width: 6.5rem;
+    @media (max-width: 960px) {
+      .wu-grid { grid-template-columns: repeat(2, 1fr); }
     }
-    .post-title { font-weight: 400; }
-    .post-arrow { font-family: var(--mono); color: var(--gray); transition: color 0.2s; }
+    @media (max-width: 600px) {
+      .wu-grid { grid-template-columns: 1fr; }
+    }
 
     /* ── CONTACT ── */
     #contact { background: var(--bg); text-align: center; }
@@ -703,7 +698,6 @@
       .exp-meta { display: flex; gap: 1rem; flex-wrap: wrap; align-items: baseline; }
       .exp-date { margin-bottom: 0; }
       footer { flex-direction: column; text-align: center; padding: 1.5rem 6%; }
-      .post-kind { min-width: 0; }
     }
 
     @media (max-width: 480px) {
@@ -1047,71 +1041,74 @@
     <section id="posts" aria-labelledby="posts-title">
       <p class="section-tag">Writing</p>
       <h2 class="section-title" id="posts-title">Write-ups</h2>
-      <ul class="posts-list">
-        <li>
-          <a href="web-pen-methedology.html" class="post-item">
-            <span class="post-main">
-              <span class="post-kind">Methodology</span>
-              <span class="post-title">Web Penetration Testing Methodology</span>
-            </span>
-            <span class="post-arrow" aria-hidden="true">&rarr;</span>
+      <ul class="wu-grid">
+        <li class="wu-wide">
+          <a class="wu-card" href="web-pen-methedology.html">
+            <div class="wu-meta"><span class="wu-cat">Methodology</span><span class="wu-level">Personal workflow</span></div>
+            <h3 class="wu-title">Web Penetration Testing Methodology</h3>
+            <p class="wu-sum">A step-by-step web recon and testing workflow: subdomains, ports, live hosts, directories, Nuclei, URLs, JS analysis and parameter discovery.</p>
+            <div class="wu-tags"><span class="wu-tag">recon</span><span class="wu-tag">subfinder</span><span class="wu-tag">nuclei</span><span class="wu-tag">arjun</span></div>
+            <span class="wu-read">Read write-up &rarr;</span>
           </a>
         </li>
         <li>
-          <a href="htb-footprinting-lab-hard.html" class="post-item">
-            <span class="post-main">
-              <span class="post-kind">HTB Academy</span>
-              <span class="post-title">Footprinting Lab (Hard): SNMP Enumeration to Database Access</span>
-            </span>
-            <span class="post-arrow" aria-hidden="true">&rarr;</span>
+          <a class="wu-card" href="htb-footprinting-lab-hard.html">
+            <div class="wu-meta"><span class="wu-cat">HTB Academy</span><span class="wu-level">Hack The Box · Hard</span></div>
+            <h3 class="wu-title">Footprinting Lab (Hard): SNMP Enumeration to Database Access</h3>
+            <p class="wu-sum">Exploitation path from SNMP enumeration through IMAP to SSH access and database enumeration.</p>
+            <div class="wu-tags"><span class="wu-tag">snmp</span><span class="wu-tag">imap</span><span class="wu-tag">ssh</span><span class="wu-tag">mysql</span></div>
+            <span class="wu-read">Read write-up &rarr;</span>
           </a>
         </li>
         <li>
-          <a href="htb-footprinting-lab-medium.html" class="post-item">
-            <span class="post-main">
-              <span class="post-kind">HTB Academy</span>
-              <span class="post-title">Footprinting Lab (Medium): NFS Share to Database Compromise</span>
-            </span>
-            <span class="post-arrow" aria-hidden="true">&rarr;</span>
+          <a class="wu-card" href="htb-footprinting-lab-medium.html">
+            <div class="wu-meta"><span class="wu-cat">HTB Academy</span><span class="wu-level">Hack The Box · Medium</span></div>
+            <h3 class="wu-title">Footprinting Lab (Medium): NFS Share to Database Compromise</h3>
+            <p class="wu-sum">An exposed NFS share leaks credentials, leading to SMB lateral movement, GUI access and database pillage.</p>
+            <div class="wu-tags"><span class="wu-tag">nfs</span><span class="wu-tag">smb</span><span class="wu-tag">rdp</span><span class="wu-tag">database</span></div>
+            <span class="wu-read">Read write-up &rarr;</span>
           </a>
         </li>
         <li>
-          <a href="information-gathering-web-skill-assessment.html" class="post-item">
-            <span class="post-main">
-              <span class="post-kind">HTB Academy</span>
-              <span class="post-title">Information Gathering (Web Edition) Skills Assessment</span>
-            </span>
-            <span class="post-arrow" aria-hidden="true">&rarr;</span>
+          <a class="wu-card" href="information-gathering-web-skill-assessment.html">
+            <div class="wu-meta"><span class="wu-cat">HTB Academy</span><span class="wu-level">Hack The Box · Skills assessment</span></div>
+            <h3 class="wu-title">Information Gathering (Web Edition) Skills Assessment</h3>
+            <p class="wu-sum">Scoping, WHOIS, technology fingerprinting, vhost discovery and automated crawling on a web target.</p>
+            <div class="wu-tags"><span class="wu-tag">whois</span><span class="wu-tag">fingerprinting</span><span class="wu-tag">vhost</span><span class="wu-tag">crawling</span></div>
+            <span class="wu-read">Read write-up &rarr;</span>
           </a>
         </li>
         <li>
-          <a href="cowboyhacker.html" class="post-item">
-            <span class="post-main">
-              <span class="post-kind">CTF</span>
-              <span class="post-title">CowBoyHacker (Easy)</span>
-            </span>
-            <span class="post-arrow" aria-hidden="true">&rarr;</span>
+          <a class="wu-card" href="cowboyhacker.html">
+            <div class="wu-meta"><span class="wu-cat">CTF</span><span class="wu-level">TryHackMe · Easy</span></div>
+            <h3 class="wu-title">CowBoyHacker</h3>
+            <p class="wu-sum">Full box walkthrough: Nmap, anonymous FTP enumeration, Hydra SSH brute force, then privilege escalation to root.</p>
+            <div class="wu-tags"><span class="wu-tag">nmap</span><span class="wu-tag">ftp</span><span class="wu-tag">hydra</span><span class="wu-tag">ssh</span><span class="wu-tag">privesc</span></div>
+            <span class="wu-read">Read write-up &rarr;</span>
           </a>
         </li>
         <li>
-          <a href="fowsniff.html" class="post-item">
-            <span class="post-main">
-              <span class="post-kind">CTF</span>
-              <span class="post-title">FowSniff (Easy)</span>
-            </span>
-            <span class="post-arrow" aria-hidden="true">&rarr;</span>
+          <a class="wu-card" href="fowsniff.html">
+            <div class="wu-meta"><span class="wu-cat">CTF</span><span class="wu-level">TryHackMe · Easy</span></div>
+            <h3 class="wu-title">FowSniff</h3>
+            <p class="wu-sum">Recon to root: a leaked credential dump on GitHub, POP3 mailbox access, SSH login and privilege escalation.</p>
+            <div class="wu-tags"><span class="wu-tag">nmap</span><span class="wu-tag">osint</span><span class="wu-tag">pop3</span><span class="wu-tag">ssh</span><span class="wu-tag">privesc</span></div>
+            <span class="wu-read">Read write-up &rarr;</span>
           </a>
         </li>
         <li>
-          <a href="learn-cybersec.html" class="post-item">
-            <span class="post-main">
-              <span class="post-kind">Guide</span>
-              <span class="post-title">Learn Cybersecurity: A Getting Started Guide</span>
-            </span>
-            <span class="post-arrow" aria-hidden="true">&rarr;</span>
+          <a class="wu-card" href="learn-cybersec.html">
+            <div class="wu-meta"><span class="wu-cat">Guide</span><span class="wu-level">Article</span></div>
+            <h3 class="wu-title">Learn Cybersecurity: A Getting Started Guide</h3>
+            <p class="wu-sum">Advice for beginners on building foundations, choosing a specialization and staying consistent.</p>
+            <div class="wu-tags"><span class="wu-tag">beginners</span><span class="wu-tag">learning</span></div>
+            <span class="wu-read">Read write-up &rarr;</span>
           </a>
         </li>
       </ul>
+      <div class="wu-more">
+        <a href="writeups.html" class="btn btn-outline">View all write-ups</a>
+      </div>
     </section>
 
     <!-- CONTACT -->
