@@ -737,6 +737,9 @@
     .wu-count { font-family: var(--mono); font-size: 0.75rem; color: var(--gray); margin-bottom: 1rem; }
     @media (max-width: 768px) { #writeups { padding-left: 6%; padding-right: 6%; } }
   </style>
+  <!-- Interaction layer: command palette, filters, progress, reveals -->
+  <link rel="stylesheet" href="ui.css">
+  <script src="ui.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -747,9 +750,11 @@
       <li><a href="index.html#about">About</a></li>
       <li><a href="index.html#experience">Experience</a></li>
       <li><a href="index.html#projects">Projects</a></li>
-      <li><a href="index.html#skills">Skills</a></li>
+      <li><a href="index.html#htb">HTB</a></li>
+      <li><a href="index.html#skills">Capabilities</a></li>
       <li><a href="writeups.html">Write-ups</a></li>
       <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="resume.pdf" target="_blank" rel="noopener">CV</a></li>
     </ul>
   </nav>
   <main id="main">
@@ -827,14 +832,45 @@
     </section>
   </main>
   <footer>
-    <span class="footer-copy">&copy; 2026 Ahmed Mahmoud</span>
-    <div class="footer-links" role="navigation" aria-label="Footer">
-      <a href="https://profile.hackthebox.com/profile/019c50c2-1b66-726c-9c02-517ea6343702" target="_blank" rel="noopener">HTB</a>
+  <div class="foot-grid">
+    <div class="foot-col">
+      <div class="foot-brand">AM//PENTEST</div>
+      <p class="foot-note">Jr Penetration Tester &middot; Jr Offensive Security Engineer<br>Alexandria, Egypt &middot; remote and relocation</p>
+    </div>
+    <div class="foot-col">
+      <div class="foot-head">Portfolio</div>
+      <a href="index.html#about">About</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#htb">Hack The Box</a>
+      <a href="index.html#skills">Capabilities</a>
+      <a href="index.html#colophon">Colophon</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <div class="foot-col">
+      <div class="foot-head">Write-ups</div>
+      <a href="writeups.html">All write-ups</a>
+      <a href="web-pen-methedology.html">Web pentest methodology</a>
+      <a href="htb-footprinting-lab-hard.html">Footprinting lab (hard)</a>
+      <a href="htb-footprinting-lab-medium.html">Footprinting lab (medium)</a>
+      <a href="information-gathering-web-skill-assessment.html">Information gathering</a>
+      <a href="cowboyhacker.html">CowBoyHacker</a>
+      <a href="fowsniff.html">FowSniff</a>
+    </div>
+    <div class="foot-col">
+      <div class="foot-head">Elsewhere</div>
       <a href="https://github.com/svfear" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://profile.hackthebox.com/profile/019c50c2-1b66-726c-9c02-517ea6343702" target="_blank" rel="noopener">Hack The Box</a>
       <a href="https://www.linkedin.com/in/ahmed-mahmoud-svfear4036742bb" target="_blank" rel="noopener">LinkedIn</a>
       <a href="mailto:ahmedmahmou5577@gmail.com">Email</a>
+      <a href="resume.pdf" target="_blank" rel="noopener">CV (PDF)</a>
     </div>
-  </footer>
+  </div>
+  <div class="foot-bottom">
+    <span>&copy; 2026 Ahmed Mahmoud</span>
+    <span>Hand-built static site &middot; no frameworks</span>
+  </div>
+</footer>
   <script>
     (function () {
       var toggle = document.querySelector('.nav-toggle');
@@ -844,21 +880,8 @@
         toggle.setAttribute('aria-expanded', String(open));
         links.classList.toggle('open', open);
       });
-      var chips = document.querySelectorAll('.wu-chip');
-      var items = document.querySelectorAll('#wu-grid li');
-      var count = document.getElementById('wu-count');
-      function apply(f) {
-        var n = 0;
-        items.forEach(function (li) {
-          var show = f === 'All' || li.dataset.cat === f;
-          li.hidden = !show; if (show) n++;
-        });
-        chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.filter === f)); });
-        count.textContent = n + (n === 1 ? ' write-up' : ' write-ups');
-      }
-      chips.forEach(function (c) { c.addEventListener('click', function () { apply(c.dataset.filter); }); });
-      apply('All');
     })();
   </script>
 </body>
 </html>
+
