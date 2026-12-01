@@ -1,6 +1,6 @@
 # cyberseeker
 
-Personal portfolio and write-up site for **Ahmed Mahmoud (svfear)** — Jr Penetration Tester / Jr Offensive Security Engineer.
+Personal portfolio and write-up site for **Ahmed Mahmoud (svfear)** — Offensive Security Engineer.
 
 Live: https://svfear.github.io/cyberseeker/
 

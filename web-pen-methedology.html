@@ -101,10 +101,22 @@ hr {
   <!-- Interaction layer: command palette, filters, progress, reveals -->
   <link rel="stylesheet" href="ui.css">
   <script src="ui.js" defer></script>
+
+<!-- ===== SVFEAR REBRAND PREVIEW LAYER ===== -->
+<style id="svfear-brand">
+.nav-logo,.site-bar-logo,.foot-brand{display:inline-flex;align-items:center;gap:.6rem;letter-spacing:.16em;font-weight:700}
+.sv-mark{width:1.5em;height:1.5em;color:var(--red-lite,#e74c3c);flex:none;filter:drop-shadow(0 0 6px #c0392b66)}
+.nav-logo .sv-word,.site-bar-logo .sv-word,.foot-brand .sv-word{color:#f0f0f0 !important;font-weight:700}
+.nav-icons{display:flex;gap:.9rem;align-items:center;list-style:none}
+.nav-icons a{display:inline-flex;color:#bbb}.nav-icons a:hover{color:var(--red-lite,#e74c3c)}
+.nav-icons svg{width:18px;height:18px;fill:currentColor}
+.nav-links .nav-icons-li{display:flex;align-items:center;gap:.9rem;margin-left:.4rem}
+.nav-links .nav-icons-li a{display:inline-flex;color:#bbb;padding:0}.nav-links .nav-icons-li svg{width:18px;height:18px;fill:currentColor}
+</style>
 </head>
 <body>
 <div class="site-bar">
-  <a class="site-bar-logo" href="index.html" aria-label="Ahmed Mahmoud, home">AM<span>//</span>PENTEST</a>
+  <a class="site-bar-logo" href="index.html" aria-label="Ahmed Mahmoud, home"><svg class="sv-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M29 5H11L4 13h19l-6 7H3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter"/><path d="M13 27h16l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" opacity=".65"/></svg><b class="sv-word">SVFEAR</b></a>
   <div class="site-bar-links">
     <span class="site-bar-read"></span>
     <a href="writeups.html">All write-ups</a>

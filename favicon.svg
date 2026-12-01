@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ahmed Mahmoud">
-  <rect width="64" height="64" rx="10" fill="#0a0a0a"/>
-  <rect x="1.75" y="1.75" width="60.5" height="60.5" rx="8.5" fill="none" stroke="#2a2a2a" stroke-width="1.5"/>
-  <path d="M12 52 L32 12 L52 52" fill="none" stroke="#e74c3c" stroke-width="8" stroke-linejoin="miter" stroke-linecap="butt"/>
-  <path d="M19.6 38 L44.4 38" fill="none" stroke="#e74c3c" stroke-width="8"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SVFEAR"><rect width="64" height="64" rx="12" fill="#0a0a0a"/><rect x="1.5" y="1.5" width="61" height="61" rx="10.5" fill="none" stroke="#2a2a2a" stroke-width="1.5"/><g transform="translate(10 10) scale(1.4375)"><path d="M29 5H11L4 13h19l-6 7H3" fill="none" stroke="#e74c3c" stroke-width="3.4" stroke-linejoin="miter"/><path d="M13 27h16l-5-5" fill="none" stroke="#e74c3c" stroke-width="3" stroke-linejoin="miter" opacity=".65"/></g></svg>

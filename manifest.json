@@ -1,5 +1,8 @@
 {
-  "name": "Svfear's Cybersecurity Blog",
+  "name": "SVFEAR | Ahmed Mahmoud",
+  "short_name": "SVFEAR",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
   "icons": [
     {
       "src": "cyber-security.png",

@@ -9,13 +9,13 @@
   <meta property="og:title" content="Administrator: Hack The Box Medium Windows Write-up by Svfear"/>
   <meta property="og:description" content="Hack The Box Administrator (Medium, Windows AD): full write-up from a supplied low-privilege account to full domain compromise. Solved 16 Apr 2025, machine rank #6491, 845 XP. Flags and recovered passwords are redacted."/>
   <meta property="og:type" content="article"/>
-  <meta property="og:image" content="https://svfear.github.io/cyberseeker/og-image.png"/>
+  <meta property="og:image" content="https://svfear.github.io/cyberseeker/og-image-svfear.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
   <meta name="twitter:card" content="summary_large_image"/>
   <meta name="twitter:title" content="Administrator: Hack The Box Medium Windows Write-up by Svfear"/>
   <meta name="twitter:description" content="Hack The Box Administrator (Medium, Windows AD): full write-up from a supplied low-privilege account to full domain compromise. Solved 16 Apr 2025, machine rank #6491, 845 XP. Flags and recovered passwords are redacted."/>
-  <meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-image.png"/>
+  <meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-image-svfear.png"/>
   <meta name="theme-color" content="#0a0a0a"/>
   <meta property="article:author" content="Ahmed Mahmoud"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Administrator: Hack The Box Medium Windows Write-up","description":"Hack The Box Administrator (Medium, Windows AD): full write-up. Solved 16 Apr 2025, machine rank #6491, 845 XP. Flags are redacted.","author":{"@type":"Person","name":"Ahmed Mahmoud","alternateName":"Svfear","url":"https://svfear.github.io/cyberseeker/"},"mainEntityOfPage":"https://svfear.github.io/cyberseeker/administrator-htb-writeup.html","about":{"@type":"Thing","name":"Hack The Box Administrator (Medium Windows)"}}</script>
@@ -1139,10 +1139,22 @@ p a,li a,td a{overflow-wrap:anywhere;word-break:break-word}
 .diagram{background:var(--code-bg);border:1px solid #2a2a2a;border-left:3px solid #e74c3c;border-radius:10px;padding:16px 18px;font:13px/1.6 'Share Tech Mono',ui-monospace,monospace;color:#d6d6d6;overflow:auto;max-width:100%}
 .diagram .dl{color:#e74c3c}
 </style>
+
+<!-- ===== SVFEAR REBRAND PREVIEW LAYER ===== -->
+<style id="svfear-brand">
+.nav-logo,.site-bar-logo,.foot-brand{display:inline-flex;align-items:center;gap:.6rem;letter-spacing:.16em;font-weight:700}
+.sv-mark{width:1.5em;height:1.5em;color:var(--red-lite,#e74c3c);flex:none;filter:drop-shadow(0 0 6px #c0392b66)}
+.nav-logo .sv-word,.site-bar-logo .sv-word,.foot-brand .sv-word{color:#f0f0f0 !important;font-weight:700}
+.nav-icons{display:flex;gap:.9rem;align-items:center;list-style:none}
+.nav-icons a{display:inline-flex;color:#bbb}.nav-icons a:hover{color:var(--red-lite,#e74c3c)}
+.nav-icons svg{width:18px;height:18px;fill:currentColor}
+.nav-links .nav-icons-li{display:flex;align-items:center;gap:.9rem;margin-left:.4rem}
+.nav-links .nav-icons-li a{display:inline-flex;color:#bbb;padding:0}.nav-links .nav-icons-li svg{width:18px;height:18px;fill:currentColor}
+</style>
 </head>
 <body>
 <div class="site-bar">
-  <a class="site-bar-logo" href="index.html" aria-label="Ahmed Mahmoud, home">AM<span>//</span>PENTEST</a>
+  <a class="site-bar-logo" href="index.html" aria-label="Ahmed Mahmoud, home"><svg class="sv-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M29 5H11L4 13h19l-6 7H3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter"/><path d="M13 27h16l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" opacity=".65"/></svg><b class="sv-word">SVFEAR</b></a>
   <div class="site-bar-links">
     <span class="site-bar-read"></span>
     <a href="writeups.html">All write-ups</a>
