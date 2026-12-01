@@ -33,14 +33,6 @@ Hand-written HTML, CSS and vanilla JavaScript. No framework, no build step, no p
 - Motion respects `prefers-reduced-motion`. Content is visible without JavaScript: the script only adds classes.
 - Keyboard: skip link, focus-visible outlines, arrow keys and Enter in the palette, `/` to search.
 
-## Running locally
-
-Open `index.html` in a browser, or serve the folder:
-
-```
-python3 -m http.server 8000
-```
-
 ## Contact
 
 - Email: ahmedmahmou5577@gmail.com
