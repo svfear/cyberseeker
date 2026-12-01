@@ -3,12 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ahmed Mahmoud, junior penetration tester and bug bounty hunter in Alexandria, Egypt. Web application, network and Active Directory testing. HTB Master, CPTS path completed.">
+  <title>Ahmed Mahmoud (svfear) | Junior Penetration Tester</title>
+  <meta name="description" content="Ahmed Mahmoud (svfear) is a junior penetration tester and bug bounty hunter in Alexandria, Egypt. Web application, network and Active Directory testing. HTB Master, CPTS path completed.">
+  <meta name="author" content="Ahmed Mahmoud">
   <meta name="theme-color" content="#0a0a0a">
+  <link rel="canonical" href="https://svfear.github.io/cyberseeker/">
+
+  <!-- Link preview (Open Graph) -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ahmed Mahmoud">
+  <meta property="og:url" content="https://svfear.github.io/cyberseeker/">
   <meta property="og:title" content="Ahmed Mahmoud | Junior Penetration Tester">
   <meta property="og:description" content="Web, network and Active Directory testing. HTB Master, bug bounty since 2019, CPTS path completed.">
-  <title>Ahmed Mahmoud | Junior Penetration Tester</title>
+  <meta property="og:image" content="https://svfear.github.io/cyberseeker/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ahmed Mahmoud, junior penetration tester in Alexandria, Egypt">
+
+  <!-- Link preview (Twitter / X) -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ahmed Mahmoud | Junior Penetration Tester">
+  <meta name="twitter:description" content="Web, network and Active Directory testing. HTB Master, bug bounty since 2019, CPTS path completed.">
+  <meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-image.png">
+  <meta name="twitter:image:alt" content="Ahmed Mahmoud, junior penetration tester in Alexandria, Egypt">
+
+  <!-- Icons -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -610,6 +634,7 @@
     .contact-inner { max-width: 640px; margin: 0 auto; }
     .contact-inner .section-tag { justify-content: center; }
     .contact-inner .section-tag::before { display: none; }
+    .contact-actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
 
     .contact-desc { color: var(--gray-lite); font-size: 0.95rem; margin-bottom: 1rem; }
     .contact-avail {
@@ -668,6 +693,11 @@
     .footer-links a { text-decoration: none; transition: color 0.2s; }
     .footer-links a:hover { color: var(--red-lite); }
 
+    /* Nav: keeps the extra CV link on one line between the tablet and mobile breakpoints */
+    @media (max-width: 1040px) and (min-width: 769px) {
+      .nav-links { gap: 1rem; }
+    }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
       .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
@@ -713,6 +743,36 @@
       }
     }
   </style>
+  <!-- Search engines: who this site belongs to -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ahmed Mahmoud",
+    "alternateName": "svfear",
+    "url": "https://svfear.github.io/cyberseeker/",
+    "image": "https://svfear.github.io/cyberseeker/1715028775217.jpg",
+    "jobTitle": "Junior Penetration Tester",
+    "description": "Junior penetration tester and bug bounty hunter in Alexandria, Egypt, working on web application, network and Active Directory testing.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Alexandria",
+      "addressCountry": "EG"
+    },
+    "knowsAbout": [
+      "Penetration Testing",
+      "Web Application Security",
+      "Active Directory",
+      "Bug Bounty",
+      "Vulnerability Research"
+    ],
+    "sameAs": [
+      "https://github.com/svfear",
+      "https://www.linkedin.com/in/ahmed-mahmoud-svfear4036742bb",
+      "https://profile.hackthebox.com/profile/019c50c2-1b66-726c-9c02-517ea6343702"
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -728,6 +788,7 @@
       <li><a href="#skills">Skills</a></li>
       <li><a href="writeups.html">Write-ups</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li><a href="resume.pdf" target="_blank" rel="noopener">CV</a></li>
     </ul>
   </nav>
 
@@ -763,7 +824,8 @@
             </div>
           </div>
           <div class="hero-btns">
-            <a href="https://profile.hackthebox.com/profile/019c50c2-1b66-726c-9c02-517ea6343702" target="_blank" rel="noopener" class="btn btn-primary">Hack The Box Profile</a>
+            <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-primary">Download CV</a>
+            <a href="https://profile.hackthebox.com/profile/019c50c2-1b66-726c-9c02-517ea6343702" target="_blank" rel="noopener" class="btn btn-outline">Hack The Box Profile</a>
             <a href="https://github.com/svfear" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
             <a href="#contact" class="btn btn-outline">Contact</a>
           </div>
@@ -1126,8 +1188,12 @@
           <li><a href="https://github.com/svfear/NetProbe" target="_blank" rel="noopener" class="contact-link"><span class="dot" aria-hidden="true"></span>NetProbe</a></li>
           <li><a href="https://www.linkedin.com/in/ahmed-mahmoud-svfear4036742bb" target="_blank" rel="noopener" class="contact-link"><span class="dot" aria-hidden="true"></span>LinkedIn</a></li>
           <li><a href="mailto:ahmedmahmou5577@gmail.com" class="contact-link"><span class="dot" aria-hidden="true"></span>ahmedmahmou5577@gmail.com</a></li>
+          <li><a href="resume.pdf" target="_blank" rel="noopener" class="contact-link"><span class="dot" aria-hidden="true"></span>CV (PDF)</a></li>
         </ul>
-        <a href="mailto:ahmedmahmou5577@gmail.com" class="btn btn-primary">Send a Message</a>
+        <div class="contact-actions">
+          <a href="mailto:ahmedmahmou5577@gmail.com" class="btn btn-primary">Send a Message</a>
+          <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-outline">Download CV</a>
+        </div>
       </div>
     </section>
 
