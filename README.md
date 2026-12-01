@@ -14,6 +14,7 @@ Live: https://svfear.github.io/cyberseeker/
 | `htb-footprinting-lab-hard.html` | HTB Academy footprinting lab (hard) |
 | `htb-footprinting-lab-medium.html` | HTB Academy footprinting lab (medium) |
 | `information-gathering-web-skill-assessment.html` | HTB Academy information gathering skills assessment |
+| `smarthire-htb-writeup.html` | Hack The Box SmartHire (Medium, Linux) machine write-up |
 | `variatype-htb-writeup.html` | Hack The Box Variatype (Medium, Linux) machine write-up |
 | `eureka-htb-writeup.html` | Hack The Box Eureka (Hard, Linux) machine write-up |
 | `cowboyhacker.html` | TryHackMe CowBoyHacker walkthrough |
