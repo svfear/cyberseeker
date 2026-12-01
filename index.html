@@ -735,6 +735,99 @@
       .btn { padding: 0.65rem 1.2rem; }
     }
 
+
+    /* ── HTB RANK CARD ── */
+    #htb { background: var(--bg); }
+    .htb-card {
+      --cut: 28px;
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(240px, 340px) 1fr;
+      gap: 3rem;
+      align-items: center;
+      padding: 2.5rem 3rem;
+      background: linear-gradient(135deg, #1a1111 0%, var(--bg3) 45%, #120c0c 100%);
+      border: 1px solid var(--red-dim);
+      clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+      box-shadow: inset 0 0 80px rgba(192,57,43,0.12);
+    }
+    .htb-card::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+      background: linear-gradient(180deg, var(--red-lite), transparent);
+    }
+    .htb-emblem { position: relative; display: flex; flex-direction: column; align-items: center; }
+    .htb-emblem::before {
+      content: '';
+      position: absolute; top: 38%; left: 50%;
+      width: 120%; aspect-ratio: 1; transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(231,76,60,0.35) 0%, rgba(192,57,43,0.12) 38%, transparent 68%);
+      pointer-events: none;
+      animation: htb-pulse 4.5s ease-in-out infinite;
+    }
+    .htb-badge { position: relative; width: 100%; max-width: 320px; height: auto; display: block; filter: drop-shadow(0 0 18px rgba(231,76,60,0.45)); }
+    .htb-shimmer { animation: htb-sweep 5s ease-in-out infinite; }
+    .htb-spark { animation: htb-twinkle 3s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+    .htb-spark.b { animation-delay: 1.4s; }
+    .htb-rank-label {
+      position: relative;
+      margin-top: 0.4rem;
+      font-family: var(--head);
+      font-weight: 700;
+      font-size: 2.1rem;
+      letter-spacing: 0.5rem;
+      padding-left: 0.5rem;
+      color: var(--white);
+      text-shadow: 0 0 18px var(--red-glow), 0 0 4px rgba(231,76,60,0.6);
+    }
+    .htb-rank-label::before, .htb-rank-label::after {
+      content: ''; position: absolute; top: 50%; width: 26px; height: 2px; background: var(--red);
+    }
+    .htb-rank-label::before { right: 100%; margin-right: 0.6rem; }
+    .htb-rank-label::after { left: 100%; margin-left: 0.2rem; }
+    .htb-rank-sub { position: relative; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 3px; color: var(--gray); text-transform: uppercase; margin-top: 0.15rem; }
+    @keyframes htb-sweep {
+      0%, 15% { transform: translateX(-260px); }
+      60%, 100% { transform: translateX(260px); }
+    }
+    @keyframes htb-twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.7); } 50% { opacity: 1; transform: scale(1.2); } }
+    @keyframes htb-pulse { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+
+    .htb-info h3 { font-family: var(--head); font-size: 1.6rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .htb-info p { color: var(--gray-lite); font-size: 0.95rem; font-weight: 300; margin-bottom: 1.5rem; max-width: 52ch; }
+    .htb-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1.25rem; }
+    .htb-tile {
+      padding: 0.9rem 1rem;
+      background: rgba(0,0,0,0.35);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--red);
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+    }
+    .htb-tile-num { display: block; font-family: var(--head); font-size: 1.8rem; font-weight: 700; color: var(--red-lite); line-height: 1.1; }
+    .htb-tile-label { display: block; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 1.5px; color: var(--gray); text-transform: uppercase; margin-top: 0.25rem; }
+    .htb-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.75rem; }
+    .htb-chip {
+      font-family: var(--mono); font-size: 0.72rem; letter-spacing: 1px;
+      padding: 0.3rem 0.7rem; color: var(--gray-lite);
+      border: 1px solid var(--border); background: rgba(255,255,255,0.03);
+      clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    }
+    .htb-chip.hard { color: var(--red-lite); border-color: var(--red-dim); }
+    .htb-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+    @media (max-width: 900px) {
+      .htb-card { grid-template-columns: 1fr; gap: 2rem; padding: 2rem 1.5rem; --cut: 20px; text-align: center; }
+      .htb-info p { margin-left: auto; margin-right: auto; }
+      .htb-tiles { text-align: left; }
+      .htb-chips, .htb-actions { justify-content: center; }
+      .htb-badge { max-width: 280px; }
+    }
+    @media (max-width: 480px) {
+      .htb-tiles { grid-template-columns: 1fr; }
+      .htb-rank-label { font-size: 1.7rem; letter-spacing: 0.4rem; }
+      .htb-rank-label::before, .htb-rank-label::after { width: 14px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after {
@@ -785,6 +878,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#htb">HTB</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="writeups.html">Write-ups</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -815,8 +909,12 @@
               <span class="stat-label">HTB rank</span>
             </div>
             <div class="stat">
+              <span class="stat-num">18</span>
+              <span class="stat-label">Machines completed</span>
+            </div>
+            <div class="stat">
               <span class="stat-num">250+</span>
-              <span class="stat-label">HTB machines rooted</span>
+              <span class="stat-label">CPTS + CWES lab targets</span>
             </div>
             <div class="stat">
               <span class="stat-num">2019</span>
@@ -843,7 +941,7 @@
             I got into security in middle school through a web pentest course by Eng. Ebraheem Hegazy. I didn't know much at the time, I just wanted to understand how things break. From there I worked through Cybrary, Udemy, HackThisSite and CTF platforms, and eventually settled on Hack The Box.
           </p>
           <p>
-            HTB is where most of my practical skills come from. I've rooted 250+ machines, reached Master rank, and finished the CPTS path, which covers the full chain from recon to domain compromise. Bug bounty hunting has been a parallel track since 2019.
+            HTB is where most of my practical skills come from. I've completed 18 HTB machines and reached Master rank (Level 61). I've also finished the CPTS and CWES paths, which cover the full chain from recon to domain compromise, and worked through 250+ hands-on lab targets and exercises across the two paths. Bug bounty hunting has been a parallel track since 2019.
           </p>
           <p>
             At ExploitUs (July to August 2026) I did vulnerability research and wrote specifications for web and mobile pentest labs. Before that, a GRC internship at Vosyn AI gave me hands-on time with ISO 27001, NIST and risk assessments, so I understand the defensive and compliance side as well.
@@ -952,7 +1050,7 @@
         <article class="project-card">
           <div class="project-number">02 / HTB</div>
           <h3 class="project-title">Hack The Box: CPTS Path</h3>
-          <div class="project-date">Completed 2025 &nbsp;&bull;&nbsp; 250+ machines rooted</div>
+          <div class="project-date">Completed 2025 &nbsp;&bull;&nbsp; 18 HTB machines &nbsp;&bull;&nbsp; 250+ lab targets</div>
           <p class="project-desc">
             Worked through web application, network and enterprise Active Directory labs, from initial recon to domain compromise. AD chains practiced include Kerberoasting, AS-REP roasting, Pass-the-Hash, DCSync and Golden Ticket attacks.
           </p>
@@ -991,6 +1089,88 @@
           </p>
         </article>
 
+      </div>
+    </section>
+
+    <!-- HTB -->
+    <section id="htb" aria-labelledby="htb-title">
+      <p class="section-tag">Rank</p>
+      <h2 class="section-title" id="htb-title">Hack The Box</h2>
+      <div class="htb-card">
+        <div class="htb-emblem">
+          <svg class="htb-badge" viewBox="0 0 280 300" role="img" aria-label="Hack The Box Master rank badge" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hb-metal" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ff6a58"/><stop offset="0.5" stop-color="#c0392b"/><stop offset="1" stop-color="#5a1912"/>
+            </linearGradient>
+            <linearGradient id="hb-dark" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2a1210"/><stop offset="1" stop-color="#0d0707"/>
+            </linearGradient>
+            <radialGradient id="hb-core" cx="50%" cy="45%" r="55%">
+              <stop offset="0" stop-color="#e74c3c" stop-opacity="0.55"/><stop offset="1" stop-color="#7b241c" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="hb-shine" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+            <clipPath id="hb-clip"><path d="M140 34 L206 70 L206 150 L140 232 L74 150 L74 70 Z"/></clipPath>
+          </defs>
+          <!-- wings -->
+          <g fill="url(#hb-metal)" stroke="#7b241c" stroke-width="1.5" stroke-linejoin="round">
+            <path d="M68 92 L10 66 L26 100 L6 112 L30 128 L16 150 L48 150 L64 168 L74 150 Z"/>
+            <path d="M212 92 L270 66 L254 100 L274 112 L250 128 L264 150 L232 150 L216 168 L206 150 Z"/>
+          </g>
+          <g fill="none" stroke="#ffb3a8" stroke-opacity="0.55" stroke-width="1">
+            <path d="M62 100 L26 84 M58 122 L22 118 M54 142 L32 146"/>
+            <path d="M218 100 L254 84 M222 122 L258 118 M226 142 L248 146"/>
+          </g>
+          <!-- crown spike -->
+          <path d="M140 4 L152 30 L140 24 L128 30 Z" fill="url(#hb-metal)" stroke="#7b241c" stroke-width="1.2" stroke-linejoin="round"/>
+          <!-- outer frame -->
+          <path d="M140 22 L218 64 L218 158 L140 252 L62 158 L62 64 Z" fill="url(#hb-dark)" stroke="url(#hb-metal)" stroke-width="5" stroke-linejoin="round"/>
+          <!-- second frame -->
+          <path d="M140 34 L206 70 L206 150 L140 232 L74 150 L74 70 Z" fill="#150909" stroke="#e74c3c" stroke-width="2" stroke-linejoin="round"/>
+          <!-- inner glow + shimmer -->
+          <g clip-path="url(#hb-clip)">
+            <rect x="74" y="34" width="132" height="200" fill="url(#hb-core)"/>
+            <g class="htb-shimmer"><polygon points="130,30 160,30 120,240 90,240" fill="url(#hb-shine)"/></g>
+          </g>
+          <!-- third frame -->
+          <path d="M140 52 L190 80 L190 144 L140 206 L90 144 L90 80 Z" fill="none" stroke="#7b241c" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M140 52 L190 80 L190 144 L140 206 L90 144 L90 80 Z" fill="none" stroke="#e74c3c" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="3 5" transform="translate(0 0)"/>
+          <!-- chevrons -->
+          <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+            <path d="M104 100 L140 126 L176 100" stroke="#e74c3c" stroke-width="9"/>
+            <path d="M104 130 L140 156 L176 130" stroke="#f0f0f0" stroke-width="9"/>
+            <path d="M112 160 L140 180 L168 160" stroke="#c0392b" stroke-width="9"/>
+          </g>
+          <!-- side ticks and sparks -->
+          <path d="M96 92 L96 132 M184 92 L184 132" stroke="#e74c3c" stroke-width="2" stroke-opacity="0.7"/>
+          <path class="htb-spark" d="M140 72 L143 80 L151 83 L143 86 L140 94 L137 86 L129 83 L137 80 Z" fill="#fff"/>
+          <path class="htb-spark b" d="M178 168 L180 173 L185 175 L180 177 L178 182 L176 177 L171 175 L176 173 Z" fill="#ffb3a8"/>
+          <!-- base point -->
+          <path d="M126 246 L140 268 L154 246 L140 254 Z" fill="url(#hb-metal)" stroke="#7b241c" stroke-width="1.2" stroke-linejoin="round"/>
+        </svg>
+          <div class="htb-rank-label">MASTER</div>
+          <div class="htb-rank-sub">HTB Rank</div>
+        </div>
+        <div class="htb-info">
+          <h3>Master rank, Level 61</h3>
+          <p>Hands-on offensive practice on Hack The Box, from Easy boxes to a Hard-rated machine, alongside the CPTS and CWES paths.</p>
+          <div class="htb-tiles">
+            <div class="htb-tile"><span class="htb-tile-num">18</span><span class="htb-tile-label">Machines completed</span></div>
+            <div class="htb-tile"><span class="htb-tile-num">Master</span><span class="htb-tile-label">Rank</span></div>
+            <div class="htb-tile"><span class="htb-tile-num">61</span><span class="htb-tile-label">Level</span></div>
+          </div>
+          <div class="htb-chips" aria-label="Approximate difficulty split">
+            <span class="htb-chip">~10 Easy</span>
+            <span class="htb-chip">~7 Medium</span>
+            <span class="htb-chip hard">1 Hard &middot; Eureka</span>
+          </div>
+          <div class="htb-actions">
+            <a class="btn btn-primary" href="https://profile.hackthebox.com/profile/019c50c2-1b66-726c-9c02-517ea6343702" target="_blank" rel="noopener">HTB Profile</a>
+            <a class="btn btn-outline" href="https://labs.hackthebox.com/achievement/machine/168485/658" target="_blank" rel="noopener">Eureka Achievement</a>
+          </div>
+        </div>
       </div>
     </section>
 
