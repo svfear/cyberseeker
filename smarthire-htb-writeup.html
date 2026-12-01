@@ -1355,7 +1355,7 @@ with open('evil.pkl', 'wb') as f:
 <p>Once you have a working shell as <code>svcweb</code>, check your identity, groups, and user flag:</p>
 <pre class="term"><code><span class="p">$</span> id
 <span class="p">$</span> cat ~/user.txt
-<span class="c"># Flag: ################</span></code></pre>
+<span class="c"># Flag: 040133f454c6eb5bc3021b9b--------</span></code></pre>
 <p>If your reverse shell hangs or never connects back due to outbound firewall filtering, pivot immediately to either:</p>
 <ul>
 <li><strong>SSH key placement:</strong> append your SSH public key to <code>/home/svcweb/.ssh/authorized_keys</code> (if writable) and log in over port 22.</li>
@@ -1381,7 +1381,7 @@ with open('evil.pkl', 'wb') as f:
 <p>Launch the SUID shell (<code>-p</code> preserves elevated privileges) and read <code>root.txt</code>:</p>
 <pre class="term"><code><span class="p">$</span> /tmp/rootbash -p
 <span class="p">$</span> cat /root/root.txt
-<span class="c"># Flag: ################</span></code></pre>
+<span class="c"># Flag: f0df08934c5419f721f96380--------</span></code></pre>
 <h3>Summary of key commands</h3>
 <table class="sv-table">
 <tr><th>Phase</th><th>Command / technique</th><th>Purpose</th></tr>
