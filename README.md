@@ -14,6 +14,7 @@ Live: https://svfear.github.io/cyberseeker/
 | `htb-footprinting-lab-hard.html` | HTB Academy footprinting lab (hard) |
 | `htb-footprinting-lab-medium.html` | HTB Academy footprinting lab (medium) |
 | `information-gathering-web-skill-assessment.html` | HTB Academy information gathering skills assessment |
+| `cat-htb-writeup.html` | Hack The Box Cat (Medium, Linux) machine write-up |
 | `administrator-htb-writeup.html` | Hack The Box Administrator (Medium, Windows) machine write-up |
 | `smarthire-htb-writeup.html` | Hack The Box SmartHire (Medium, Linux) machine write-up |
 | `variatype-htb-writeup.html` | Hack The Box Variatype (Medium, Linux) machine write-up |
@@ -29,7 +30,7 @@ Live: https://svfear.github.io/cyberseeker/
 | `favicon.ico`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `cyber-security.png`, `icon-512.png` | Favicons and app icons (SVFEAR mark), referenced by every page and `manifest.json` |
 | `manifest.json` | Web app manifest (name, theme colour, icons) |
 | `og-image-svfear.png`, `og-writeups-svfear.png` | Social share cards for the home page and the write-ups index (1200x630) |
-| `og-administrator.jpg`, `og-eureka.jpg`, `og-smarthire.jpg`, `og-variatype.jpg` | Social share cards for each HTB machine write-up (1200x630) |
+| `og-administrator.jpg`, `og-cat.jpg`, `og-eureka.jpg`, `og-smarthire.jpg`, `og-variatype.jpg` | Social share cards for each HTB machine write-up (1200x630) |
 | `sitemap.xml`, `robots.txt` | Crawler files: every page is listed in the sitemap, all crawling is allowed |
 | `googlef2ba1d353c991d65.html` | Google Search Console ownership file (keep) |
 
