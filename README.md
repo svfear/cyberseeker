@@ -25,12 +25,19 @@ Live: https://svfear.github.io/cyberseeker/
 | `article.css` | Shared article theme so write-up pages match the main site |
 | `assets/`, `assets2/` | Screenshots used by the write-ups |
 | `resume.pdf` | CV |
+| `ahmed-hero.jpg`, `ahmed-about.jpg` | Photos used in the home page hero and About section |
+| `favicon.ico`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `cyber-security.png`, `icon-512.png` | Favicons and app icons (SVFEAR mark), referenced by every page and `manifest.json` |
+| `manifest.json` | Web app manifest (name, theme colour, icons) |
+| `og-image-svfear.png`, `og-writeups-svfear.png` | Social share cards for the home page and the write-ups index (1200x630) |
+| `og-administrator.jpg`, `og-eureka.jpg`, `og-smarthire.jpg`, `og-variatype.jpg` | Social share cards for each HTB machine write-up (1200x630) |
+| `sitemap.xml`, `robots.txt` | Crawler files: every page is listed in the sitemap, all crawling is allowed |
+| `googlef2ba1d353c991d65.html` | Google Search Console ownership file (keep) |
 
 ## How it is built
 
 Hand-written HTML, CSS and vanilla JavaScript. No framework, no build step, no package manager, no trackers.
 
-- `ui.js` is a single ~24 KB file. It builds the command palette (Ctrl/Cmd+K or `/`) from the page itself, so every page gets search without a second copy of the index.
+- `ui.js` is a single ~26 KB file. It builds the command palette (Ctrl/Cmd+K or `/`) from the page itself, so every page gets search without a second copy of the index.
 - Motion respects `prefers-reduced-motion`. Content is visible without JavaScript: the script only adds classes.
 - Keyboard: skip link, focus-visible outlines, arrow keys and Enter in the palette, `/` to search.
 
