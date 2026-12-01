@@ -46,4 +46,4 @@ Hand-written HTML, CSS and vanilla JavaScript. No framework, no build step, no p
 - Email: ahmedmahmou5577@gmail.com
 - GitHub: https://github.com/svfear
 - HTB: https://profile.hackthebox.com/profile/019c50c2-1b66-726c-9c02-517ea6343702
-- LinkedIn: https://www.linkedin.com/in/ahmed-mahmoud-svfear4036742bb
+- LinkedIn: https://www.linkedin.com/in/ahmed-mahmoud-svfear4036742bb/
