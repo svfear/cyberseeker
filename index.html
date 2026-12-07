@@ -915,7 +915,69 @@
 .about-photo img{display:block;width:100%;height:auto;aspect-ratio:16/15;object-fit:cover;object-position:50% 25%}
 @media(max-width:900px){.sv-hero{grid-template-columns:1fr;gap:2.2rem}.sv-panel{justify-self:center;max-width:420px}.sv-strip{grid-template-columns:1fr 1fr}.sv-strip li:nth-child(2){border-right:0}.sv-strip li:nth-child(-n+2){border-bottom:1px solid var(--border)}}
 @media(max-width:520px){.sv-strip{grid-template-columns:1fr}.sv-strip li{border-right:0;border-bottom:1px solid var(--border)}.sv-foot{flex-direction:column}}
-</style></head>
+</style><style id="svfear-pass1">
+/* One scale: seven steps. Grays merged. Red only for links and the primary button. */
+:root{
+  --fs-xs:0.78rem; --fs-sm:0.9rem; --fs-base:1rem; --fs-md:1.15rem;
+  --fs-lg:1.35rem; --fs-xl:2rem; --fs-2xl:3.5rem;
+  --gray:#a1a1a1; --gray-lite:#a1a1a1;
+}
+body{font-size:var(--fs-base);line-height:1.65}
+.section-title{font-size:var(--fs-xl);line-height:1.1;letter-spacing:-.01em;margin-bottom:1.1rem}
+.section-tag{color:var(--gray);font-size:var(--fs-xs);letter-spacing:.18em}
+.section-tag::before{background:var(--gray);opacity:.6}
+.section-lead{font-size:var(--fs-md);color:var(--gray);max-width:620px;line-height:1.6}
+.hero-name,.sv-title{font-size:clamp(2.9rem,5vw,3.5rem);line-height:1.04;letter-spacing:-.015em;margin-bottom:.5rem}
+.sv-role{font-family:var(--mono);font-size:var(--fs-md);color:var(--gray);letter-spacing:.05em;margin-bottom:1.5rem}
+.sv-sub{font-size:var(--fs-base);max-width:600px;line-height:1.7;margin-bottom:2rem}
+.project-desc,.about-text p,.exp-bullets li,.contact-desc,.cv-note{font-size:var(--fs-sm);line-height:1.75;max-width:620px}
+.wu-sum{font-size:var(--fs-sm);line-height:1.65}
+.project-title,.exp-role{font-size:var(--fs-lg);line-height:1.25}
+.skill-cat{font-size:var(--fs-base)}
+.wu-title{font-size:var(--fs-md);line-height:1.3}
+.project-number,.exp-date,.project-date,.sv-foot,.cert-issuer{font-size:var(--fs-xs)}
+.project-card.featured{border-color:var(--border)}
+.project-card:hover{border-color:#3d3d3d}
+.tag:hover{border-color:#3d3d3d;color:var(--white)}
+.project-link:hover{border-color:var(--red-lite)}
+.nav-links{gap:1.8rem}
+@media(max-width:900px){
+  .project-desc,.about-text p,.exp-bullets li,.sv-sub,.contact-desc,.cv-note,.wu-sum{max-width:none}
+}
+</style>
+<style id="svfear-pass2">
+/* red is reserved for links and the primary button */
+.exp-date{color:var(--gray) !important}
+.exp-bullets li::before{color:var(--gray) !important}
+.skill-cat{color:var(--gray) !important}
+.htb-tile-num{color:var(--white) !important}
+.htb-chip.hard{color:var(--gray-lite) !important;border-color:var(--border) !important}
+.sv-chip-red{background:#161616e6 !important;border-color:var(--border) !important;color:var(--gray-lite) !important}
+.project-card.featured{border-color:var(--border) !important}
+.project-card.featured:hover{border-color:#3d3d3d !important}
+/* projects: one featured row, then two halves */
+@media(min-width:761px){.projects-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+@media(min-width:901px){
+.project-card.featured{display:grid;grid-template-columns:minmax(0,600px) 1fr;column-gap:3rem;row-gap:0}
+.project-card.featured>*{grid-column:1}
+.project-card.featured>.project-number,.project-card.featured>.project-title,.project-card.featured>.project-date{grid-column:1/-1}
+.project-card.featured>.project-links{grid-column:2;grid-row:4;align-self:start;flex-direction:column;align-items:flex-start;gap:.75rem}
+}
+.cap-num{color:var(--gray) !important}
+.wu-cat{color:var(--gray) !important}
+.foot-bottom a{color:var(--gray-lite);text-decoration:none;border-bottom:1px solid var(--border)}
+.foot-bottom a:hover{color:var(--white);border-color:#3d3d3d}
+.card-figure{margin:1.75rem 0 0;border:1px solid var(--border);background:#0a0a0a;border-radius:2px;overflow:hidden}
+.card-figure img{display:block;width:100%;height:auto}
+.card-figure--wu{margin-top:1.5rem}
+@media(min-width:901px){.project-card.featured>.card-figure{grid-column:1/-1}}
+.fig-link{display:block;color:inherit}
+.fig-link img{transition:opacity .2s}
+.fig-link:hover img{opacity:.92}
+.fig-cap{display:none}
+@media(max-width:700px){.fig-cap{display:block;font:500 .72rem var(--mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);padding:.7rem .9rem;border-top:1px solid var(--border)}}
+</style>
+</head>
 <body>
 
   <a class="skip-link" href="#main">Skip to content</a>
@@ -924,15 +986,11 @@
     <a class="nav-logo" href="#hero" aria-label="Ahmed Mahmoud, back to top"><svg class="sv-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M29 5H11L4 13h19l-6 7H3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter"/><path d="M13 27h16l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" opacity=".65"/></svg><b class="sv-word">SVFEAR</b></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">MENU</button>
     <ul class="nav-links" id="nav-links">
+      <li><a href="#projects">Work</a></li>
       <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#htb">HTB</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="writeups.html">Write-ups</a></li>
+      <li><a href="resume.pdf" download="Ahmed_Mahmoud_CV.pdf">CV</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li><a href="#cv">CV</a></li>
-    <li class="nav-icons-li"><a href="https://github.com/svfear" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg></a><a href="https://www.linkedin.com/in/ahmed-mahmoud-svfear4036742bb/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a href="mailto:ahmedmahmou5577@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13zm2.1.5 7.9 6.2L19.9 6H4.1zM20 7.9l-7.4 5.8a1 1 0 0 1-1.2 0L4 7.9V18h16V7.9z"/></svg></a></li>
+      <li class="nav-icons-li"><a href="https://github.com/svfear" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg></a></li>
     </ul>
   </nav>
 
@@ -944,12 +1002,12 @@
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-inner sv-hero">
         <div class="hero-content sv-copy">
-          <p class="sv-pill"><span class="sv-dot" aria-hidden="true"></span>Offensive Security Engineer</p>
-          <h1 class="hero-name sv-title" id="hero-name">Breaking assumptions.<br><span class="red">Securing</span> systems.</h1>
-          <p class="sv-sub"><strong>I'm Ahmed Mahmoud</strong>, an Offensive Security Engineer. I test web applications, networks and Active Directory the way an attacker would, then document the chain so a team can fix it. Hack The Box Master, CPTS and CWES paths completed, bug bounty hunting since 2019.</p>
+          <h1 class="hero-name sv-title" id="hero-name">Ahmed Mahmoud</h1>
+          <p class="sv-role">Offensive Security Engineer</p>
+          <p class="sv-sub">I test web applications, networks and Active Directory the way an attacker would, then document the chain so a team can fix it. Hack The Box Master, CPTS and CWES paths completed, bug bounty hunting since 2019.</p>
           <div class="hero-btns">
-            <a href="writeups.html" class="btn btn-primary">Explore My Work &rarr;</a>
-            <a href="#contact" class="btn btn-outline">Get in Touch</a>
+            <a href="writeups.html" class="btn btn-primary">Read the write-ups &rarr;</a>
+            <a href="#contact" class="btn btn-outline">Get in touch</a>
           </div>
         </div>
         <figure class="sv-panel">
@@ -957,54 +1015,7 @@
           <figcaption><span class="sv-chip sv-chip-red">Red Teaming</span><span class="sv-chip">Web Security</span><span class="sv-chip">Pentesting</span></figcaption>
         </figure>
       </div>
-      <ul class="sv-strip">
-        <li><span class="k">01. Rank</span><b>HTB Master</b><span>Level 61 on Hack The Box, including a Hard-rated machine.</span></li>
-        <li><span class="k">02. Certification paths</span><b>CPTS &middot; CWES</b><span>Both paths completed. Exams pending.</span></li>
-        <li><span class="k">03. Practice</span><b>250+ lab targets</b><span>Web, network and Active Directory, recon to domain compromise.</span></li>
-        <li><span class="k">04. Field work</span><b>Bug bounty since 2019</b><span>Plus an offensive security internship at ExploitUs.</span></li>
-      </ul>
       <p class="sv-foot"><span>Alexandria, Egypt</span><span>Open to offensive security roles, remote or relocation</span><span class="r">Breaking assumptions. Securing systems.</span></p>
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about" aria-labelledby="about-title">
-      <p class="section-tag">Profile</p>
-      <h2 class="section-title" id="about-title">About</h2>
-      <div class="about-grid">
-        <div class="about-text">
-          <p>
-            I got into security in middle school through a web pentest course by Eng. Ebraheem Hegazy. The question has stayed the same since: how does this break, and how do you prove it? From there I worked through Cybrary, Udemy, HackThisSite and CTF platforms, and eventually settled on Hack The Box.
-          </p>
-          <p>
-            HTB is where most of my practical skills come from. I've completed 18 HTB machines and reached Master rank (Level 61). I've also finished the CPTS and CWES paths, which cover the full chain from recon to domain compromise, and worked through 250+ hands-on lab targets and exercises across the two paths. Bug bounty hunting has been a parallel track since 2019.
-          </p>
-          <p>
-            At ExploitUs (July to August 2026) I did vulnerability research and wrote specifications for web and mobile pentest labs. Before that, I did a GRC internship at Vosyn AI.
-          </p>
-          <p>
-            I'm looking for offensive security roles, in penetration testing and red teaming, where I can work on real engagements. I publish what I learn on this site as write-ups.
-          </p>
-        </div>
-        <div class="about-certs">
-          <figure class="about-photo"><img src="ahmed-about.jpg" alt="Ahmed Mahmoud smiling, outdoors at night" width="640" height="600" loading="lazy"></figure>
-          <h3 class="subhead">Certifications &amp; Standing</h3>
-          <div class="cert-card">
-            <div class="cert-name">Hack The Box: Master</div>
-            <div class="cert-issuer">HACK THE BOX</div>
-            <div class="cert-status">Active</div>
-          </div>
-          <div class="cert-card">
-            <div class="cert-name">CPTS: Certified Penetration Testing Specialist</div>
-            <div class="cert-issuer">HACK THE BOX</div>
-            <div class="cert-status pending">Path completed &middot; exam pending</div>
-          </div>
-          <div class="cert-card">
-            <div class="cert-name">CWES: Certified Web Exploitation Specialist</div>
-            <div class="cert-issuer">HACK THE BOX</div>
-            <div class="cert-status pending">Path completed &middot; exam pending</div>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- EXPERIENCE -->
@@ -1088,46 +1099,19 @@
             <a href="https://pypi.org/project/netprobe-scanner/" target="_blank" rel="noopener" class="project-link">pip install netprobe-scanner &rarr;</a>
             <a href="https://github.com/svfear/NetProbe/blob/main/docs/BENCHMARK.md" target="_blank" rel="noopener" class="project-link">Read the benchmark &rarr;</a>
           </div>
+          <figure class="card-figure">
+  <a class="fig-link" href="figures/netprobe-benchmark-1600.png" target="_blank" rel="noopener" aria-label="Open the NetProbe benchmark figure at full size">
+  <picture>
+    <source type="image/webp" srcset="figures/netprobe-benchmark-800.webp 800w, figures/netprobe-benchmark-1600.webp 1600w" sizes="(min-width: 1200px) 1060px, (min-width: 760px) 92vw, 94vw">
+    <img src="figures/netprobe-benchmark-1600.png" srcset="figures/netprobe-benchmark-800.png 800w, figures/netprobe-benchmark-1600.png 1600w" sizes="(min-width: 1200px) 1060px, (min-width: 760px) 92vw, 94vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Benchmark figure. nmap 7.80 took 19.35 seconds to service-detect the four ports and named all four: 22 ssh OpenSSH 6.6.1p1 Ubuntu, 80 http Apache 2.4.7, 9929 nping-echo, 31337 Ncat. NetProbe 1.1.4 took 3.67 seconds and named one of the four, with a note that two were achievable; port 22 got a 30 percent port hint because the target withheld the SSH banner after repeated connections. Below that, the start-up floor and discovery timings for both tools.">
+  </picture>
+  </a>
+  <figcaption class="fig-cap">Open full size &rarr;</figcaption>
+</figure>
         </article>
 
         <article class="project-card">
-          <div class="project-number">02 / ANDROID</div>
-          <h3 class="project-title">Android Intent Attack Surface</h3>
-          <div class="project-date">Seventeen labs &nbsp;&bull;&nbsp; Android &nbsp;&bull;&nbsp; December 2026</div>
-          <p class="project-desc">
-            Seventeen labs on Android's inter-component attack surface, worked in the decompiled source: exported components, implicit intents, deep links, intent:// links and PendingIntents. Each lab is written the same way, with the boundary it exposes, the code that decides the outcome, the attempts that failed and the evidence that it worked. Where a component could not be reached from adb I wrote a Kotlin and Compose companion app to reach it.
-          </p>
-          <div class="project-links">
-            <a href="intent-attack-surface-writeup.html" class="project-link">Read the write-up &rarr;</a>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-number">03 / ACTIVE DIRECTORY</div>
-          <h3 class="project-title">Administrator: ACL Abuse to DCSync</h3>
-          <div class="project-date">Hack The Box &nbsp;&bull;&nbsp; Medium, Windows &nbsp;&bull;&nbsp; April 2025</div>
-          <p class="project-desc">
-            One low-privilege account to full domain compromise on a Windows domain controller. ACL abuse through GenericAll and GenericWrite, a Password Safe vault cracked offline, targeted Kerberoasting against a service account, then DCSync for the domain Administrator hash. The chain is mapped as an attack-path graph, and every finding carries a severity and a remediation.
-          </p>
-          <div class="project-links">
-            <a href="administrator-htb-writeup.html" class="project-link">Read the write-up &rarr;</a>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-number">04 / WEB</div>
-          <h3 class="project-title">Cat: Exposed Source to Root</h3>
-          <div class="project-date">Hack The Box &nbsp;&bull;&nbsp; Medium, Linux &nbsp;&bull;&nbsp; April 2025</div>
-          <p class="project-desc">
-            An exposed .git repository becomes a white-box audit: SQLite injection for the first shell, /var/log read through the adm group to move sideways, then a stored XSS in a local Gitea 1.22.0 (CVE-2024-6886), mailed to the internal bot, that exfiltrates the credentials reused for root. Every step is a reproducible log, with flags and cracked passwords masked.
-          </p>
-          <div class="project-links">
-            <a href="cat-htb-writeup.html" class="project-link">Read the write-up &rarr;</a>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-number">05 / HTB</div>
+          <div class="project-number">02 / HTB</div>
           <h3 class="project-title">Hack The Box: CPTS Path</h3>
           <div class="project-date">Completed 2025 &nbsp;&bull;&nbsp; 18 HTB machines &nbsp;&bull;&nbsp; 250+ lab targets</div>
           <p class="project-desc">
@@ -1139,7 +1123,7 @@
         </article>
 
         <article class="project-card">
-          <div class="project-number">06 / VOSYN</div>
+          <div class="project-number">03 / VOSYN</div>
           <h3 class="project-title">WordPress Risk Assessment</h3>
           <div class="project-date">May 2025</div>
           <p class="project-desc">
@@ -1147,15 +1131,22 @@
           </p>
         </article>
 
-        <article class="project-card">
-          <div class="project-number">07 / FORAGE</div>
-          <h3 class="project-title">Mastercard and Tata Job Simulations</h3>
-          <div class="project-date">January 2025</div>
-          <p class="project-desc">
-            Two virtual job simulations on Forage. For Mastercard's security awareness team I identified phishing threats and proposed targeted training for high-risk teams. For Tata Consultancy Services I worked on an identity and access management strategy and presented findings as a consultant deliverable.
-          </p>
-        </article>
+      </div>
+    </section>
 
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-title">
+      <p class="section-tag">Profile</p>
+      <h2 class="section-title" id="about-title">About</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I started with a web penetration testing course in middle school and kept going: Cybrary, Udemy, HackThisSite, CTFs, then Hack The Box, which is where most of what I can do came from. Eighteen machines and Master rank at level 61, plus the CPTS and CWES paths, which run from recon to domain compromise across 250+ lab targets. Bug bounty has run alongside since 2019 on HackerOne and Intigriti: black-box web work, mostly injection, XSS, IDOR, SSRF, and authentication or access control flaws.</p>
+          <p>I did vulnerability research and wrote lab specifications at ExploitUs in the summer of 2026. Before that, a GRC internship at Vosyn AI, where I assessed their WordPress estate and wrote the remediation plan.</p>
+          <p>I am looking for penetration testing and red team work on real engagements. I write up what I learn here.</p>
+        </div>
+        <div class="about-certs">
+          <figure class="about-photo"><img src="ahmed-about.jpg" alt="Ahmed Mahmoud" width="640" height="600" loading="lazy"></figure>
+        </div>
       </div>
     </section>
 
@@ -1247,101 +1238,36 @@
       <h2 class="section-title" id="skills-title">Offensive tradecraft, end to end</h2>
       <p class="section-lead">From first scan to a report a team can act on. The tooling below is grouped in the order I work a target.</p>
       <div class="cap-grid">
-
         <article class="cap-card">
-          <div class="cap-head"><span class="cap-num">01</span><h3 class="skill-cat">Reconnaissance</h3></div>
-          <ul class="skill-tags">
-            <li class="tag">Amass</li>
-            <li class="tag">Subfinder</li>
-            <li class="tag">theHarvester</li>
-            <li class="tag">Shodan</li>
-            <li class="tag">Maltego</li>
-            <li class="tag">DNSrecon</li>
-            <li class="tag">Recon-ng</li>
-            <li class="tag">crt.sh</li>
-          </ul>
-        </article>
-
-        <article class="cap-card">
-          <div class="cap-head"><span class="cap-num">02</span><h3 class="skill-cat">Web application</h3></div>
-          <ul class="skill-tags">
-            <li class="tag">Burp Suite</li>
-            <li class="tag">OWASP ZAP</li>
-            <li class="tag">SQLMap</li>
-            <li class="tag">ffuf</li>
-            <li class="tag">Gobuster</li>
-            <li class="tag">Wfuzz</li>
-            <li class="tag">WPScan</li>
-            <li class="tag">Commix</li>
-            <li class="tag">Nikto</li>
-          </ul>
-        </article>
-
-        <article class="cap-card">
-          <div class="cap-head"><span class="cap-num">03</span><h3 class="skill-cat">Network &amp; Active Directory</h3></div>
+          <div class="cap-head"><span class="cap-num">01</span><h3 class="skill-cat">Recon and web</h3></div>
           <ul class="skill-tags">
             <li class="tag">Nmap</li>
+            <li class="tag">Burp Suite</li>
+            <li class="tag">ffuf</li>
+            <li class="tag">SQLMap</li>
             <li class="tag">Wireshark</li>
+          </ul>
+        </article>
+
+        <article class="cap-card">
+          <div class="cap-head"><span class="cap-num">02</span><h3 class="skill-cat">Active Directory and credentials</h3></div>
+          <ul class="skill-tags">
             <li class="tag">BloodHound</li>
             <li class="tag">Impacket</li>
-            <li class="tag">CrackMapExec</li>
-            <li class="tag">Responder</li>
-            <li class="tag">Mimikatz</li>
             <li class="tag">Evil-WinRM</li>
-            <li class="tag">Enum4linux</li>
-            <li class="tag">rpcclient</li>
-            <li class="tag">smbclient</li>
-          </ul>
-        </article>
-
-        <article class="cap-card">
-          <div class="cap-head"><span class="cap-num">04</span><h3 class="skill-cat">Exploitation &amp; credentials</h3></div>
-          <ul class="skill-tags">
-            <li class="tag">Metasploit</li>
-            <li class="tag">msfvenom</li>
-            <li class="tag">SearchSploit</li>
-            <li class="tag">Hydra</li>
-            <li class="tag">John the Ripper</li>
             <li class="tag">Hashcat</li>
-            <li class="tag">Privilege escalation</li>
-            <li class="tag">Lateral movement</li>
+            <li class="tag">John the Ripper</li>
           </ul>
         </article>
 
         <article class="cap-card">
-          <div class="cap-head"><span class="cap-num">05</span><h3 class="skill-cat">Mobile</h3></div>
+          <div class="cap-head"><span class="cap-num">03</span><h3 class="skill-cat">Android and scripting</h3></div>
           <ul class="skill-tags">
-            <li class="tag">Android pentesting</li>
-            <li class="tag">MobSF</li>
-            <li class="tag">Frida</li>
-            <li class="tag">APK reverse engineering</li>
-          </ul>
-        </article>
-
-        <article class="cap-card">
-          <div class="cap-head"><span class="cap-num">06</span><h3 class="skill-cat">Scripting &amp; methodology</h3></div>
-          <ul class="skill-tags">
+            <li class="tag">adb</li>
+            <li class="tag">JADX</li>
             <li class="tag">Python</li>
-            <li class="tag">Bash</li>
-            <li class="tag">PowerShell</li>
-            <li class="tag">OWASP Top 10</li>
-            <li class="tag">MITRE ATT&amp;CK</li>
-            <li class="tag">PTES</li>
-            <li class="tag">NIST SP 800-115</li>
           </ul>
         </article>
-
-        <article class="cap-card">
-          <div class="cap-head"><span class="cap-num">07</span><h3 class="skill-cat">Risk rating &amp; reporting</h3></div>
-          <ul class="skill-tags">
-            <li class="tag">Risk assessment</li>
-            <li class="tag">CVSS scoring</li>
-            <li class="tag">Technical reporting</li>
-            <li class="tag">Agile / Scrum</li>
-          </ul>
-        </article>
-
-      </div>
     </section>
 
     <!-- WRITE-UPS -->
@@ -1386,6 +1312,12 @@
             <p class="wu-sum">Full compromise of a Medium-rated Hack The Box Active Directory machine: BloodHound enumeration, ACL abuse (GenericAll, GenericWrite), targeted kerberoasting, offline password cracking and DCSync to domain admin. Solved 16 Apr 2025, machine rank #6491. Flags redacted.</p>
             <div class="wu-tags"><span class="wu-tag">htb</span><span class="wu-tag">medium</span><span class="wu-tag">windows</span><span class="wu-tag">active-directory</span><span class="wu-tag">dcsync</span></div>
             <span class="wu-read">Read write-up &rarr;</span>
+            <figure class="card-figure card-figure--wu">
+  <picture>
+    <source type="image/webp" srcset="figures/administrator-attackpath-800.webp 800w, figures/administrator-attackpath-1600.webp 1600w" sizes="(min-width: 1200px) 1060px, (min-width: 760px) 92vw, 94vw">
+    <img src="figures/administrator-attackpath-1600.png" srcset="figures/administrator-attackpath-800.png 800w, figures/administrator-attackpath-1600.png 1600w" sizes="(min-width: 1200px) 1060px, (min-width: 760px) 92vw, 94vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Attack-path diagram. olivia, the supplied starting account, uses GenericAll to reset michael's password; michael force-changes benjamin's password; FTP on port 21 exposes Backup.pasafe, a Password Safe v3 vault cracked offline with hashcat; the recovered credentials are sprayed to emily on WinRM; GenericWrite lets emily kerberoast ethan, who holds DCSync rights; DCSync from ethan reaches the Administrator domain control account.">
+  </picture>
+</figure>
           </a>
         </li>
         <li class="wu-wide">
@@ -1489,26 +1421,12 @@
       <p class="section-tag">Resume</p>
       <h2 class="section-title" id="cv-title">CV</h2>
       <div class="cv-card">
-        <p class="cv-note">My current CV. View it in the browser or download the PDF.</p>
+        <p class="cv-note">One page, PDF.</p>
         <div class="cv-actions">
-          <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-primary">View CV</a>
-          <a href="resume.pdf" download="Ahmed_Mahmoud_CV.pdf" class="btn btn-outline">Download CV (PDF)</a>
+          <a href="resume.pdf" download="Ahmed_Mahmoud_CV.pdf" class="btn btn-primary">Download CV (PDF)</a>
+          <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-outline">Open in a new tab</a>
         </div>
-        <iframe class="cv-frame" src="resume.pdf#view=FitH" title="Ahmed Mahmoud CV (PDF)" loading="lazy"></iframe>
       </div>
-    </section>
-
-    <section id="colophon" aria-labelledby="colo-title">
-      <p class="section-tag">Colophon</p>
-      <h2 class="section-title" id="colo-title">The site is part of the work</h2>
-      <p class="section-lead">Hand-written HTML, CSS and vanilla JavaScript. No framework, no page builder, no tracker. Everything you are clicking through is in the public repo.</p>
-      <div class="colo-grid">
-        <div class="colo-item"><span class="colo-k">No framework</span><span class="colo-l">hand-written HTML, CSS, JS</span></div>
-        <div class="colo-item"><span class="colo-k">24 KB</span><span class="colo-l">total JavaScript, one file</span></div>
-        <div class="colo-item"><span class="colo-k">0</span><span class="colo-l">trackers or analytics</span></div>
-        <div class="colo-item"><span class="colo-k">Public</span><span class="colo-l">source on GitHub</span></div>
-      </div>
-      <a class="project-link" href="https://github.com/svfear/cyberseeker" target="_blank" rel="noopener">Read the source &rarr;</a>
     </section>
 
     <!-- CONTACT -->
@@ -1550,7 +1468,6 @@
       <a href="#projects">Projects</a>
       <a href="#htb">Hack The Box</a>
       <a href="#skills">Capabilities</a>
-      <a href="#colophon">Colophon</a>
       <a href="#contact">Contact</a>
     </div>
     <div class="foot-col">
@@ -1574,7 +1491,7 @@
   </div>
   <div class="foot-bottom">
     <span>&copy; 2026 Ahmed Mahmoud</span>
-    <span>Hand-built static site &middot; no frameworks</span>
+    <span>Hand-written HTML, CSS and JavaScript &middot; <a href="https://github.com/svfear/cyberseeker" target="_blank" rel="noopener">source on GitHub</a></span>
   </div>
 </footer>
 
