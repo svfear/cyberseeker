@@ -245,6 +245,13 @@
 }
 .js .reveal.in { opacity: 1; transform: none; }
 
+/* Failsafe: the reveal hides content at opacity 0 until an observer fires.
+   If that script ever fails, these sections must still appear. After 2.5s
+   every .reveal is forced visible whether or not .in ever arrived. With JS
+   off entirely the .js class is never set, so .reveal never hides at all. */
+@keyframes sv-reveal-failsafe { to { opacity: 1; transform: none; } }
+.js .reveal { animation: sv-reveal-failsafe 0.01s linear 2.5s forwards; }
+
 /* ---------- spotlight on cards ---------- */
 @media (hover: hover) {
   .project-card,
