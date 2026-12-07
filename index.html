@@ -1091,7 +1091,43 @@
         </article>
 
         <article class="project-card">
-          <div class="project-number">02 / HTB</div>
+          <div class="project-number">02 / ANDROID</div>
+          <h3 class="project-title">Android Intent Attack Surface</h3>
+          <div class="project-date">Seventeen labs &nbsp;&bull;&nbsp; Android &nbsp;&bull;&nbsp; December 2026</div>
+          <p class="project-desc">
+            Seventeen labs on Android's inter-component attack surface, worked in the decompiled source: exported components, implicit intents, deep links, intent:// links and PendingIntents. Each lab is written the same way, with the boundary it exposes, the code that decides the outcome, the attempts that failed and the evidence that it worked. Where a component could not be reached from adb I wrote a Kotlin and Compose companion app to reach it.
+          </p>
+          <div class="project-links">
+            <a href="intent-attack-surface-writeup.html" class="project-link">Read the write-up &rarr;</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-number">03 / ACTIVE DIRECTORY</div>
+          <h3 class="project-title">Administrator: ACL Abuse to DCSync</h3>
+          <div class="project-date">Hack The Box &nbsp;&bull;&nbsp; Medium, Windows &nbsp;&bull;&nbsp; April 2025</div>
+          <p class="project-desc">
+            One low-privilege account to full domain compromise on a Windows domain controller. ACL abuse through GenericAll and GenericWrite, a Password Safe vault cracked offline, targeted Kerberoasting against a service account, then DCSync for the domain Administrator hash. The chain is mapped as an attack-path graph, and every finding carries a severity and a remediation.
+          </p>
+          <div class="project-links">
+            <a href="administrator-htb-writeup.html" class="project-link">Read the write-up &rarr;</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-number">04 / WEB</div>
+          <h3 class="project-title">Cat: Exposed Source to Root</h3>
+          <div class="project-date">Hack The Box &nbsp;&bull;&nbsp; Medium, Linux &nbsp;&bull;&nbsp; April 2025</div>
+          <p class="project-desc">
+            An exposed .git repository becomes a white-box audit: SQLite injection for the first shell, /var/log read through the adm group to move sideways, then a stored XSS in a local Gitea 1.22.0 (CVE-2024-6886), mailed to the internal bot, that exfiltrates the credentials reused for root. Every step is a reproducible log, with flags and cracked passwords masked.
+          </p>
+          <div class="project-links">
+            <a href="cat-htb-writeup.html" class="project-link">Read the write-up &rarr;</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-number">05 / HTB</div>
           <h3 class="project-title">Hack The Box: CPTS Path</h3>
           <div class="project-date">Completed 2025 &nbsp;&bull;&nbsp; 18 HTB machines &nbsp;&bull;&nbsp; 250+ lab targets</div>
           <p class="project-desc">
@@ -1103,7 +1139,7 @@
         </article>
 
         <article class="project-card">
-          <div class="project-number">03 / VOSYN</div>
+          <div class="project-number">06 / VOSYN</div>
           <h3 class="project-title">WordPress Risk Assessment</h3>
           <div class="project-date">May 2025</div>
           <p class="project-desc">
@@ -1112,19 +1148,7 @@
         </article>
 
         <article class="project-card">
-          <div class="project-number">04 / METHODOLOGY</div>
-          <h3 class="project-title">Web Pentest Methodology</h3>
-          <div class="project-date">2024</div>
-          <p class="project-desc">
-            A reusable checklist covering recon, enumeration, exploitation and post-exploitation, with tool references, OWASP Top 10 techniques and remediation notes. I use it as the baseline for my own web engagements.
-          </p>
-          <div class="project-links">
-            <a href="web-pen-methedology.html" class="project-link">Read the write-up &rarr;</a>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-number">05 / FORAGE</div>
+          <div class="project-number">07 / FORAGE</div>
           <h3 class="project-title">Mastercard and Tata Job Simulations</h3>
           <div class="project-date">January 2025</div>
           <p class="project-desc">
