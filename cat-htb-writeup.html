@@ -1192,6 +1192,11 @@ p a,li a,td a{overflow-wrap:anywhere;word-break:break-word}
 .diagram{background:var(--code-bg);border:1px solid #2a2a2a;border-left:3px solid #e74c3c;border-radius:10px;padding:16px 18px;font:13px/1.6 'Share Tech Mono',ui-monospace,SFMono-Regular,Menlo,monospace;color:#d6d6d6;overflow:auto;max-width:100%}
 .diagram .dl{color:#e74c3c}
 .hero-ico .term{font:700 clamp(1.4rem,4vw,2.2rem)/1 'Share Tech Mono',ui-monospace,monospace;color:#e74c3c}
+
+/* site bar mark, cat-local: this page does not load the shared stylesheet */
+.site-bar-logo { display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; }
+.site-bar-logo .sv-mark { width: 26px; height: 26px; display: block; flex: 0 0 auto; }
+.site-bar-logo .sv-word { font: 700 .95rem/1 Inter, system-ui, sans-serif; letter-spacing: .14em; color: #f0f0f0; }
 </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://svfear.github.io/cyberseeker/"},{"@type":"ListItem","position":2,"name":"Write-ups","item":"https://svfear.github.io/cyberseeker/writeups.html"},{"@type":"ListItem","position":3,"name":"Cat: Hack The Box Medium Linux Write-up","item":"https://svfear.github.io/cyberseeker/cat-htb-writeup.html"}]}</script>
 <style id="readability">
@@ -1219,7 +1224,7 @@ p a,li a,td a{overflow-wrap:anywhere;word-break:break-word}
 </head>
 <body>
 <div class="site-bar">
-  <a class="site-bar-logo" href="index.html" aria-label="SVFEAR home">SVFEAR<span>//</span>PENTEST</a>
+  <a class="site-bar-logo" href="index.html" aria-label="Ahmed Mahmoud, home"><svg class="sv-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M29 5H11L4 13h19l-6 7H3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter"/><path d="M13 27h16l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" opacity=".65"/></svg><b class="sv-word">SVFEAR</b></a>
   <div class="site-bar-links">
     <a href="writeups.html">All write-ups</a>
     <a href="index.html#contact">Contact</a>
