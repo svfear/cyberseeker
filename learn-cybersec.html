@@ -21,6 +21,11 @@ main { max-width: 70ch; margin: 0 auto; }
 .banner-image { width: 100%; height: auto; display: block; margin: 0 0 1.6rem; border: 1px solid var(--ui-border); }
 .markdown-body { background: #0e0e0e !important; border: 1px solid var(--ui-border) !important; padding: 1.4rem; }
 .footer { border-top: 1px solid var(--ui-border); margin-top: 2.5rem; padding-top: 1rem; color: #8f8f8f; font-family: var(--ui-mono); font-size: .72rem; }
+/* footer social icons: the site's 18px icon size, in one row */
+.foot-social { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem; margin: .6rem 0 0; }
+.foot-social a { display: inline-flex; line-height: 0; }
+.foot-social img { width: 18px; height: 18px; display: block; }
+.foot-social a:hover img { opacity: .7; }
 </style>
   <!-- Article theme: matches the main site palette -->
   <link rel="stylesheet" href="article.css">
@@ -134,7 +139,7 @@ main { max-width: 70ch; margin: 0 auto; }
     </main>
     <footer>
         <p>&copy; 2024 Svfear's Cybersecurity Blog</p>
-        <p>
+        <p class="foot-social">
             <a href="https://www.linkedin.com/in/ahmed-mahmoud-svfear4036742bb/" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" alt="LinkedIn"></a>
             <a href="https://x.com/svfearr" target="_blank" rel="noopener"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23f0f0f0' d='M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z'/></svg>" alt="X (Twitter)"></a>
             <a href="https://www.instagram.com/svfear" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram"></a>
