@@ -995,7 +995,9 @@ body{font-size:var(--fs-base);line-height:1.65}
 .tag-linked a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem}
 .chip-arrow{color:var(--red-lite);font-size:.85em;line-height:1}
 .tag-linked:hover a{color:var(--white)}
-@media(max-width:900px){.phase-grid{grid-template-columns:1fr}}
+@media(min-width:901px){.phase-card:last-child{grid-column:1/-1}}
+@media(max-width:900px){.phase-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+@media(max-width:620px){.phase-grid{grid-template-columns:1fr}}
 /* ---------- proof block ---------- */
 .proof-block{margin-top:3.6rem;padding-top:2.2rem;border-top:1px solid var(--border)}
 .proof-title{font-family:var(--head);font-size:var(--fs-lg);line-height:1.25;color:var(--white);margin:.2rem 0 .6rem}
@@ -1263,42 +1265,96 @@ body{font-size:var(--fs-base);line-height:1.65}
       <p class="section-tag">Tradecraft</p>
       <h2 class="section-title" id="skills-title">Offensive tradecraft, end to end</h2>
       <p class="section-lead">From first scan to a report a team can act on. The tooling below is grouped in the order I work a target.</p>
-      <div class="phase-grid">
+            <div class="phase-grid">
       <article class="phase-card">
-        <div class="phase-head"><span class="phase-num">01</span><h3 class="phase-name">Recon and web</h3></div>
+        <div class="phase-head"><span class="phase-num">01</span><h3 class="phase-name">Reconnaissance</h3></div>
+        <ul class="skill-tags">
+          <li class="tag tag-linked"><a href="web-pen-methedology.html">Amass<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li class="tag tag-linked"><a href="web-pen-methedology.html">Subfinder<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li class="tag">theHarvester</li>
+          <li class="tag">Shodan</li>
+          <li class="tag">Maltego</li>
+          <li class="tag tag-linked"><a href="administrator-htb-writeup.html">DNSrecon<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li class="tag">Recon-ng</li>
+          <li class="tag">crt.sh</li>
+        </ul>
+      </article>
+      <article class="phase-card">
+        <div class="phase-head"><span class="phase-num">02</span><h3 class="phase-name">Web application</h3></div>
+        <ul class="skill-tags">
+          <li class="tag tag-linked"><a href="smarthire-htb-writeup.html">Burp Suite<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li class="tag">OWASP ZAP</li>
+          <li class="tag tag-linked"><a href="cat-htb-writeup.html">SQLMap<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li class="tag tag-linked"><a href="smarthire-htb-writeup.html">ffuf<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li class="tag tag-linked"><a href="administrator-htb-writeup.html">Gobuster<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li class="tag">Wfuzz</li>
+          <li class="tag tag-linked"><a href="web-pen-methedology.html">WPScan<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li class="tag">Commix</li>
+          <li class="tag">Nikto</li>
+        </ul>
+      </article>
+      <article class="phase-card">
+        <div class="phase-head"><span class="phase-num">03</span><h3 class="phase-name">Network &amp; Active Directory</h3></div>
         <ul class="skill-tags">
           <li class="tag tag-linked"><a href="administrator-htb-writeup.html">Nmap<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li class="tag tag-linked"><a href="smarthire-htb-writeup.html">Burp Suite<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li class="tag tag-linked"><a href="smarthire-htb-writeup.html">ffuf<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li class="tag tag-linked"><a href="cat-htb-writeup.html">SQLMap<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li class="tag tag-linked"><a href="administrator-htb-writeup.html">Gobuster<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
           <li class="tag">Wireshark</li>
-          <li class="tag tag-linked"><a href="fowsniff.html">Metasploit<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-        </ul>
-      </article>
-      <article class="phase-card">
-        <div class="phase-head"><span class="phase-num">02</span><h3 class="phase-name">Active Directory and credentials</h3></div>
-        <ul class="skill-tags">
           <li class="tag tag-linked"><a href="administrator-htb-writeup.html">BloodHound<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li class="tag tag-linked"><a href="administrator-htb-writeup.html">NetExec<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
           <li class="tag">Impacket</li>
-          <li class="tag tag-linked"><a href="administrator-htb-writeup.html">Evil-WinRM<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li class="tag tag-linked"><a href="administrator-htb-writeup.html">Hashcat<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li class="tag">John the Ripper</li>
+          <li class="tag">CrackMapExec</li>
+          <li class="tag tag-linked"><a href="administrator-htb-writeup.html">NetExec<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
           <li class="tag">Responder</li>
-          <li class="tag tag-linked"><a href="cowboyhacker.html">Hydra<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li class="tag">Mimikatz</li>
+          <li class="tag tag-linked"><a href="administrator-htb-writeup.html">Evil-WinRM<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li class="tag">Enum4linux</li>
+          <li class="tag">rpcclient</li>
+          <li class="tag tag-linked"><a href="htb-footprinting-lab-medium.html">smbclient<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
         </ul>
       </article>
       <article class="phase-card">
-        <div class="phase-head"><span class="phase-num">03</span><h3 class="phase-name">Android and scripting</h3></div>
+        <div class="phase-head"><span class="phase-num">04</span><h3 class="phase-name">Exploitation &amp; credentials</h3></div>
         <ul class="skill-tags">
+          <li class="tag tag-linked"><a href="fowsniff.html">Metasploit<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li class="tag">msfvenom</li>
+          <li class="tag">SearchSploit</li>
+          <li class="tag tag-linked"><a href="cowboyhacker.html">Hydra<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li class="tag">John the Ripper</li>
+          <li class="tag tag-linked"><a href="administrator-htb-writeup.html">Hashcat<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+        </ul>
+      </article>
+      <article class="phase-card">
+        <div class="phase-head"><span class="phase-num">05</span><h3 class="phase-name">Mobile</h3></div>
+        <ul class="skill-tags">
+          <li class="tag">MobSF</li>
+          <li class="tag">Frida</li>
           <li class="tag tag-linked"><a href="intent-attack-surface-writeup.html">adb<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
           <li class="tag tag-linked"><a href="intent-attack-surface-writeup.html">JADX<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li class="tag">Frida</li>
           <li class="tag">APKTool</li>
           <li class="tag">Objection</li>
+        </ul>
+      </article>
+      <article class="phase-card">
+        <div class="phase-head"><span class="phase-num">06</span><h3 class="phase-name">Scripting</h3></div>
+        <ul class="skill-tags">
           <li class="tag tag-linked"><a href="#projects">Python<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
           <li class="tag tag-linked"><a href="administrator-htb-writeup.html">Bash<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li class="tag">PowerShell</li>
+        </ul>
+      </article>
+      <article class="phase-card">
+        <div class="phase-head"><span class="phase-num">07</span><h3 class="phase-name">Methodology and reporting</h3></div>
+        <ul class="skill-tags">
+          <li class="tag">Privilege escalation</li>
+          <li class="tag">Lateral movement</li>
+          <li class="tag">OWASP Top 10</li>
+          <li class="tag">MITRE ATT&amp;CK</li>
+          <li class="tag">PTES</li>
+          <li class="tag">NIST SP 800-115</li>
+          <li class="tag">Risk assessment</li>
+          <li class="tag">CVSS scoring</li>
+          <li class="tag">Technical reporting</li>
+          <li class="tag">Agile / Scrum</li>
+          <li class="tag">Android pentesting</li>
+          <li class="tag">APK reverse engineering</li>
         </ul>
       </article>
       </div>
