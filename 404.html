@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found | Ahmed Mahmoud (svfear)</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --border: #2a2a2a;
+      --white: #f0f0f0;
+      --gray: #a1a1a1;
+      --red: #e74c3c;
+      --mono: 'Share Tech Mono', ui-monospace, monospace;
+      --head: 'Rajdhani', system-ui, sans-serif;
+      --body: 'Inter', system-ui, sans-serif;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--gray);
+      font-family: var(--body);
+      display: flex;
+      flex-direction: column;
+    }
+    .nf-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.1rem 6%;
+      border-bottom: 1px solid var(--border);
+    }
+    .nf-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      font-family: var(--head);
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--white);
+      text-decoration: none;
+      font-size: .95rem;
+    }
+    .nf-brand svg { width: 22px; height: 22px; color: var(--red); }
+    .nf-bar nav { display: flex; gap: 1.4rem; font-family: var(--mono); font-size: .72rem; letter-spacing: 2px; text-transform: uppercase; }
+    .nf-bar nav a { color: var(--gray); text-decoration: none; }
+    .nf-bar nav a:hover { color: var(--white); }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 6% 6rem;
+      max-width: 68ch;
+    }
+    .nf-code {
+      font-family: var(--mono);
+      font-size: .8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin: 0 0 1rem;
+    }
+    h1 {
+      font-family: var(--head);
+      font-size: clamp(2.2rem, 6vw, 3.4rem);
+      line-height: 1.1;
+      color: var(--white);
+      margin: 0 0 1rem;
+    }
+    p { line-height: 1.75; margin: 0 0 1.1rem; }
+    .nf-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.6rem; }
+    .nf-links a {
+      font-family: var(--mono);
+      font-size: .78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: .85rem 1.4rem;
+      border: 1px solid var(--border);
+      color: var(--white);
+    }
+    .nf-links a.primary { background: #c0392b; border-color: #c0392b; color: #fff; }
+    .nf-links a:hover { border-color: var(--red); }
+    footer {
+      padding: 1.4rem 6%;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: .72rem;
+      letter-spacing: 1px;
+      color: var(--gray);
+    }
+    footer a { color: var(--gray); text-decoration: none; border-bottom: 1px solid var(--border); }
+    footer a:hover { color: var(--white); }
+  </style>
+</head>
+<body>
+  <header class="nf-bar">
+    <a class="nf-brand" href="/cyberseeker/">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M29 5H11L4 13h19l-6 7H3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter"/><path d="M13 27h16l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" opacity=".65"/></svg>
+      SVFEAR
+    </a>
+    <nav aria-label="Primary">
+      <a href="/cyberseeker/#projects">Work</a>
+      <a href="/cyberseeker/writeups.html">Write-ups</a>
+      <a href="/cyberseeker/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="nf-code">404</p>
+    <h1>That page is not here</h1>
+    <p>The URL does not match any page on this site. It may have moved when the write-ups were reorganised.</p>
+    <p>Everything published is listed on the write-ups index.</p>
+    <div class="nf-links">
+      <a class="primary" href="/cyberseeker/writeups.html">All write-ups</a>
+      <a href="/cyberseeker/">Home</a>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 Ahmed Mahmoud &middot; <a href="/cyberseeker/">svfear.github.io/cyberseeker</a>
+  </footer>
+</body>
+</html>

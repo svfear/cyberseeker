@@ -381,3 +381,13 @@ header { justify-content: flex-start; }
   header .logo, .logo { margin-bottom: 0.2rem; }
   h1 { font-size: clamp(1.6rem, 7vw, 2rem) !important; }
 }
+
+/* ---------- measure and small-screen code ---------- */
+:where(article, main, .container, .content, .article-body, .post-body) > p,
+:where(article, main, .container, .content, .article-body, .post-body) > ul,
+:where(article, main, .container, .content, .article-body, .post-body) > ol { max-width: 68ch; }
+span.dim, .dim { color: #a1a1a1 !important; }
+@media (max-width: 640px) {
+  pre, pre code { white-space: pre-wrap !important; word-break: break-word; overflow-wrap: anywhere; }
+  pre { overflow-x: auto; }
+}

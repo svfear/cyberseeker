@@ -616,3 +616,19 @@
   .wu-tag-more { display: inline-block; }
   .wu-tagrow:not(.more) .wu-tagchip:nth-of-type(n+9) { display: none; }
 }
+
+/* ---------- readability pass: contrast and hover ---------- */
+:root { --ui-red-hover: #e74c3c; }
+.foot-head { color: var(--ui-gray) !important; font-size: .68rem; }
+.foot-bottom { color: var(--ui-gray) !important; font-size: .72rem; }
+.foot-note { color: var(--ui-gray-lite) !important; }
+.wu-kbd { color: #a1a1a1 !important; font-size: .64rem; }
+.wu-tagrow-label { color: #a1a1a1 !important; font-size: .66rem; }
+.wu-search input::placeholder { color: #8a8a8a !important; }
+.wu-clear { color: #a1a1a1; }
+.cmd-trigger { color: var(--ui-gray-lite); }
+.cmd-trigger .cmd-trigger-key { color: var(--ui-gray-lite) !important; font-size: .66rem; }
+/* hovers lighten instead of sinking into the dark */
+.cmd-trigger:hover, .wu-search:focus-within, .wu-tagchip:hover, .to-top:hover,
+.cap-card:hover, .wu-card:hover, .foot-col a:hover { border-color: var(--ui-red-hover) !important; }
+.foot-col a:hover { color: var(--ui-red-hover) !important; }

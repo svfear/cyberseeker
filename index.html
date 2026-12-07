@@ -34,9 +34,9 @@
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/LDI2apCSOBg7S-QT7pa8FvOreec.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts.css">
   <style>
     :root {
       --bg:        #0a0a0a;
@@ -1011,7 +1011,7 @@ body{font-size:var(--fs-base);line-height:1.65}
           </div>
         </div>
         <figure class="sv-panel">
-          <img src="ahmed-hero.jpg" alt="Portrait of Ahmed Mahmoud" width="680" height="600" decoding="async">
+          <picture><source type="image/webp" srcset="ahmed-hero-680.webp"><img src="ahmed-hero.jpg" alt="Portrait of Ahmed Mahmoud" width="680" height="600" decoding="async" fetchpriority="high"></picture>
           <figcaption><span class="sv-chip sv-chip-red">Red Teaming</span><span class="sv-chip">Web Security</span><span class="sv-chip">Pentesting</span></figcaption>
         </figure>
       </div>
@@ -1145,7 +1145,7 @@ body{font-size:var(--fs-base);line-height:1.65}
           <p>I am looking for penetration testing and red team work on real engagements. I write up what I learn here.</p>
         </div>
         <div class="about-certs">
-          <figure class="about-photo"><img src="ahmed-about.jpg" alt="Ahmed Mahmoud" width="640" height="600" loading="lazy"></figure>
+          <figure class="about-photo"><picture><source type="image/webp" srcset="ahmed-about-640.webp"><img src="ahmed-about.jpg" alt="Ahmed Mahmoud" width="640" height="600" loading="lazy" decoding="async"></picture></figure>
         </div>
       </div>
     </section>
