@@ -842,7 +842,17 @@
     .cv-note { color: var(--gray-lite); margin: 0 0 1.25rem; max-width: 60ch; }
     .cv-frame { display: block; width: 100%; height: 75vh; min-height: 460px; border: 1px solid var(--border); background: var(--bg3); }
     @media (max-width: 640px) { .cv-frame { display: none; } }
-  </style>
+  /* ---------- capability lines ---------- */
+.capp-list{list-style:none;margin:2.2rem 0 0;padding:0;border-top:1px solid var(--border)}
+.capp{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:2.4rem;padding:1.7rem 0;border-bottom:1px solid var(--border);align-items:start}
+.capp-name{font-family:var(--head);font-size:var(--fs-md);font-weight:700;color:var(--white);margin:0 0 .55rem;line-height:1.2}
+.capp-desc{margin:0;color:var(--gray-lite);font-size:var(--fs-sm);line-height:1.75;max-width:62ch}
+.capp-tools{margin:.8rem 0 0;font-family:var(--mono);font-size:.72rem;letter-spacing:1.2px;color:var(--gray)}
+.capp-ev{display:flex;flex-direction:column;gap:.55rem;padding-top:.2rem}
+.capp-ev a{font-family:var(--mono);font-size:.76rem;letter-spacing:.5px;color:var(--red-lite);text-decoration:none;border-bottom:1px solid var(--red-dim);padding-bottom:2px;align-self:flex-start;transition:color .2s,border-color .2s}
+.capp-ev a:hover{color:var(--white);border-color:var(--red-lite)}
+@media(max-width:760px){.capp{grid-template-columns:1fr;gap:1rem;padding:1.4rem 0}.capp-ev{flex-direction:row;flex-wrap:wrap;gap:.9rem}}
+</style>
   <!-- Search engines: who this site belongs to -->
   <script type="application/ld+json">
   {
@@ -1235,39 +1245,62 @@ body{font-size:var(--fs-base);line-height:1.65}
     <!-- CAPABILITIES -->
     <section id="skills" aria-labelledby="skills-title">
       <p class="section-tag">Tradecraft</p>
-      <h2 class="section-title" id="skills-title">Offensive tradecraft, end to end</h2>
-      <p class="section-lead">From first scan to a report a team can act on. The tooling below is grouped in the order I work a target.</p>
-      <div class="cap-grid">
-        <article class="cap-card">
-          <div class="cap-head"><span class="cap-num">01</span><h3 class="skill-cat">Recon and web</h3></div>
-          <ul class="skill-tags">
-            <li class="tag">Nmap</li>
-            <li class="tag">Burp Suite</li>
-            <li class="tag">ffuf</li>
-            <li class="tag">SQLMap</li>
-            <li class="tag">Wireshark</li>
-          </ul>
-        </article>
-
-        <article class="cap-card">
-          <div class="cap-head"><span class="cap-num">02</span><h3 class="skill-cat">Active Directory and credentials</h3></div>
-          <ul class="skill-tags">
-            <li class="tag">BloodHound</li>
-            <li class="tag">Impacket</li>
-            <li class="tag">Evil-WinRM</li>
-            <li class="tag">Hashcat</li>
-            <li class="tag">John the Ripper</li>
-          </ul>
-        </article>
-
-        <article class="cap-card">
-          <div class="cap-head"><span class="cap-num">03</span><h3 class="skill-cat">Android and scripting</h3></div>
-          <ul class="skill-tags">
-            <li class="tag">adb</li>
-            <li class="tag">JADX</li>
-            <li class="tag">Python</li>
-          </ul>
-        </article>
+      <h2 class="section-title" id="skills-title">Five things I can be handed</h2>
+      <p class="section-lead">Each one linked to the write-up or the tool that proves it. The tools are named where they were used, not as a wall of logos.</p>
+      <ul class="capp-list">
+        <li class="capp">
+          <div class="capp-main">
+            <h3 class="capp-name">Web application testing</h3>
+            <p class="capp-desc">SQL injection, stored XSS, business logic and exposed source, followed from the first request through to root.</p>
+            <p class="capp-tools">Burp Suite &middot; sqlmap &middot; ffuf</p>
+          </div>
+          <div class="capp-ev">
+            <a href="cat-htb-writeup.html">Cat write-up <span aria-hidden="true">&rarr;</span></a>
+            <a href="smarthire-htb-writeup.html">SmartHire write-up <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </li>
+        <li class="capp">
+          <div class="capp-main">
+            <h3 class="capp-name">Active Directory</h3>
+            <p class="capp-desc">ACL abuse to DCSync: one low-privilege account to domain admin, through GenericAll, GenericWrite and a targeted kerberoast.</p>
+            <p class="capp-tools">BloodHound &middot; hashcat &middot; Evil-WinRM</p>
+          </div>
+          <div class="capp-ev">
+            <a href="administrator-htb-writeup.html">Administrator write-up <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </li>
+        <li class="capp">
+          <div class="capp-main">
+            <h3 class="capp-name">Android</h3>
+            <p class="capp-desc">Exported components, implicit intents, deep links and a JNI library, reached over adb and read in JADX.</p>
+            <p class="capp-tools">JADX &middot; adb</p>
+          </div>
+          <div class="capp-ev">
+            <a href="intent-attack-surface-writeup.html">17-lab intent write-up <span aria-hidden="true">&rarr;</span></a>
+            <a href="hextree-android-reverse-engineering.html">Android reversing write-up <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </li>
+        <li class="capp">
+          <div class="capp-main">
+            <h3 class="capp-name">Reconnaissance and tooling</h3>
+            <p class="capp-desc">I wrote the scan engine, the signature engine and the benchmark that measures both against nmap, including where nmap wins.</p>
+            <p class="capp-tools">nmap &middot; Python</p>
+          </div>
+          <div class="capp-ev">
+            <a href="#projects">NetProbe <span aria-hidden="true">&rarr;</span></a>
+            <a href="https://github.com/svfear/NetProbe/blob/main/docs/BENCHMARK.md">The benchmark <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </li>
+        <li class="capp">
+          <div class="capp-main">
+            <h3 class="capp-name">Reporting</h3>
+            <p class="capp-desc">Write-ups a team can act on: reproduction steps, impact and the fix, with flags redacted.</p>
+          </div>
+          <div class="capp-ev">
+            <a href="writeups.html">All write-ups <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </li>
+      </ul>
     </section>
 
     <!-- WRITE-UPS -->
