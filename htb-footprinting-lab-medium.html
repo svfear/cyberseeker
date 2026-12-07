@@ -5,82 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>From an Exposed NFS Share to Database Compromise | SVFEAR</title>
     <style>
-        /* SVFEAR Dark Theme */
-        body {
-            background-color: #0d1117;
-            color: #c9d1d9;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.8;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background-color: #161b22;
-            padding: 40px;
-            border-radius: 10px;
-            border: 1px solid #30363d;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-        }
-        h1, h2, h3 {
-            color: #58a6ff;
-            margin-top: 35px;
-        }
-        h1 {
-            border-bottom: 2px solid #30363d;
-            padding-bottom: 10px;
-            font-size: 2.2em;
-        }
-        h2 {
-            border-left: 4px solid #58a6ff;
-            padding-left: 12px;
-            background-color: rgba(88, 166, 255, 0.05);
-            padding-top: 5px;
-            padding-bottom: 5px;
-            border-radius: 0 5px 5px 0;
-        }
-        p {
-            font-size: 1.05em;
-        }
-        .highlight { 
-            color: #ff7b72; 
-            font-weight: bold; 
-        }
-        .note-box {
-            background-color: #1f2428;
-            border-left: 4px solid #e3b341;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 4px;
-        }
-        .image-container {
-            margin: 25px 0;
-            text-align: center;
-        }
-        .image-container img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 8px;
-            border: 1px solid #30363d;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.4);
-        }
-        code {
-            background-color: #21262d;
-            padding: 3px 6px;
-            border-radius: 4px;
-            color: #ff7b72;
-            font-family: 'Courier New', Courier, monospace;
-        }
-        .footer {
-            margin-top: 50px;
-            text-align: center;
-            font-size: 0.9em;
-            color: #8b949e;
-            border-top: 1px solid #30363d;
-            padding-top: 20px;
-        }
-    </style>
+/* legacy page classes remapped onto the site tokens; the old palette is gone */
+body { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+main { max-width: 70ch; margin: 0 auto; }
+.highlight { color: #f0f0f0 !important; background: rgba(192,57,43,.16); padding: .08rem .38rem; font-family: var(--ui-mono); font-size: .88em; }
+.success-box, .note-box, .info-box { border-left: 3px solid var(--ui-red); background: #111; padding: 1rem 1.2rem; margin: 1.6rem 0; color: #d6d6d6; }
+.success-box strong, .note-box strong, .info-box strong { color: #f0f0f0; }
+.container { max-width: 100%; margin: 0 auto; }
+.card { border: 1px solid var(--ui-border); background: #0d0d0d; padding: 1.4rem; margin: 1.6rem 0; }
+.image-container, .step-img { margin: 1.6rem 0; }
+.image-container img, .step-img img { max-width: 100%; height: auto; display: block; border: 1px solid var(--ui-border); }
+.author, .badge { font-family: var(--ui-mono); font-size: .72rem; letter-spacing: 1.4px; text-transform: uppercase; color: #a1a1a1; }
+.badge { border: 1px solid var(--ui-border); padding: .2rem .5rem; display: inline-block; }
+.header { text-align: left; margin-bottom: 2rem; }
+.banner-image { width: 100%; height: auto; display: block; margin: 0 0 1.6rem; border: 1px solid var(--ui-border); }
+.markdown-body { background: #0e0e0e !important; border: 1px solid var(--ui-border) !important; padding: 1.4rem; }
+.footer { border-top: 1px solid var(--ui-border); margin-top: 2.5rem; padding-top: 1rem; color: #8f8f8f; font-family: var(--ui-mono); font-size: .72rem; }
+</style>
   <!-- Article theme: matches the main site palette -->
   <link rel="stylesheet" href="article.css">
   <!-- Interaction layer: command palette, filters, progress, reveals -->
@@ -201,6 +142,6 @@
         <p>Documented for the CPTS Journey | SVFEAR</p>
     </div>
 </div>
-<a href="index.html" style="color: #58a6ff; text-decoration: none;">← Back to Home</a>
+<a href="index.html" style="color: #e74c3c; text-decoration: none;">← Back to Home</a>
 </body>
 </html>

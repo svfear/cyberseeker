@@ -5,123 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HTB Write-up | Information Gathering - Web Edition | SVFEAR</title>
     <style>
-        :root {
-            --bg: #0d1117;
-            --surface: #161b22;
-            --primary: #00ffaa;
-            --secondary: #58a6ff;
-            --text: #c9d1d9;
-            --text-muted: #8b949e;
-            --border: #30363d;
-            --code-bg: #010409;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            line-height: 1.7;
-            margin: 0;
-            padding: 0;
-        }
-
-        .header {
-            background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
-            border-bottom: 1px solid var(--border);
-            padding: 4rem 2rem;
-            text-align: center;
-        }
-
-        .badge {
-            display: inline-block;
-            background: rgba(0, 255, 170, 0.1);
-            color: var(--primary);
-            border: 1px solid var(--primary);
-            padding: 0.4rem 1rem;
-            border-radius: 4px;
-            font-size: 0.75rem;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 1rem;
-        }
-
-        h1 { font-size: 2.5rem; margin: 0; color: #fff; letter-spacing: -1px; }
-        .author { color: var(--text-muted); margin-top: 0.5rem; font-size: 0.9rem; }
-
-        .container {
-            max-width: 850px;
-            margin: 3rem auto;
-            padding: 0 1.5rem;
-        }
-
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 2rem;
-            margin-bottom: 2.5rem;
-        }
-
-        h2 {
-            color: var(--secondary);
-            margin-top: 0;
-            font-size: 1.5rem;
-            display: flex;
-            align-items: center;
-        }
-
-        h2::before {
-            content: ">";
-            color: var(--primary);
-            margin-right: 10px;
-            font-family: monospace;
-        }
-
-        code {
-            background: var(--code-bg);
-            color: #ff7b72;
-            padding: 0.2rem 0.4rem;
-            border-radius: 4px;
-            font-family: 'SFMono-Regular', Consolas, monospace;
-            font-size: 0.9em;
-        }
-
-        pre {
-            background: var(--code-bg);
-            border: 1px solid var(--border);
-            padding: 1.2rem;
-            border-radius: 6px;
-            overflow-x: auto;
-            margin: 1.5rem 0;
-        }
-
-        .step-img {
-            width: 100%;
-            height: auto;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-            margin: 1.5rem 0;
-            display: block;
-            background: #0d1117;
-        }
-
-        .info-box {
-            border-left: 4px solid var(--primary);
-            background: rgba(0, 255, 170, 0.05);
-            padding: 1rem;
-            margin: 1rem 0;
-            font-style: italic;
-        }
-
-        footer {
-            text-align: center;
-            padding: 4rem;
-            color: var(--text-muted);
-            font-size: 0.8rem;
-            border-top: 1px solid var(--border);
-        }
-    </style>
+/* legacy page classes remapped onto the site tokens; the old palette is gone */
+body { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+main { max-width: 70ch; margin: 0 auto; }
+.highlight { color: #f0f0f0 !important; background: rgba(192,57,43,.16); padding: .08rem .38rem; font-family: var(--ui-mono); font-size: .88em; }
+.success-box, .note-box, .info-box { border-left: 3px solid var(--ui-red); background: #111; padding: 1rem 1.2rem; margin: 1.6rem 0; color: #d6d6d6; }
+.success-box strong, .note-box strong, .info-box strong { color: #f0f0f0; }
+.container { max-width: 100%; margin: 0 auto; }
+.card { border: 1px solid var(--ui-border); background: #0d0d0d; padding: 1.4rem; margin: 1.6rem 0; }
+.image-container, .step-img { margin: 1.6rem 0; }
+.image-container img, .step-img img { max-width: 100%; height: auto; display: block; border: 1px solid var(--ui-border); }
+.author, .badge { font-family: var(--ui-mono); font-size: .72rem; letter-spacing: 1.4px; text-transform: uppercase; color: #a1a1a1; }
+.badge { border: 1px solid var(--ui-border); padding: .2rem .5rem; display: inline-block; }
+.header { text-align: left; margin-bottom: 2rem; }
+.banner-image { width: 100%; height: auto; display: block; margin: 0 0 1.6rem; border: 1px solid var(--ui-border); }
+.markdown-body { background: #0e0e0e !important; border: 1px solid var(--ui-border) !important; padding: 1.4rem; }
+.footer { border-top: 1px solid var(--ui-border); margin-top: 2.5rem; padding-top: 1rem; color: #8f8f8f; font-family: var(--ui-mono); font-size: .72rem; }
+</style>
   <!-- Article theme: matches the main site palette -->
   <link rel="stylesheet" href="article.css">
   <!-- Interaction layer: command palette, filters, progress, reveals -->

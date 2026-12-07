@@ -5,70 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HTB Footprinting Lab (Hard) - Write-up | SVFEAR</title>
     <style>
-        :root {
-            --bg-color: #0d1117;
-            --text-color: #c9d1d9;
-            --accent-color: #58a6ff;
-            --terminal-bg: #010409;
-            --terminal-text: #00ff00;
-            --border-color: #30363d;
-        }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: var(--text-color);
-            background-color: var(--bg-color);
-            max-width: 850px;
-            margin: 0 auto;
-            padding: 30px 20px;
-        }
-        h1 {
-            color: #fff;
-            text-align: center;
-            font-size: 2.5em;
-            margin-bottom: 10px;
-        }
-        h2 {
-            color: var(--accent-color);
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 8px;
-            margin-top: 40px;
-        }
-        p {
-            font-size: 1.1em;
-            margin-bottom: 15px;
-        }
-        .highlight {
-            color: #ff7b72;
-            font-weight: bold;
-        }
-        pre {
-            background-color: var(--terminal-bg);
-            color: var(--terminal-text);
-            padding: 15px;
-            border-radius: 8px;
-            overflow-x: auto;
-            border: 1px solid var(--border-color);
-            font-family: "Courier New", Courier, monospace;
-            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
-        }
-        img {
-            display: block;
-            max-width: 100%;
-            height: auto;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            margin: 20px auto;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-        }
-        .success-box {
-            background-color: rgba(46, 160, 67, 0.15);
-            border-left: 4px solid #2ea043;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 0 8px 8px 0;
-        }
-    </style>
+/* legacy page classes remapped onto the site tokens; the old palette is gone */
+body { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+main { max-width: 70ch; margin: 0 auto; }
+.highlight { color: #f0f0f0 !important; background: rgba(192,57,43,.16); padding: .08rem .38rem; font-family: var(--ui-mono); font-size: .88em; }
+.success-box, .note-box, .info-box { border-left: 3px solid var(--ui-red); background: #111; padding: 1rem 1.2rem; margin: 1.6rem 0; color: #d6d6d6; }
+.success-box strong, .note-box strong, .info-box strong { color: #f0f0f0; }
+.container { max-width: 100%; margin: 0 auto; }
+.card { border: 1px solid var(--ui-border); background: #0d0d0d; padding: 1.4rem; margin: 1.6rem 0; }
+.image-container, .step-img { margin: 1.6rem 0; }
+.image-container img, .step-img img { max-width: 100%; height: auto; display: block; border: 1px solid var(--ui-border); }
+.author, .badge { font-family: var(--ui-mono); font-size: .72rem; letter-spacing: 1.4px; text-transform: uppercase; color: #a1a1a1; }
+.badge { border: 1px solid var(--ui-border); padding: .2rem .5rem; display: inline-block; }
+.header { text-align: left; margin-bottom: 2rem; }
+.banner-image { width: 100%; height: auto; display: block; margin: 0 0 1.6rem; border: 1px solid var(--ui-border); }
+.markdown-body { background: #0e0e0e !important; border: 1px solid var(--ui-border) !important; padding: 1.4rem; }
+.footer { border-top: 1px solid var(--ui-border); margin-top: 2.5rem; padding-top: 1rem; color: #8f8f8f; font-family: var(--ui-mono); font-size: .72rem; }
+</style>
   <!-- Article theme: matches the main site palette -->
   <link rel="stylesheet" href="article.css">
   <!-- Interaction layer: command palette, filters, progress, reveals -->
@@ -119,7 +72,7 @@
 <main>
 
     <h1>HTB Footprinting Lab - Hard</h1>
-    <p style="text-align: center; color: #8b949e;">A comprehensive write-up detailing the exploitation path from SNMP enumeration to Database access.</p>
+    <p style="text-align: center; color: #a1a1a1;">A comprehensive write-up detailing the exploitation path from SNMP enumeration to Database access.</p>
 
     <h2>1. Initial Reconnaissance</h2>
     <p>First, let's scan the target with Nmap to know what we have!</p>
