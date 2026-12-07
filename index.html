@@ -986,6 +986,22 @@ body{font-size:var(--fs-base);line-height:1.65}
 .fig-link:hover img{opacity:.92}
 .fig-cap{display:none}
 @media(max-width:700px){.fig-cap{display:block;font:500 .72rem var(--mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);padding:.7rem .9rem;border-top:1px solid var(--border)}}
+/* ---------- tradecraft phases ---------- */
+.phase-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2.2rem}
+.phase-card{border:1px solid var(--border);background:#0d0d0d;padding:1.5rem 1.4rem}
+.phase-head{display:flex;align-items:baseline;gap:.7rem;margin-bottom:.9rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
+.phase-num{font-family:var(--mono);font-size:.7rem;letter-spacing:2px;color:var(--gray)}
+.phase-name{font-family:var(--mono);font-size:.74rem;letter-spacing:2.2px;text-transform:uppercase;color:var(--red-lite);margin:0;line-height:1.4}
+.phase-line{margin:0 0 1.15rem;font-size:var(--fs-sm);line-height:1.7;color:var(--gray-lite)}
+.tag-linked a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem}
+.chip-arrow{color:var(--red-lite);font-size:.85em;line-height:1}
+.tag-linked:hover a{color:var(--white)}
+@media(max-width:900px){.phase-grid{grid-template-columns:1fr}}
+/* ---------- proof block ---------- */
+.proof-block{margin-top:3.6rem;padding-top:2.2rem;border-top:1px solid var(--border)}
+.proof-title{font-family:var(--head);font-size:var(--fs-lg);line-height:1.25;color:var(--white);margin:.2rem 0 .6rem}
+.proof-lead{margin:0 0 1.6rem;font-size:var(--fs-sm);line-height:1.7;color:var(--gray-lite);max-width:62ch}
+.proof-block .capp-list{margin-top:0}
 </style>
 </head>
 <body>
@@ -1245,9 +1261,56 @@ body{font-size:var(--fs-base);line-height:1.65}
     <!-- CAPABILITIES -->
     <section id="skills" aria-labelledby="skills-title">
       <p class="section-tag">Tradecraft</p>
-      <h2 class="section-title" id="skills-title">Five things I can be handed</h2>
-      <p class="section-lead">Each one linked to the write-up or the tool that proves it. The tools are named where they were used, not as a wall of logos.</p>
-      <ul class="capp-list">
+      <h2 class="section-title" id="skills-title">Offensive tradecraft, end to end</h2>
+      <p class="section-lead">From first scan to a report a team can act on. The tooling below is grouped in the order I work a target.</p>
+      <div class="phase-grid">
+      <article class="phase-card">
+        <div class="phase-head"><span class="phase-num">01</span><h3 class="phase-name">Recon and web</h3></div>
+        <p class="phase-line">I map a target before I touch it, then work the web surface from the first request through to root.</p>
+        <ul class="skill-tags">
+          <li class="tag tag-linked"><a href="administrator-htb-writeup.html">Nmap<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li class="tag tag-linked"><a href="smarthire-htb-writeup.html">Burp Suite<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li class="tag tag-linked"><a href="smarthire-htb-writeup.html">ffuf<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li class="tag tag-linked"><a href="cat-htb-writeup.html">SQLMap<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li class="tag tag-linked"><a href="administrator-htb-writeup.html">Gobuster<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li class="tag">Wireshark</li>
+          <li class="tag tag-linked"><a href="fowsniff.html">Metasploit<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+        </ul>
+      </article>
+      <article class="phase-card">
+        <div class="phase-head"><span class="phase-num">02</span><h3 class="phase-name">Active Directory and credentials</h3></div>
+        <p class="phase-line">I take one valid account, follow the permissions to domain admin, and keep every credential I find on the way.</p>
+        <ul class="skill-tags">
+          <li class="tag tag-linked"><a href="administrator-htb-writeup.html">BloodHound<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li class="tag tag-linked"><a href="administrator-htb-writeup.html">NetExec<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li class="tag">Impacket</li>
+          <li class="tag tag-linked"><a href="administrator-htb-writeup.html">Evil-WinRM<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li class="tag tag-linked"><a href="administrator-htb-writeup.html">Hashcat<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li class="tag">John the Ripper</li>
+          <li class="tag">Responder</li>
+          <li class="tag tag-linked"><a href="cowboyhacker.html">Hydra<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+        </ul>
+      </article>
+      <article class="phase-card">
+        <div class="phase-head"><span class="phase-num">03</span><h3 class="phase-name">Android and scripting</h3></div>
+        <p class="phase-line">I read an app's attack surface out of its manifest and its bytecode, and script whatever repeats.</p>
+        <ul class="skill-tags">
+          <li class="tag tag-linked"><a href="intent-attack-surface-writeup.html">adb<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li class="tag tag-linked"><a href="intent-attack-surface-writeup.html">JADX<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li class="tag">Frida</li>
+          <li class="tag">APKTool</li>
+          <li class="tag">Objection</li>
+          <li class="tag tag-linked"><a href="#projects">Python<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+          <li class="tag tag-linked"><a href="administrator-htb-writeup.html">Bash<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
+        </ul>
+      </article>
+      </div>
+
+      <div class="proof-block">
+        <p class="section-tag">Proof</p>
+        <h3 class="proof-title">What I can be handed, and the page that proves it</h3>
+        <p class="proof-lead">Five capabilities, each one linked to the write-up or the tool behind it. This is the proof, the block above is the breadth.</p>
+<ul class="capp-list">
         <li class="capp">
           <div class="capp-main">
             <h3 class="capp-name">Web application testing</h3>
@@ -1301,6 +1364,7 @@ body{font-size:var(--fs-base);line-height:1.65}
           </div>
         </li>
       </ul>
+      </div>
     </section>
 
     <!-- WRITE-UPS -->
