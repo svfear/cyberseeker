@@ -1073,15 +1073,20 @@
         <article class="project-card featured">
           <div class="project-number">01 / TOOL</div>
           <h3 class="project-title">NetProbe</h3>
-          <div class="project-date">Python &nbsp;&bull;&nbsp; Ongoing</div>
+          <div class="project-date">Python 3.10+ &nbsp;&bull;&nbsp; MIT &nbsp;&bull;&nbsp; On PyPI</div>
           <p class="project-desc">
-            An async, modular port scanner and service fingerprinting tool. It supports TCP connect and SYN scans and UDP scans, runs a multi-stage service and version detection pipeline, inspects TLS certificates, and has adaptive timing templates with rate limiting. Results export to table, JSON, CSV or HTML.
+            An async port scanner and service fingerprinter, published on PyPI as netprobe-scanner. TCP connect and SYN scans, UDP without elevated privileges, and a four-stage service and version detection pipeline whose signatures are a YAML file: 39 match rules, each a regex with a confidence score, so a new service is a text edit rather than a plugin. It also inspects TLS certificates, paces itself with adaptive timeouts and rate limiting, and writes a table, JSON, CSV and HTML report from a single run.
           </p>
           <p class="project-desc">
-            I built it to understand what Nmap does under the hood, so the focus is on the scan engine itself rather than on wrapping existing tools.
+            In the published comparison on scanme.nmap.org, same host and same four ports, NetProbe was about five times faster to a service fingerprint, 3.7 seconds against nmap's 19.4, and named one of the four services where nmap named all four. Both numbers are the same fact: nmap sends dozens of probes per port, NetProbe sends one or two. On a full 65,535-port connect sweep it goes the other way, 8.3 seconds for nmap against 18.1. It is not an nmap replacement, and the benchmark says so with numbers, including where nmap beats it.
+          </p>
+          <p class="project-desc">
+            I built it to understand what nmap does under the hood, so the work is the scan engine itself rather than a wrapper around existing tools.
           </p>
           <div class="project-links">
             <a href="https://github.com/svfear/NetProbe" target="_blank" rel="noopener" class="project-link">View on GitHub &rarr;</a>
+            <a href="https://pypi.org/project/netprobe-scanner/" target="_blank" rel="noopener" class="project-link">pip install netprobe-scanner &rarr;</a>
+            <a href="https://github.com/svfear/NetProbe/blob/main/docs/BENCHMARK.md" target="_blank" rel="noopener" class="project-link">Read the benchmark &rarr;</a>
           </div>
         </article>
 
