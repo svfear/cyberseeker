@@ -987,16 +987,16 @@ body{font-size:var(--fs-base);line-height:1.65}
 .fig-cap{display:none}
 @media(max-width:700px){.fig-cap{display:block;font:500 .72rem var(--mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);padding:.7rem .9rem;border-top:1px solid var(--border)}}
 /* ---------- tradecraft phases ---------- */
-.phase-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2.2rem}
-.phase-card{border:1px solid var(--border);background:#0d0d0d;padding:1.5rem 1.4rem}
+.phase-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.25rem;margin-top:2.2rem}
+.phase-card{grid-column:span 2;border:1px solid var(--border);background:#0d0d0d;padding:1.5rem 1.4rem}
 .phase-head{display:flex;align-items:baseline;gap:.7rem;margin-bottom:.9rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
 .phase-num{font-family:var(--mono);font-size:.7rem;letter-spacing:2px;color:var(--gray)}
 .phase-name{font-family:var(--mono);font-size:.74rem;letter-spacing:2.2px;text-transform:uppercase;color:var(--red-lite);margin:0;line-height:1.4}
 .tag-linked a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem}
 .chip-arrow{color:var(--red-lite);font-size:.85em;line-height:1}
 .tag-linked:hover a{color:var(--white)}
-@media(min-width:901px){.phase-card:last-child{grid-column:1/-1}}
-@media(max-width:900px){.phase-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+@media(min-width:901px){.phase-card:nth-last-child(-n+2){grid-column:span 3}}
+@media(max-width:900px){.phase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.phase-card{grid-column:auto}}
 @media(max-width:620px){.phase-grid{grid-template-columns:1fr}}
 /* ---------- proof block ---------- */
 .proof-block{margin-top:3.6rem;padding-top:2.2rem;border-top:1px solid var(--border)}
@@ -1265,7 +1265,7 @@ body{font-size:var(--fs-base);line-height:1.65}
       <p class="section-tag">Tradecraft</p>
       <h2 class="section-title" id="skills-title">Offensive tradecraft, end to end</h2>
       <p class="section-lead">From first scan to a report a team can act on. The tooling below is grouped in the order I work a target.</p>
-            <div class="phase-grid">
+                  <div class="phase-grid">
       <article class="phase-card">
         <div class="phase-head"><span class="phase-num">01</span><h3 class="phase-name">Reconnaissance</h3></div>
         <ul class="skill-tags">
@@ -1341,7 +1341,16 @@ body{font-size:var(--fs-base);line-height:1.65}
         </ul>
       </article>
       <article class="phase-card">
-        <div class="phase-head"><span class="phase-num">07</span><h3 class="phase-name">Methodology and reporting</h3></div>
+        <div class="phase-head"><span class="phase-num">07</span><h3 class="phase-name">Risk rating and reporting</h3></div>
+        <ul class="skill-tags">
+          <li class="tag">Risk assessment</li>
+          <li class="tag">CVSS scoring</li>
+          <li class="tag">Technical reporting</li>
+          <li class="tag">Agile / Scrum</li>
+        </ul>
+      </article>
+      <article class="phase-card">
+        <div class="phase-head"><span class="phase-num">08</span><h3 class="phase-name">Methodology</h3></div>
         <ul class="skill-tags">
           <li class="tag">Privilege escalation</li>
           <li class="tag">Lateral movement</li>
@@ -1349,10 +1358,6 @@ body{font-size:var(--fs-base);line-height:1.65}
           <li class="tag">MITRE ATT&amp;CK</li>
           <li class="tag">PTES</li>
           <li class="tag">NIST SP 800-115</li>
-          <li class="tag">Risk assessment</li>
-          <li class="tag">CVSS scoring</li>
-          <li class="tag">Technical reporting</li>
-          <li class="tag">Agile / Scrum</li>
           <li class="tag">Android pentesting</li>
           <li class="tag">APK reverse engineering</li>
         </ul>
