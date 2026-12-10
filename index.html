@@ -39,20 +39,20 @@
   <link rel="stylesheet" href="fonts.css">
   <style>
     :root {
-      --bg:        #0a0a0a;
-      --bg2:       #111111;
-      --bg3:       #161616;
-      --red:       #c0392b;
-      --red-lite:  #e74c3c;
-      --red-glow:  #c0392b55;
-      --red-dim:   #7b241c;
-      --white:     #f0f0f0;
-      --gray:      #8f8f8f;
-      --gray-lite: #bbbbbb;
-      --border:    #2a2a2a;
-      --mono:      'Share Tech Mono', ui-monospace, monospace;
-      --head:      'Rajdhani', system-ui, sans-serif;
-      --body:      'Inter', system-ui, sans-serif;
+      --bg:        var(--sv-color-canvas);
+      --bg2:       var(--sv-color-surface);
+      --bg3:       var(--sv-color-surface-raised);
+      --red:       var(--sv-color-red);
+      --red-lite:  var(--sv-color-red-bright);
+      --red-glow:  var(--sv-color-red-glow);
+      --red-dim:   var(--sv-color-red-dim);
+      --white:     var(--sv-color-text);
+      --gray:      var(--sv-color-text-subtle);
+      --gray-lite: var(--sv-color-text-muted);
+      --border:    var(--sv-color-border);
+      --mono:      var(--sv-font-mono);
+      --head:      var(--sv-font-display);
+      --body:      var(--sv-font-body);
       --nav-h:     4.25rem;
 
       /* Custom cursors: red-outlined arrow, and a ring + dot over links */
@@ -138,7 +138,7 @@
     }
     .nav-logo span { color: var(--gray); }
 
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
 
     .nav-links a {
       font-family: var(--head);
@@ -162,6 +162,16 @@
     }
     .nav-links a:hover { color: var(--white); }
     .nav-links a:hover::after { width: 100%; }
+    .nav-links a.nav-cv {
+      color: var(--white);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.7rem;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .nav-links a.nav-cv:hover { border-color: #4a4a4a; background: rgba(255,255,255,0.04); }
+    .nav-links a.nav-cv::after { display: none; }
+    .nav-links .nav-icons-li { padding-left: 0.9rem; border-left: 1px solid var(--border); }
+    .nav-links .nav-icons-li a::after { display: none; }
 
     .nav-toggle {
       display: none;
@@ -493,6 +503,15 @@
       color: var(--red);
       font-weight: bold;
     }
+    .exp-bullets li strong { color: var(--white); font-weight: 600; }
+    .exp-bullets li.exp-terms {
+      border-top: 1px solid var(--border);
+      margin-top: 0.35rem;
+      padding-top: 0.8rem;
+      color: var(--gray);
+      font-size: 0.82rem;
+    }
+    .exp-bullets li.exp-terms::before { content: ''; }
 
     /* ── SKILLS ── */
     #skills { background: var(--bg2); }
@@ -566,8 +585,9 @@
       transform-origin: left;
       transition: transform 0.4s;
     }
-    .project-card:hover { border-color: var(--red-dim); transform: translateY(-4px); }
+    .project-card:hover { border-color: var(--red-dim); transform: translateY(-2px); }
     .project-card:hover::after { transform: scaleX(1); }
+    .project-card:focus-within { border-color: #4a4a4a; }
 
     .project-number {
       font-family: var(--mono);
@@ -590,6 +610,10 @@
     }
     .project-desc { font-size: 0.9rem; color: var(--gray-lite); line-height: 1.7; }
     .project-desc + .project-desc { margin-top: 0.75rem; }
+    .project-desc.project-result {
+      border-left: 2px solid #3d3d3d;
+      padding: 0.65rem 0 0.65rem 1rem;
+    }
 
     .project-links { margin-top: auto; padding-top: 1.2rem; display: flex; gap: 1.5rem; flex-wrap: wrap; }
     .project-link {
@@ -694,6 +718,16 @@
     .footer-links a { text-decoration: none; transition: color 0.2s; }
     .footer-links a:hover { color: var(--red-lite); }
 
+    .exp-list { gap: 0; }
+    .exp-item { gap: clamp(1.25rem, 3.5vw, 3rem); padding-bottom: 1.75rem; }
+    .exp-item:not(:first-child) { padding-top: 1.75rem; }
+    .exp-meta { padding-top: 0.2rem; }
+    .exp-date { display: block; margin-bottom: 0.55rem; }
+    .exp-company { color: var(--gray-lite); letter-spacing: 0.08em; }
+    .exp-role { font-size: clamp(1.35rem, 2vw, 1.6rem); margin-bottom: 0.8rem; }
+    .exp-bullets { gap: 0.55rem; }
+    .exp-bullets li { max-width: 72ch; }
+
     /* Nav: keeps the extra CV link on one line between the tablet and mobile breakpoints */
     @media (max-width: 1040px) and (min-width: 769px) {
       .nav-links { gap: 1rem; }
@@ -725,6 +759,8 @@
       .nav-links.open { display: flex; }
       .nav-links a { display: block; padding: 0.8rem 0; font-size: 0.9rem; }
       .nav-links a::after { display: none; }
+      .nav-links .nav-icons-li { padding: 0.65rem 0 0; border-left: 0; border-top: 1px solid var(--border); }
+      .nav-links a.nav-cv { display: inline-block; padding: 0.55rem 0.8rem; }
     }
 
     @media (max-width: 768px) {
@@ -743,6 +779,8 @@
       .nav-links.open { display: flex; }
       .nav-links a { display: block; padding: 0.8rem 0; font-size: 0.9rem; }
       .nav-links a::after { display: none; }
+      .nav-links .nav-icons-li { padding: 0.65rem 0 0; border-left: 0; border-top: 1px solid var(--border); }
+      .nav-links a.nav-cv { display: inline-block; padding: 0.55rem 0.8rem; }
 
       #hero { padding: calc(var(--nav-h) + 2rem) 6% 4rem; }
       section { padding: 4rem 6%; }
@@ -906,7 +944,7 @@
     ]
   }
   </script>
-  <!-- Interaction layer: command palette, filters, progress, reveals -->
+  <!-- Shared interactions: scroll progress, section tracking, reveals, counters, copy controls, and write-up search/filters -->
   <link rel="stylesheet" href="ui.css">
   <script src="ui.js" defer></script>
 
@@ -925,6 +963,7 @@
 #hero{flex-direction:column;justify-content:center;align-items:stretch;padding:calc(var(--nav-h) + 2.5rem) 6% 1.5rem;min-height:100vh}
 .sv-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:4rem;align-items:center}
 .sv-pill{display:inline-flex;align-items:center;gap:.6rem;border:1px solid var(--border);background:#111;border-radius:999px;padding:.4rem 1rem;font:500 .85rem var(--body);color:var(--white);margin-bottom:1.6rem}
+.sv-eyebrow{font:400 .68rem var(--mono);letter-spacing:.13em;color:var(--gray);text-transform:uppercase;margin:0 0 1rem;line-height:1.5}
 .sv-dot{width:9px;height:9px;border-radius:50%;background:var(--red-lite);box-shadow:0 0 10px var(--red-lite)}
 .sv-title{font-family:var(--head);font-weight:600;font-size:clamp(2.6rem,6vw,5rem);line-height:1.05;letter-spacing:-.01em;color:var(--white);margin-bottom:1.6rem}
 .sv-title .red{color:var(--red-lite)}
@@ -948,6 +987,7 @@
 .about-photo img{display:block;width:100%;height:auto;aspect-ratio:16/15;object-fit:cover;object-position:50% 25%}
 @media(max-width:900px){.sv-hero{grid-template-columns:1fr;gap:2.2rem}.sv-panel{justify-self:center;max-width:420px}.sv-strip{grid-template-columns:1fr 1fr}.sv-strip li:nth-child(2){border-right:0}.sv-strip li:nth-child(-n+2){border-bottom:1px solid var(--border)}}
 @media(max-width:520px){.sv-strip{grid-template-columns:1fr}.sv-strip li{border-right:0;border-bottom:1px solid var(--border)}.sv-foot{flex-direction:column}}
+@media(max-width:600px){.sv-eyebrow{max-width:34ch;font-size:.62rem;letter-spacing:.1em}.sv-panel{border-radius:16px}}
 </style><style id="svfear-pass1">
 /* One scale: seven steps. Grays merged. Red only for links and the primary button. */
 :root{
@@ -970,6 +1010,7 @@ body{font-size:var(--fs-base);line-height:1.65}
 .wu-title{font-size:var(--fs-md);line-height:1.3}
 .project-number,.exp-date,.project-date,.sv-foot,.cert-issuer{font-size:var(--fs-xs)}
 .project-card.featured{border-color:var(--border)}
+.project-card{padding:clamp(1.3rem,2.5vw,2.1rem)}
 .project-card:hover{border-color:#3d3d3d}
 .tag:hover{border-color:#3d3d3d;color:var(--white)}
 .project-link:hover{border-color:var(--red-lite)}
@@ -986,8 +1027,8 @@ body{font-size:var(--fs-base);line-height:1.65}
 .htb-tile-num{color:var(--white) !important}
 .htb-chip.hard{color:var(--gray-lite) !important;border-color:var(--border) !important}
 .sv-chip-red{background:#161616e6 !important;border-color:var(--border) !important;color:var(--gray-lite) !important}
-.project-card.featured{border-color:var(--border) !important}
-.project-card.featured:hover{border-color:#3d3d3d !important}
+.project-card.featured{border-color:var(--border) !important;border-top-color:#3d3d3d !important}
+.project-card.featured:hover{border-color:#4a4a4a !important;border-top-color:#5a5a5a !important}
 /* projects: one featured row, then two halves */
 @media(min-width:761px){.projects-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
 @media(min-width:901px){
@@ -995,6 +1036,10 @@ body{font-size:var(--fs-base);line-height:1.65}
 .project-card.featured>*{grid-column:1}
 .project-card.featured>.project-number,.project-card.featured>.project-title,.project-card.featured>.project-date{grid-column:1/-1}
 .project-card.featured>.project-links{grid-column:2;grid-row:4;align-self:start;flex-direction:column;align-items:flex-start;gap:.75rem}
+.project-card.featured .project-title{font-size:clamp(1.5rem,2vw,1.9rem)}
+.project-number{color:var(--gray);letter-spacing:.16em}
+.project-date{line-height:1.6}
+.project-link{padding:0 0 .25rem}
 }
 .cap-num{color:var(--gray) !important}
 .wu-cat{color:var(--gray) !important}
@@ -1009,6 +1054,7 @@ body{font-size:var(--fs-base);line-height:1.65}
 .fig-link:hover img{opacity:.92}
 .fig-cap{display:none}
 @media(max-width:700px){.fig-cap{display:block;font:500 .72rem var(--mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);padding:.7rem .9rem;border-top:1px solid var(--border)}}
+@media(prefers-reduced-motion:reduce){.project-card:hover{transform:none}}
 /* ---------- tradecraft phases ---------- */
 .phase-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.25rem;margin-top:2.2rem}
 .phase-card{grid-column:span 2;border:1px solid var(--border);background:#0d0d0d;padding:1.5rem 1.4rem}
@@ -1026,6 +1072,39 @@ body{font-size:var(--fs-base);line-height:1.65}
 .proof-title{font-family:var(--head);font-size:var(--fs-lg);line-height:1.25;color:var(--white);margin:.2rem 0 .6rem}
 .proof-lead{margin:0 0 1.6rem;font-size:var(--fs-sm);line-height:1.7;color:var(--gray-lite);max-width:62ch}
 .proof-block .capp-list{margin-top:0}
+
+/* Focused visual evolution: clearer profile, experience and project hierarchy. */
+.sv-eyebrow{display:flex;align-items:center;gap:.7rem;color:var(--gray-lite);letter-spacing:.15em}
+.sv-eyebrow::before{content:"";width:1.5rem;height:1px;background:var(--red-lite);flex:none}
+.sv-role{display:inline-block;padding:0 0 .8rem;border-bottom:1px solid var(--border);color:var(--gray-lite)}
+.sv-sub{max-width:54ch}
+.sv-panel{border-radius:10px;box-shadow:0 24px 64px #000a,0 0 0 1px #c0392b30}
+.sv-foot{display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:0;align-items:stretch;border:1px solid var(--border);background:rgba(17,17,17,.58);padding:0}
+.sv-foot span{display:flex;align-items:center;min-height:3.25rem;padding:.8rem 1rem}
+.sv-foot span+span{border-left:1px solid var(--border)}
+.sv-foot span:nth-child(2){justify-content:center;text-align:center}
+.sv-foot span:last-child{justify-content:flex-end;text-align:right}
+
+#experience .exp-list{position:relative}
+#experience .exp-item:first-child{position:relative;margin-bottom:.65rem;padding:clamp(1.25rem,2.5vw,2rem);border:1px solid var(--border);border-left:2px solid var(--red-dim);background:linear-gradient(110deg,rgba(192,57,43,.055),var(--bg2) 68%)}
+#experience .exp-item:first-child .exp-date{color:var(--red-lite)!important}
+#experience .exp-item:first-child .exp-company{color:var(--gray-lite)}
+#experience .exp-item:first-child .exp-company+.exp-company{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:var(--gray);text-transform:none}
+#experience .exp-item:not(:first-child){border-bottom-color:#252525}
+
+#projects .project-card{border-top-color:#343434}
+#projects .project-card.featured{border-top:2px solid var(--red-dim)!important}
+#projects .project-card.featured .project-number{color:var(--red-lite)}
+#projects .project-card.featured .project-result{border-left-color:var(--red-dim);background:rgba(255,255,255,.018)}
+#projects .project-card:focus-within{border-color:var(--red-dim)}
+
+@media(max-width:760px){
+  .sv-foot{grid-template-columns:1fr}
+  .sv-foot span{min-height:0;padding:.7rem .85rem}
+  .sv-foot span+span{border-left:0;border-top:1px solid var(--border)}
+  .sv-foot span:nth-child(2),.sv-foot span:last-child{justify-content:flex-start;text-align:left}
+  #experience .exp-item:first-child{padding:1.2rem 1rem}
+}
 </style>
 </head>
 <body>
@@ -1036,14 +1115,14 @@ body{font-size:var(--fs-base);line-height:1.65}
     <a class="nav-logo" href="#hero" aria-label="Ahmed Mahmoud, back to top"><svg class="sv-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M29 5H11L4 13h19l-6 7H3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter"/><path d="M13 27h16l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" opacity=".65"/></svg><b class="sv-word">SVFEAR</b></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">MENU</button>
     <ul class="nav-links" id="nav-links">
-      <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
       <li><a href="#htb">HTB</a></li>
       <li><a href="#skills">Capabilities</a></li>
       <li><a href="writeups.html">Write-ups</a></li>
+      <li><a class="nav-cv" href="resume.pdf" download="Ahmed_Mahmoud_CV.pdf">CV</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li><a href="resume.pdf" download="Ahmed_Mahmoud_CV.pdf">CV</a></li>
       <li class="nav-icons-li"><a href="https://github.com/svfear" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg></a><a href="https://www.linkedin.com/in/ahmed-mahmoud-svfear4036742bb/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a href="mailto:ahmedmahmou5577@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13zm2.1.5 7.9 6.2L19.9 6H4.1zM20 7.9l-7.4 5.8a1 1 0 0 1-1.2 0L4 7.9V18h16V7.9z"/></svg></a></li>
     </ul>
   </nav>
@@ -1056,6 +1135,7 @@ body{font-size:var(--fs-base);line-height:1.65}
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-inner sv-hero">
         <div class="hero-content sv-copy">
+          <p class="sv-eyebrow">OFFENSIVE SECURITY &middot; PENETRATION TESTING &middot; VULNERABILITY RESEARCH</p>
           <h1 class="hero-name sv-title" id="hero-name">Ahmed Mahmoud</h1>
           <p class="sv-role">Offensive Security Engineer</p>
           <p class="sv-sub">I test web applications, networks and Active Directory the way an attacker would, then write up the chain so a team can fix it. NetProbe, my port scanner, is on PyPI, and the write-ups below are the box chains and Android labs behind it; the Hack The Box CPTS and CWES paths are complete, both exams pending.</p>
@@ -1077,6 +1157,24 @@ body{font-size:var(--fs-base);line-height:1.65}
       <p class="section-tag">Field record</p>
       <h2 class="section-title" id="exp-title">Experience</h2>
       <div class="exp-list">
+
+        <article class="exp-item">
+          <div class="exp-meta">
+            <div class="exp-date">DEC 2026 &ndash; PRESENT</div>
+            <div class="exp-company">TrazTech</div>
+            <div class="exp-company">Independent Contractor &middot; Remote</div>
+          </div>
+          <div class="exp-body">
+            <h3 class="exp-role">Associate: Offensive Security</h3>
+            <ul class="exp-bullets">
+              <li><strong>Penetration Testing:</strong> Web application, network, and infrastructure security assessment.</li>
+              <li><strong>Active Directory Security:</strong> Domain security assessment, attack-path analysis, and infrastructure testing.</li>
+              <li><strong>Vulnerability Research:</strong> Vulnerability analysis, exploitability assessment, and proof-of-concept development.</li>
+              <li><strong>AI/LLM Security:</strong> Security assessment of AI-powered applications, adversarial behavior, and potential attack vectors, where within engagement scope.</li>
+              <li class="exp-terms"><strong>Engagement Model:</strong> Project-based independent contractor engagement through the TrazTech Associate Network, with assignments governed by defined scopes and accepted Work Orders.</li>
+            </ul>
+          </div>
+        </article>
 
         <article class="exp-item">
           <div class="exp-meta">
@@ -1142,7 +1240,7 @@ body{font-size:var(--fs-base);line-height:1.65}
           <p class="project-desc">
             An async port scanner and service fingerprinter, published on PyPI as netprobe-scanner. TCP connect and SYN scans, UDP without elevated privileges, and a four-stage service and version detection pipeline whose signatures are a YAML file: 39 match rules, each a regex with a confidence score, so a new service is a text edit rather than a plugin. It also inspects TLS certificates, paces itself with adaptive timeouts and rate limiting, and writes a table, JSON, CSV and HTML report from a single run.
           </p>
-          <p class="project-desc">
+          <p class="project-desc project-result">
             In the published comparison on scanme.nmap.org, same host and same four ports, NetProbe was about five times faster to a service fingerprint, 3.7 seconds against nmap's 19.4, and named one of the four services where nmap named all four. Both numbers are the same fact: nmap sends dozens of probes per port, NetProbe sends one or two. On a full 65,535-port connect sweep it goes the other way, 8.3 seconds for nmap against 18.1. It is not an nmap replacement, and the benchmark says so with numbers, including where nmap beats it.
           </p>
           <p class="project-desc">
@@ -1194,9 +1292,12 @@ body{font-size:var(--fs-base);line-height:1.65}
       <h2 class="section-title" id="about-title">About</h2>
       <div class="about-grid">
         <div class="about-text">
-          <p>I started with a web penetration testing course in middle school and kept going: Cybrary, Udemy, HackThisSite, CTFs, then Hack The Box, which is where most of what I can do came from. Eighteen machines and Master rank at level 61, plus the CPTS and CWES paths, which run from recon to domain compromise across 250+ lab targets. Bug bounty has run alongside since 2019 on HackerOne and Intigriti: black-box web work, mostly injection, XSS, IDOR, SSRF, and authentication or access control flaws.</p>
-          <p>I did vulnerability research and wrote lab specifications at ExploitUs in the summer of 2026. Before that, a GRC internship at Vosyn AI, where I assessed their WordPress estate and wrote the remediation plan.</p>
-          <p>I am looking for penetration testing and red team work on real engagements. I write up what I learn here.</p>
+          <p>My interest in offensive security began in middle school with web penetration testing and developed through independent research, CTFs, and hands-on security labs. Hack The Box became a major part of that journey, where I've completed 18 machines and achieved Master rank at level 61. I've also completed the CPTS and CWES learning paths, covering methodologies ranging from reconnaissance to domain compromise across more than 250 lab targets.</p>
+          <p>Since 2019, I've pursued independent bug bounty research through HackerOne and Intigriti, focusing primarily on black-box web application security. My research has involved injection vulnerabilities, XSS, IDOR, SSRF, and authentication and access control weaknesses.</p>
+          <p>Professionally, I've contributed to offensive security research and lab development as an Offensive Security Engineer Intern at ExploitUs, where I researched vulnerabilities, validated exploitability, developed Python proof-of-concept scripts, and contributed specifications for four security labs. I also completed a GRC internship at Vosyn AI, assessing its WordPress environment and developing prioritized remediation recommendations.</p>
+          <p>I'm currently an Associate: Offensive Security at TrazTech through its independent contractor network, with project-based assignments governed by defined scopes and accepted Work Orders.</p>
+          <p>My focus is on web application, network and infrastructure penetration testing, Active Directory security, and vulnerability research. I'm interested in opportunities to contribute to real-world security assessments, strengthen offensive security methodologies, and turn technical findings into actionable security improvements.</p>
+          <p>I document my research, projects, and technical findings throughout this portfolio.</p>
         </div>
         <div class="about-certs">
           <figure class="about-photo"><picture><source type="image/webp" srcset="ahmed-about-640.webp"><img src="ahmed-about.jpg" alt="Ahmed Mahmoud" width="640" height="600" loading="lazy" decoding="async"></picture></figure>
@@ -1647,7 +1748,7 @@ body{font-size:var(--fs-base);line-height:1.65}
 
   </main>
 
- <footer>
+ <footer id="site-footer">
   <div class="foot-grid">
     <div class="foot-col">
       <div class="foot-brand"><svg class="sv-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M29 5H11L4 13h19l-6 7H3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter"/><path d="M13 27h16l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" opacity=".65"/></svg><b class="sv-word">SVFEAR</b></div>
@@ -1664,6 +1765,11 @@ body{font-size:var(--fs-base);line-height:1.65}
     </div>
     <div class="foot-col">
       <div class="foot-head">Write-ups</div>
+      <div class="foot-rec-label">Recommended</div>
+      <a class="foot-rec" href="intent-attack-surface-writeup.html"><span class="foot-rec-title">Intent Attack Surface</span><span class="foot-rec-meta">17 Android labs</span></a>
+      <a class="foot-rec" href="administrator-htb-writeup.html"><span class="foot-rec-title">Administrator</span><span class="foot-rec-meta">HTB &middot; Windows</span></a>
+      <a class="foot-rec" href="cat-htb-writeup.html"><span class="foot-rec-title">Cat</span><span class="foot-rec-meta">HTB &middot; Linux</span></a>
+      <div class="foot-rec-label foot-rec-label-more">More write-ups</div>
       <a href="writeups.html">All write-ups</a>
       <a href="web-pen-methedology.html">Web pentest methodology</a>
       <a href="htb-footprinting-lab-hard.html">Footprinting lab (hard)</a>
@@ -1681,9 +1787,22 @@ body{font-size:var(--fs-base);line-height:1.65}
       <a href="resume.pdf" target="_blank" rel="noopener">CV (PDF)</a>
     </div>
   </div>
+  <div class="foot-focus" role="group" aria-label="Practice areas">
+    <div class="foot-focus-head">Practice Areas</div>
+    <ul class="foot-focus-list">
+      <li>Offensive Security Engineering</li>
+      <li>Penetration Testing</li>
+      <li>Vulnerability Research</li>
+      <li>Security Tool Development</li>
+      <li>Web, Network &amp; Infrastructure Testing</li>
+      <li>Active Directory Security</li>
+      <li>Android Security</li>
+      <li>AI Security Testing</li>
+    </ul>
+  </div>
   <div class="foot-bottom">
     <span>&copy; 2026 Ahmed Mahmoud</span>
-    <span>Hand-written HTML, CSS and JavaScript &middot; <a href="https://github.com/svfear/cyberseeker" target="_blank" rel="noopener">source on GitHub</a></span>
+    <span>A framework-free portfolio built with HTML, CSS and JavaScript &middot; <a href="https://github.com/svfear/cyberseeker" target="_blank" rel="noopener">source on GitHub</a></span>
   </div>
 </footer>
 

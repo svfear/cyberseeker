@@ -27,7 +27,7 @@ main { max-width: 70ch; margin: 0 auto; }
 
   <!-- Article theme: matches the main site palette -->
   <link rel="stylesheet" href="article.css">
-  <!-- Interaction layer: command palette, filters, progress, reveals -->
+  <!-- Shared interactions: scroll progress, section tracking, reveals, counters, copy controls, and write-up search/filters -->
   <link rel="stylesheet" href="ui.css">
   <script src="ui.js" defer></script>
 
@@ -256,7 +256,7 @@ id=1&amp;name=ahmed&amp;x=test
 
 <hr />
 
-<h2>🧠 Bonus: Get Resolved IPs</h2>
+<h2 id="-bonus-get-resolved-ips">🧠 Bonus: Get Resolved IPs</h2>
 <ul>
 <li>Resolve IPs from alive subdomains:
 <pre><code>cat alive.txt | httpx -o ip.txt -silent
@@ -265,7 +265,7 @@ id=1&amp;name=ahmed&amp;x=test
 
 <hr />
 
-<h2>🧰 WordPress-Specific Enumeration</h2>
+<h2 id="-wordpress-specific-enumeration">🧰 WordPress-Specific Enumeration</h2>
 <ul>
 <li>WordPress user enumeration:
 <pre><code>wpscan --url target.com --enumerate u
@@ -283,7 +283,7 @@ id=1&amp;name=ahmed&amp;x=test
 
 <hr />
 
-<h2>🔧 Bonus Tools</h2>
+<h2 id="-bonus-tools">🔧 Bonus Tools</h2>
 <ul>
 <li><a href="https://github.com/projectdiscovery/subfinder">subfinder</a> - Subdomain discovery</li>
 <li><a href="https://github.com/projectdiscovery/httpx">httpx</a> - Fast HTTP toolkit</li>

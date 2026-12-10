@@ -5,19 +5,47 @@
    ============================================================ */
 
 :root {
-  --ui-red:        #e74c3c;
-  --ui-red-deep:   #c0392b;
-  --ui-red-dim:    #7b241c;
-  --ui-bg:         #0a0a0a;
-  --ui-panel:      #111111;
-  --ui-panel-2:    #161616;
-  --ui-border:     #2a2a2a;
-  --ui-white:      #f0f0f0;
-  --ui-gray:       #8f8f8f;
-  --ui-gray-lite:  #bbbbbb;
-  --ui-mono:       'Share Tech Mono', ui-monospace, monospace;
-  --ui-head:       'Rajdhani', system-ui, sans-serif;
-  --ui-body:       'Inter', system-ui, sans-serif;
+  /* Svfear design tokens: existing palette, typography and spacing scale. */
+  --sv-color-canvas:       #0a0a0a;
+  --sv-color-surface:      #111111;
+  --sv-color-surface-raised: #161616;
+  --sv-color-red:          #c0392b;
+  --sv-color-red-bright:   #e74c3c;
+  --sv-color-red-dim:      #7b241c;
+  --sv-color-red-glow:     #c0392b55;
+  --sv-color-text:         #f0f0f0;
+  --sv-color-text-muted:   #bbbbbb;
+  --sv-color-text-subtle:  #8f8f8f;
+  --sv-color-border:       #2a2a2a;
+
+  --sv-font-mono: 'Share Tech Mono', ui-monospace, monospace;
+  --sv-font-display: 'Rajdhani', system-ui, sans-serif;
+  --sv-font-body: 'Inter', system-ui, sans-serif;
+
+  --sv-space-1: 0.25rem;
+  --sv-space-2: 0.5rem;
+  --sv-space-3: 0.75rem;
+  --sv-space-4: 1rem;
+  --sv-space-5: 1.5rem;
+  --sv-space-6: 2rem;
+  --sv-space-7: 3rem;
+  --sv-space-section: clamp(4rem, 7vw, 6rem);
+  --sv-measure-copy: 68ch;
+
+  /* Compatibility aliases keep existing page and component CSS stable. */
+  --ui-red: var(--sv-color-red-bright);
+  --ui-red-deep: var(--sv-color-red);
+  --ui-red-dim: var(--sv-color-red-dim);
+  --ui-bg: var(--sv-color-canvas);
+  --ui-panel: var(--sv-color-surface);
+  --ui-panel-2: var(--sv-color-surface-raised);
+  --ui-border: var(--sv-color-border);
+  --ui-white: var(--sv-color-text);
+  --ui-gray: var(--sv-color-text-subtle);
+  --ui-gray-lite: var(--sv-color-text-muted);
+  --ui-mono: var(--sv-font-mono);
+  --ui-head: var(--sv-font-display);
+  --ui-body: var(--sv-font-body);
 }
 
 /* ---------- scroll progress ---------- */
@@ -587,6 +615,66 @@
   transition: color .2s;
 }
 .foot-col a:hover { color: var(--ui-red); }
+.foot-rec-label {
+  margin: .85rem 0 .35rem;
+  font-family: var(--ui-mono);
+  font-size: .58rem;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--ui-red);
+}
+.foot-rec-label-more { margin-top: .9rem; color: var(--ui-gray); }
+.foot-col a.foot-rec {
+  padding: .48rem .6rem;
+  margin: .28rem 0;
+  border: 1px solid var(--ui-border);
+  border-left: 2px solid var(--ui-red-dim);
+  background: rgba(255,255,255,.018);
+}
+.foot-col a.foot-rec:hover { border-color: var(--ui-red-dim); }
+.foot-rec-title, .foot-rec-meta { display: block; }
+.foot-rec-title { color: var(--ui-gray-lite); }
+.foot-rec-meta {
+  margin-top: .14rem;
+  font-family: var(--ui-mono);
+  font-size: .62rem;
+  letter-spacing: .04em;
+  color: var(--ui-gray);
+}
+.foot-focus {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto 1.5rem;
+  padding: 1rem 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  border-top: 1px solid var(--ui-border);
+  border-bottom: 1px solid var(--ui-border);
+}
+.foot-focus-head {
+  flex: none;
+  padding-top: .25rem;
+  font-family: var(--ui-mono);
+  font-size: .62rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ui-red);
+}
+.foot-focus-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem .55rem;
+  list-style: none;
+}
+.foot-focus-list li {
+  padding: .18rem .5rem;
+  border: 1px solid var(--ui-border);
+  font-family: var(--ui-mono);
+  font-size: .64rem;
+  letter-spacing: .02em;
+  color: var(--ui-gray-lite);
+}
 .foot-bottom {
   width: 100%;
   display: flex;
@@ -605,6 +693,7 @@
 @media (max-width: 860px) {
   .foot-grid { grid-template-columns: 1fr 1fr; gap: 1.6rem; }
   .foot-bottom { flex-direction: column; gap: .4rem; }
+  .foot-focus { flex-direction: column; gap: .65rem; }
 }
 
 /* ---------- tag row on small screens ---------- */

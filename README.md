@@ -22,7 +22,7 @@ Live: https://svfear.github.io/cyberseeker/
 | `cowboyhacker.html` | TryHackMe CowBoyHacker walkthrough |
 | `fowsniff.html` | TryHackMe FowSniff walkthrough |
 | `learn-cybersec.html` | Getting-started guide for beginners |
-| `ui.css`, `ui.js` | Shared interaction layer: command palette, scroll progress, section spy, reveals, counters, write-up filters, reading time |
+| `ui.css`, `ui.js` | Shared interface layer: scroll progress, section spy, reveals, counters, write-up search and filters, copy controls, reading time |
 | `article.css` | Shared article theme so write-up pages match the main site |
 | `assets/`, `assets2/` | Screenshots used by the write-ups |
 | `resume.pdf` | CV |
@@ -38,9 +38,9 @@ Live: https://svfear.github.io/cyberseeker/
 
 Hand-written HTML, CSS and vanilla JavaScript. No framework, no build step, no package manager, no trackers.
 
-- `ui.js` is a single ~26 KB file. It builds the command palette (Ctrl/Cmd+K or `/`) from the page itself, so every page gets search without a second copy of the index.
+- On `writeups.html`, press `/` to focus the write-up search field. Search and category or tag filters update the URL so filtered views can be shared directly.
 - Motion respects `prefers-reduced-motion`. Content is visible without JavaScript: the script only adds classes.
-- Keyboard: skip link, focus-visible outlines, arrow keys and Enter in the palette, `/` to search.
+- Keyboard: skip link, focus-visible outlines, native control behavior, and `/` to focus write-up search.
 
 ## Contact
 

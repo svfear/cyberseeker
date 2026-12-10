@@ -91,7 +91,12 @@ body {
   .site-bar-links { gap: .8rem; }
 }
 @media (max-width: 560px) {
-  .site-bar-links > a { display: none; }
+  .site-bar { padding: 0 0.9rem; }
+  .site-bar-links { gap: 0.6rem; }
+  .site-bar-links a { font-size: 0.58rem; letter-spacing: 1px; }
+}
+@media (max-width: 359px) {
+  .site-bar-links a:last-child { display: none; }
 }
 
 /* ---------- typography ---------- */

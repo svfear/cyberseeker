@@ -11,20 +11,20 @@
   <link rel="stylesheet" href="fonts.css">
   <style>
     :root {
-      --bg:        #0a0a0a;
-      --bg2:       #111111;
-      --bg3:       #161616;
-      --red:       #c0392b;
-      --red-lite:  #e74c3c;
-      --red-glow:  #c0392b55;
-      --red-dim:   #7b241c;
-      --white:     #f0f0f0;
-      --gray:      #8f8f8f;
-      --gray-lite: #bbbbbb;
-      --border:    #2a2a2a;
-      --mono:      'Share Tech Mono', ui-monospace, monospace;
-      --head:      'Rajdhani', system-ui, sans-serif;
-      --body:      'Inter', system-ui, sans-serif;
+      --bg:        var(--sv-color-canvas);
+      --bg2:       var(--sv-color-surface);
+      --bg3:       var(--sv-color-surface-raised);
+      --red:       var(--sv-color-red);
+      --red-lite:  var(--sv-color-red-bright);
+      --red-glow:  var(--sv-color-red-glow);
+      --red-dim:   var(--sv-color-red-dim);
+      --white:     var(--sv-color-text);
+      --gray:      var(--sv-color-text-subtle);
+      --gray-lite: var(--sv-color-text-muted);
+      --border:    var(--sv-color-border);
+      --mono:      var(--sv-font-mono);
+      --head:      var(--sv-font-display);
+      --body:      var(--sv-font-body);
       --nav-h:     4.25rem;
 
       /* Custom cursors: red-outlined arrow, and a ring + dot over links */
@@ -719,25 +719,27 @@
     /* ── WRITE-UPS INDEX ── */
     #writeups { padding-top: calc(var(--nav-h) + 4rem); min-height: 100vh; }
     .wu-intro { color: var(--gray-lite); max-width: 640px; margin-bottom: 2rem; font-size: 0.95rem; }
-    .wu-filters { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2rem; }
-    .wu-chip { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase; color: var(--gray-lite); background: transparent; border: 1px solid var(--border); padding: 0.45rem 0.9rem; transition: color .2s, border-color .2s, background .2s; }
+    .wu-filters { display: flex; gap: 0.55rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .wu-chip { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; color: var(--gray-lite); background: transparent; border: 1px solid var(--border); padding: 0.5rem 0.85rem; transition: color .2s, border-color .2s, background .2s; }
     .wu-chip:hover { color: var(--white); border-color: var(--red-dim); }
     .wu-chip[aria-pressed="true"] { color: var(--white); border-color: var(--red); background: var(--red-glow); }
-    .wu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; list-style: none; }
-    .wu-card { display: flex; flex-direction: column; height: 100%; padding: 1.5rem; background: var(--bg3); border: 1px solid var(--border); text-decoration: none; color: var(--gray-lite); transition: border-color .25s, transform .25s; }
-    .wu-card:hover { border-color: var(--red-dim); transform: translateY(-3px); color: var(--white); }
+    .wu-chip:focus-visible, .wu-card:focus-visible { outline: 2px solid var(--red-lite); outline-offset: 3px; }
+    .wu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1rem; list-style: none; }
+    .wu-card { display: flex; flex-direction: column; height: 100%; padding: 1.35rem; background: var(--bg3); border: 1px solid var(--border); text-decoration: none; color: var(--gray-lite); transition: border-color .2s, transform .2s, background-color .2s; }
+    .wu-card:hover { border-color: var(--red-dim); background-color: #141414; transform: translateY(-2px); color: var(--white); }
+    .wu-card:focus-visible { border-color: var(--red-dim); }
     .wu-meta { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.8rem; }
     .wu-cat { color: var(--red-lite); white-space: nowrap; }
     .wu-level { color: var(--gray); }
-    .wu-title { font-family: var(--head); font-size: 1.3rem; font-weight: 700; color: var(--white); line-height: 1.25; margin-bottom: 0.6rem; }
-    .wu-sum { font-size: 0.88rem; line-height: 1.65; margin-bottom: 1rem; }
+    .wu-title { font-family: var(--head); font-size: 1.28rem; font-weight: 700; color: var(--white); line-height: 1.25; margin-bottom: 0.65rem; }
+    .wu-sum { font-size: 0.9rem; line-height: 1.7; margin-bottom: 1rem; }
     .wu-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; padding-top: 0.5rem; }
     .wu-tag { font-family: var(--mono); font-size: 0.68rem; color: var(--gray); border: 1px solid var(--border); padding: 0.15rem 0.5rem; }
     .wu-read { font-family: var(--mono); font-size: 0.78rem; color: var(--red-lite); margin-top: 1rem; }
     .wu-count { font-family: var(--mono); font-size: 0.75rem; color: var(--gray); margin-bottom: 1rem; }
-    @media (max-width: 768px) { #writeups { padding-left: 6%; padding-right: 6%; } }
+    @media (max-width: 768px) { #writeups { padding-left: 6%; padding-right: 6%; } .wu-grid { gap: 0.8rem; } }
   </style>
-  <!-- Interaction layer: command palette, filters, progress, reveals -->
+  <!-- Shared interactions: scroll progress, section tracking, reveals, counters, copy controls, and write-up search/filters -->
   <link rel="stylesheet" href="ui.css">
   <script src="ui.js" defer></script>
 
@@ -914,7 +916,7 @@
       </ul>
     </section>
   </main>
-  <footer>
+  <footer id="site-footer">
   <div class="foot-grid">
     <div class="foot-col">
       <div class="foot-brand"><svg class="sv-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M29 5H11L4 13h19l-6 7H3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter"/><path d="M13 27h16l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" opacity=".65"/></svg><b class="sv-word">SVFEAR</b></div>
@@ -927,11 +929,16 @@
       <a href="index.html#projects">Projects</a>
       <a href="index.html#htb">Hack The Box</a>
       <a href="index.html#skills">Capabilities</a>
-      <a href="index.html#colophon">Colophon</a>
+      <a href="index.html#site-footer">Colophon</a>
       <a href="index.html#contact">Contact</a>
     </div>
     <div class="foot-col">
       <div class="foot-head">Write-ups</div>
+      <div class="foot-rec-label">Recommended</div>
+      <a class="foot-rec" href="intent-attack-surface-writeup.html"><span class="foot-rec-title">Intent Attack Surface</span><span class="foot-rec-meta">17 Android labs</span></a>
+      <a class="foot-rec" href="administrator-htb-writeup.html"><span class="foot-rec-title">Administrator</span><span class="foot-rec-meta">HTB &middot; Windows</span></a>
+      <a class="foot-rec" href="cat-htb-writeup.html"><span class="foot-rec-title">Cat</span><span class="foot-rec-meta">HTB &middot; Linux</span></a>
+      <div class="foot-rec-label foot-rec-label-more">More write-ups</div>
       <a href="writeups.html">All write-ups</a>
       <a href="web-pen-methedology.html">Web pentest methodology</a>
       <a href="htb-footprinting-lab-hard.html">Footprinting lab (hard)</a>
@@ -949,9 +956,22 @@
       <a href="resume.pdf" target="_blank" rel="noopener">CV (PDF)</a>
     </div>
   </div>
+  <div class="foot-focus" role="group" aria-label="Practice areas">
+    <div class="foot-focus-head">Practice Areas</div>
+    <ul class="foot-focus-list">
+      <li>Offensive Security Engineering</li>
+      <li>Penetration Testing</li>
+      <li>Vulnerability Research</li>
+      <li>Security Tool Development</li>
+      <li>Web, Network &amp; Infrastructure Testing</li>
+      <li>Active Directory Security</li>
+      <li>Android Security</li>
+      <li>AI Security Testing</li>
+    </ul>
+  </div>
   <div class="foot-bottom">
     <span>&copy; 2026 Ahmed Mahmoud</span>
-    <span>Hand-built static site &middot; no frameworks</span>
+    <span>A framework-free portfolio built with HTML, CSS and JavaScript.</span>
   </div>
 </footer>
   <script>
