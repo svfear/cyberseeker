@@ -585,7 +585,7 @@
       transform-origin: left;
       transition: transform 0.4s;
     }
-    .project-card:hover { border-color: var(--red-dim); transform: translateY(-2px); }
+    .project-card:hover { border-color: var(--red-dim); transform: translateY(-4px); }
     .project-card:hover::after { transform: scaleX(1); }
     .project-card:focus-within { border-color: #4a4a4a; }
 
@@ -610,10 +610,6 @@
     }
     .project-desc { font-size: 0.9rem; color: var(--gray-lite); line-height: 1.7; }
     .project-desc + .project-desc { margin-top: 0.75rem; }
-    .project-desc.project-result {
-      border-left: 2px solid #3d3d3d;
-      padding: 0.65rem 0 0.65rem 1rem;
-    }
 
     .project-links { margin-top: auto; padding-top: 1.2rem; display: flex; gap: 1.5rem; flex-wrap: wrap; }
     .project-link {
@@ -717,16 +713,6 @@
     .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
     .footer-links a { text-decoration: none; transition: color 0.2s; }
     .footer-links a:hover { color: var(--red-lite); }
-
-    .exp-list { gap: 0; }
-    .exp-item { gap: clamp(1.25rem, 3.5vw, 3rem); padding-bottom: 1.75rem; }
-    .exp-item:not(:first-child) { padding-top: 1.75rem; }
-    .exp-meta { padding-top: 0.2rem; }
-    .exp-date { display: block; margin-bottom: 0.55rem; }
-    .exp-company { color: var(--gray-lite); letter-spacing: 0.08em; }
-    .exp-role { font-size: clamp(1.35rem, 2vw, 1.6rem); margin-bottom: 0.8rem; }
-    .exp-bullets { gap: 0.55rem; }
-    .exp-bullets li { max-width: 72ch; }
 
     /* Nav: keeps the extra CV link on one line between the tablet and mobile breakpoints */
     @media (max-width: 1040px) and (min-width: 769px) {
@@ -963,7 +949,6 @@
 #hero{flex-direction:column;justify-content:center;align-items:stretch;padding:calc(var(--nav-h) + 2.5rem) 6% 1.5rem;min-height:100vh}
 .sv-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:4rem;align-items:center}
 .sv-pill{display:inline-flex;align-items:center;gap:.6rem;border:1px solid var(--border);background:#111;border-radius:999px;padding:.4rem 1rem;font:500 .85rem var(--body);color:var(--white);margin-bottom:1.6rem}
-.sv-eyebrow{font:400 .68rem var(--mono);letter-spacing:.13em;color:var(--gray);text-transform:uppercase;margin:0 0 1rem;line-height:1.5}
 .sv-dot{width:9px;height:9px;border-radius:50%;background:var(--red-lite);box-shadow:0 0 10px var(--red-lite)}
 .sv-title{font-family:var(--head);font-weight:600;font-size:clamp(2.6rem,6vw,5rem);line-height:1.05;letter-spacing:-.01em;color:var(--white);margin-bottom:1.6rem}
 .sv-title .red{color:var(--red-lite)}
@@ -987,7 +972,6 @@
 .about-photo img{display:block;width:100%;height:auto;aspect-ratio:16/15;object-fit:cover;object-position:50% 25%}
 @media(max-width:900px){.sv-hero{grid-template-columns:1fr;gap:2.2rem}.sv-panel{justify-self:center;max-width:420px}.sv-strip{grid-template-columns:1fr 1fr}.sv-strip li:nth-child(2){border-right:0}.sv-strip li:nth-child(-n+2){border-bottom:1px solid var(--border)}}
 @media(max-width:520px){.sv-strip{grid-template-columns:1fr}.sv-strip li{border-right:0;border-bottom:1px solid var(--border)}.sv-foot{flex-direction:column}}
-@media(max-width:600px){.sv-eyebrow{max-width:34ch;font-size:.62rem;letter-spacing:.1em}.sv-panel{border-radius:16px}}
 </style><style id="svfear-pass1">
 /* One scale: seven steps. Grays merged. Red only for links and the primary button. */
 :root{
@@ -1010,7 +994,6 @@ body{font-size:var(--fs-base);line-height:1.65}
 .wu-title{font-size:var(--fs-md);line-height:1.3}
 .project-number,.exp-date,.project-date,.sv-foot,.cert-issuer{font-size:var(--fs-xs)}
 .project-card.featured{border-color:var(--border)}
-.project-card{padding:clamp(1.3rem,2.5vw,2.1rem)}
 .project-card:hover{border-color:#3d3d3d}
 .tag:hover{border-color:#3d3d3d;color:var(--white)}
 .project-link:hover{border-color:var(--red-lite)}
@@ -1027,8 +1010,8 @@ body{font-size:var(--fs-base);line-height:1.65}
 .htb-tile-num{color:var(--white) !important}
 .htb-chip.hard{color:var(--gray-lite) !important;border-color:var(--border) !important}
 .sv-chip-red{background:#161616e6 !important;border-color:var(--border) !important;color:var(--gray-lite) !important}
-.project-card.featured{border-color:var(--border) !important;border-top-color:#3d3d3d !important}
-.project-card.featured:hover{border-color:#4a4a4a !important;border-top-color:#5a5a5a !important}
+.project-card.featured{border-color:var(--border) !important}
+.project-card.featured:hover{border-color:#3d3d3d !important}
 /* projects: one featured row, then two halves */
 @media(min-width:761px){.projects-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
 @media(min-width:901px){
@@ -1036,10 +1019,6 @@ body{font-size:var(--fs-base);line-height:1.65}
 .project-card.featured>*{grid-column:1}
 .project-card.featured>.project-number,.project-card.featured>.project-title,.project-card.featured>.project-date{grid-column:1/-1}
 .project-card.featured>.project-links{grid-column:2;grid-row:4;align-self:start;flex-direction:column;align-items:flex-start;gap:.75rem}
-.project-card.featured .project-title{font-size:clamp(1.5rem,2vw,1.9rem)}
-.project-number{color:var(--gray);letter-spacing:.16em}
-.project-date{line-height:1.6}
-.project-link{padding:0 0 .25rem}
 }
 .cap-num{color:var(--gray) !important}
 .wu-cat{color:var(--gray) !important}
@@ -1073,38 +1052,6 @@ body{font-size:var(--fs-base);line-height:1.65}
 .proof-lead{margin:0 0 1.6rem;font-size:var(--fs-sm);line-height:1.7;color:var(--gray-lite);max-width:62ch}
 .proof-block .capp-list{margin-top:0}
 
-/* Focused visual evolution: clearer profile, experience and project hierarchy. */
-.sv-eyebrow{display:flex;align-items:center;gap:.7rem;color:var(--gray-lite);letter-spacing:.15em}
-.sv-eyebrow::before{content:"";width:1.5rem;height:1px;background:var(--red-lite);flex:none}
-.sv-role{display:inline-block;padding:0 0 .8rem;border-bottom:1px solid var(--border);color:var(--gray-lite)}
-.sv-sub{max-width:54ch}
-.sv-panel{border-radius:10px;box-shadow:0 24px 64px #000a,0 0 0 1px #c0392b30}
-.sv-foot{display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:0;align-items:stretch;border:1px solid var(--border);background:rgba(17,17,17,.58);padding:0}
-.sv-foot span{display:flex;align-items:center;min-height:3.25rem;padding:.8rem 1rem}
-.sv-foot span+span{border-left:1px solid var(--border)}
-.sv-foot span:nth-child(2){justify-content:center;text-align:center}
-.sv-foot span:last-child{justify-content:flex-end;text-align:right}
-
-#experience .exp-list{position:relative}
-#experience .exp-item:first-child{position:relative;margin-bottom:.65rem;padding:clamp(1.25rem,2.5vw,2rem);border:1px solid var(--border);border-left:2px solid var(--red-dim);background:linear-gradient(110deg,rgba(192,57,43,.055),var(--bg2) 68%)}
-#experience .exp-item:first-child .exp-date{color:var(--red-lite)!important}
-#experience .exp-item:first-child .exp-company{color:var(--gray-lite)}
-#experience .exp-item:first-child .exp-company+.exp-company{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:var(--gray);text-transform:none}
-#experience .exp-item:not(:first-child){border-bottom-color:#252525}
-
-#projects .project-card{border-top-color:#343434}
-#projects .project-card.featured{border-top:2px solid var(--red-dim)!important}
-#projects .project-card.featured .project-number{color:var(--red-lite)}
-#projects .project-card.featured .project-result{border-left-color:var(--red-dim);background:rgba(255,255,255,.018)}
-#projects .project-card:focus-within{border-color:var(--red-dim)}
-
-@media(max-width:760px){
-  .sv-foot{grid-template-columns:1fr}
-  .sv-foot span{min-height:0;padding:.7rem .85rem}
-  .sv-foot span+span{border-left:0;border-top:1px solid var(--border)}
-  .sv-foot span:nth-child(2),.sv-foot span:last-child{justify-content:flex-start;text-align:left}
-  #experience .exp-item:first-child{padding:1.2rem 1rem}
-}
 </style>
 </head>
 <body>

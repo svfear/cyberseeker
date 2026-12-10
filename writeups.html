@@ -719,25 +719,25 @@
     /* ── WRITE-UPS INDEX ── */
     #writeups { padding-top: calc(var(--nav-h) + 4rem); min-height: 100vh; }
     .wu-intro { color: var(--gray-lite); max-width: 640px; margin-bottom: 2rem; font-size: 0.95rem; }
-    .wu-filters { display: flex; gap: 0.55rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
-    .wu-chip { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; color: var(--gray-lite); background: transparent; border: 1px solid var(--border); padding: 0.5rem 0.85rem; transition: color .2s, border-color .2s, background .2s; }
+    .wu-filters { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .wu-chip { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase; color: var(--gray-lite); background: transparent; border: 1px solid var(--border); padding: 0.45rem 0.9rem; transition: color .2s, border-color .2s, background .2s; }
     .wu-chip:hover { color: var(--white); border-color: var(--red-dim); }
     .wu-chip[aria-pressed="true"] { color: var(--white); border-color: var(--red); background: var(--red-glow); }
     .wu-chip:focus-visible, .wu-card:focus-visible { outline: 2px solid var(--red-lite); outline-offset: 3px; }
-    .wu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1rem; list-style: none; }
-    .wu-card { display: flex; flex-direction: column; height: 100%; padding: 1.35rem; background: var(--bg3); border: 1px solid var(--border); text-decoration: none; color: var(--gray-lite); transition: border-color .2s, transform .2s, background-color .2s; }
-    .wu-card:hover { border-color: var(--red-dim); background-color: #141414; transform: translateY(-2px); color: var(--white); }
+    .wu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; list-style: none; }
+    .wu-card { display: flex; flex-direction: column; height: 100%; padding: 1.5rem; background: var(--bg3); border: 1px solid var(--border); text-decoration: none; color: var(--gray-lite); transition: border-color .25s, transform .25s; }
+    .wu-card:hover { border-color: var(--red-dim); transform: translateY(-3px); color: var(--white); }
     .wu-card:focus-visible { border-color: var(--red-dim); }
     .wu-meta { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.8rem; }
     .wu-cat { color: var(--red-lite); white-space: nowrap; }
     .wu-level { color: var(--gray); }
-    .wu-title { font-family: var(--head); font-size: 1.28rem; font-weight: 700; color: var(--white); line-height: 1.25; margin-bottom: 0.65rem; }
-    .wu-sum { font-size: 0.9rem; line-height: 1.7; margin-bottom: 1rem; }
+    .wu-title { font-family: var(--head); font-size: 1.3rem; font-weight: 700; color: var(--white); line-height: 1.25; margin-bottom: 0.6rem; }
+    .wu-sum { font-size: 0.88rem; line-height: 1.65; margin-bottom: 1rem; }
     .wu-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; padding-top: 0.5rem; }
     .wu-tag { font-family: var(--mono); font-size: 0.68rem; color: var(--gray); border: 1px solid var(--border); padding: 0.15rem 0.5rem; }
     .wu-read { font-family: var(--mono); font-size: 0.78rem; color: var(--red-lite); margin-top: 1rem; }
     .wu-count { font-family: var(--mono); font-size: 0.75rem; color: var(--gray); margin-bottom: 1rem; }
-    @media (max-width: 768px) { #writeups { padding-left: 6%; padding-right: 6%; } .wu-grid { gap: 0.8rem; } }
+    @media (max-width: 768px) { #writeups { padding-left: 6%; padding-right: 6%; } }
   </style>
   <!-- Shared interactions: scroll progress, section tracking, reveals, counters, copy controls, and write-up search/filters -->
   <link rel="stylesheet" href="ui.css">
