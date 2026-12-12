@@ -512,6 +512,24 @@
       font-size: 0.82rem;
     }
     .exp-bullets li.exp-terms::before { content: ''; }
+    /* Credential verification link on the TrazTech entry */
+    .exp-verify {
+      display: inline-block;
+      margin-left: 0.7rem;
+      vertical-align: 0.3em;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.5px;
+      color: var(--red-lite);
+      text-decoration: none;
+      border-bottom: 1px solid var(--red-dim);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .exp-verify:hover { color: var(--white); border-color: var(--red-lite); }
+    @media (max-width: 600px) {
+      .exp-verify { display: block; margin-left: 0; margin-top: 0.4rem; }
+    }
 
     /* ── SKILLS ── */
     #skills { background: var(--bg2); }
@@ -1112,7 +1130,7 @@ body{font-size:var(--fs-base);line-height:1.65}
             <div class="exp-company">Independent Contractor &middot; Remote</div>
           </div>
           <div class="exp-body">
-            <h3 class="exp-role">Associate: Offensive Security</h3>
+            <h3 class="exp-role">Associate: Offensive Security <a class="exp-verify" href="https://associate.traztech.ca/verify/TT-ASSOC-2026-0051" target="_blank" rel="noopener">Verify credential <span aria-hidden="true">&#8599;</span></a></h3>
             <ul class="exp-bullets">
               <li><strong>Penetration Testing:</strong> Web application, network, and infrastructure security assessment.</li>
               <li><strong>Active Directory Security:</strong> Domain security assessment, attack-path analysis, and infrastructure testing.</li>
