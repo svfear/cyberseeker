@@ -73,11 +73,15 @@ img{max-width:100%;height:auto}
 .hero{padding:clamp(2.2rem,5vw,4.2rem) 0 clamp(1.6rem,3vw,2.6rem)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.85fr);gap:clamp(1.4rem,3vw,3rem);align-items:end}
 .hero h1{
-  font-size:clamp(2.5rem,6.4vw,4.6rem);line-height:.98;letter-spacing:-.035em;
-  font-weight:600;margin:.5rem 0 0;
+  font-size:clamp(1.55rem,2.8vw,2.05rem);line-height:1.1;letter-spacing:-.02em;
+  font-weight:600;margin:.55rem 0 0;color:var(--tx);
+}
+.hero-line{
+  font-size:clamp(2.5rem,6vw,4.3rem);line-height:1.02;letter-spacing:-.038em;
+  font-weight:600;margin:.85rem 0 0;max-width:19ch;color:var(--tx);
 }
 .hero-role{font-family:var(--mono);color:var(--acc);font-size:clamp(.86rem,1.6vw,1rem);letter-spacing:.04em;margin:.9rem 0 0}
-.hero-lede{font-size:clamp(1.02rem,1.5vw,1.18rem);color:var(--tx-2);max-width:56ch;margin:1rem 0 0;line-height:1.55}
+.hero-lede{font-size:clamp(.98rem,1.35vw,1.08rem);color:var(--tx-2);max-width:56ch;margin:1.1rem 0 0;line-height:1.6}
 .hero-shot{position:relative;border:1px solid var(--rule);background:var(--ink-2)}
 .hero-shot img{display:block;filter:grayscale(1) contrast(1.06);width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%}
 .hero-shot figcaption{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:var(--tx-3);padding:.5rem .6rem;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:.6rem}
