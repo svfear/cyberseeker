@@ -1,1800 +1,230 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ahmed Mahmoud (svfear) | Offensive Security | Penetration Testing &amp; Red Teaming</title>
-  <meta name="description" content="Offensive security engineer focused on penetration testing and red teaming in Alexandria, Egypt. Web application, network and Active Directory testing. HTB Master, bug bounty since 2019.">
-  <meta name="author" content="Ahmed Mahmoud">
-  <meta name="theme-color" content="#0a0a0a">
-  <link rel="canonical" href="https://svfear.github.io/cyberseeker/">
-
-  <!-- Link preview (Open Graph) -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="SVFEAR">
-  <meta property="og:url" content="https://svfear.github.io/cyberseeker/">
-  <meta property="og:title" content="Ahmed Mahmoud | Offensive Security | Penetration Testing &amp; Red Teaming">
-  <meta property="og:description" content="Offensive security engineer focused on penetration testing and red teaming in Alexandria, Egypt. Web application, network and Active Directory testing. HTB Master, bug bounty since 2019.">
-  <meta property="og:image" content="https://svfear.github.io/cyberseeker/og-image-svfear.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Ahmed Mahmoud, offensive security engineer in Alexandria, Egypt">
-
-  <!-- Link preview (Twitter / X) -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Ahmed Mahmoud | Offensive Security | Penetration Testing &amp; Red Teaming">
-  <meta name="twitter:description" content="Offensive security engineer focused on penetration testing and red teaming in Alexandria, Egypt. Web application, network and Active Directory testing. HTB Master, bug bounty since 2019.">
-  <meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-image-svfear.png">
-  <meta name="twitter:image:alt" content="Ahmed Mahmoud, offensive security engineer in Alexandria, Egypt">
-
-  <!-- Icons -->
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="manifest" href="manifest.json">
-  <link rel="preload" href="fonts/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/LDI2apCSOBg7S-QT7pa8FvOreec.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="fonts.css">
-  <style>
-    :root {
-      --bg:        var(--sv-color-canvas);
-      --bg2:       var(--sv-color-surface);
-      --bg3:       var(--sv-color-surface-raised);
-      --red:       var(--sv-color-red);
-      --red-lite:  var(--sv-color-red-bright);
-      --red-glow:  var(--sv-color-red-glow);
-      --red-dim:   var(--sv-color-red-dim);
-      --white:     var(--sv-color-text);
-      --gray:      var(--sv-color-text-subtle);
-      --gray-lite: var(--sv-color-text-muted);
-      --border:    var(--sv-color-border);
-      --mono:      var(--sv-font-mono);
-      --head:      var(--sv-font-display);
-      --body:      var(--sv-font-body);
-      --nav-h:     4.25rem;
-
-      /* Custom cursors: red-outlined arrow, and a ring + dot over links */
-      --cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M3 2l15.5 8.5-6.8 2.1-3.1 6.6z' fill='%230a0a0a' stroke='%23e74c3c' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2, auto;
-      --cursor-link: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='9' fill='rgba(192,57,43,0.15)' stroke='%23e74c3c' stroke-width='1.6'/%3E%3Ccircle cx='14' cy='14' r='2' fill='%23e74c3c'/%3E%3C/svg%3E") 14 14, pointer;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--white);
-      font-family: var(--body);
-      font-weight: 300;
-      line-height: 1.7;
-      overflow-x: hidden;
-      cursor: var(--cursor-default);
-    }
-
-    a, button, .btn { cursor: var(--cursor-link); }
-
-    :focus-visible {
-      outline: 2px solid var(--red-lite);
-      outline-offset: 3px;
-    }
-
-    ::selection { background: var(--red); color: var(--white); }
-
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--red); }
-
-    /* Subtle grain */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 9999;
-      opacity: 0.4;
-    }
-
-    .skip-link {
-      position: absolute;
-      left: 1rem;
-      top: -4rem;
-      z-index: 2000;
-      padding: 0.6rem 1rem;
-      background: var(--red);
-      color: var(--white);
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      text-decoration: none;
-      transition: top 0.2s;
-    }
-    .skip-link:focus { top: 1rem; }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 1000;
-      height: var(--nav-h);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 3rem;
-      background: rgba(10,10,10,0.92);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-logo {
-      font-family: var(--mono);
-      font-size: 1rem;
-      color: var(--red-lite);
-      letter-spacing: 2px;
-      text-decoration: none;
-    }
-    .nav-logo span { color: var(--gray); }
-
-    .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
-
-    .nav-links a {
-      font-family: var(--head);
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--gray);
-      text-decoration: none;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      transition: color 0.2s;
-      position: relative;
-      padding: 0.25rem 0;
-    }
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: -2px; left: 0;
-      width: 0; height: 1px;
-      background: var(--red);
-      transition: width 0.3s;
-    }
-    .nav-links a:hover { color: var(--white); }
-    .nav-links a:hover::after { width: 100%; }
-    .nav-links a.nav-cv {
-      color: var(--white);
-      border: 1px solid var(--border);
-      padding: 0.4rem 0.7rem;
-      transition: color 0.2s, border-color 0.2s, background 0.2s;
-    }
-    .nav-links a.nav-cv:hover { border-color: #4a4a4a; background: rgba(255,255,255,0.04); }
-    .nav-links a.nav-cv::after { display: none; }
-    .nav-links .nav-icons-li { padding-left: 0.9rem; border-left: 1px solid var(--border); }
-    .nav-links .nav-icons-li a::after { display: none; }
-
-    .nav-toggle {
-      display: none;
-      background: none;
-      border: 1px solid var(--border);
-      color: var(--gray-lite);
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      letter-spacing: 2px;
-      padding: 0.45rem 0.8rem;
-    }
-    .nav-toggle:hover { border-color: var(--red-dim); color: var(--white); }
-
-    /* ── HERO ── */
-    #hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: calc(var(--nav-h) + 3rem) 10% 4rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-grid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(192,57,43,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(192,57,43,0.04) 1px, transparent 1px);
-      background-size: 60px 60px;
-    }
-
-    .hero-glow {
-      position: absolute;
-      top: 20%; right: 10%;
-      width: 500px; height: 500px;
-      max-width: 80vw;
-      background: radial-gradient(circle, rgba(192,57,43,0.12) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-inner {
-      display: flex;
-      align-items: center;
-      gap: 5rem;
-      position: relative;
-      z-index: 1;
-      width: 100%;
-    }
-
-    .hero-photo-wrap { flex-shrink: 0; position: relative; }
-
-    .hero-photo {
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: top;
-      border: 3px solid var(--red);
-      display: block;
-      filter: grayscale(20%);
-      transition: filter 0.3s, box-shadow 0.3s;
-      box-shadow: 0 0 25px var(--red-glow), 0 0 60px rgba(192,57,43,0.1);
-    }
-    .hero-photo:hover {
-      filter: grayscale(0%);
-      box-shadow: 0 0 35px var(--red-glow), 0 0 80px rgba(192,57,43,0.2);
-    }
-    .hero-photo-wrap::before {
-      content: '';
-      position: absolute;
-      inset: -6px;
-      border: 1px solid var(--red-dim);
-      border-radius: 50%;
-      opacity: 0.5;
-    }
-
-    .hero-content { max-width: 720px; }
-
-    .hero-tag {
-      font-family: var(--mono);
-      font-size: 0.8rem;
-      color: var(--red-lite);
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 1.5rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-    .hero-tag::before {
-      content: '';
-      flex-shrink: 0;
-      width: 30px; height: 1px;
-      background: var(--red);
-    }
-
-    .hero-name {
-      font-family: var(--head);
-      font-size: clamp(3rem, 7vw, 5.5rem);
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: -1px;
-      margin-bottom: 0.75rem;
-    }
-    .hero-name .red { color: var(--red-lite); }
-
-    .hero-title {
-      font-family: var(--mono);
-      font-size: clamp(0.85rem, 2vw, 1.05rem);
-      color: var(--gray);
-      margin-bottom: 1.5rem;
-      letter-spacing: 1px;
-    }
-
-    .hero-desc {
-      font-size: 1rem;
-      color: var(--gray-lite);
-      line-height: 1.8;
-      max-width: 560px;
-      margin-bottom: 2.25rem;
-    }
-
-    .hero-stats {
-      display: flex;
-      gap: 2.5rem;
-      margin-bottom: 2.5rem;
-      flex-wrap: wrap;
-    }
-    .stat { display: flex; flex-direction: column; }
-    .stat-num {
-      font-family: var(--head);
-      font-size: 1.8rem;
-      font-weight: 700;
-      color: var(--red-lite);
-      line-height: 1;
-    }
-    .stat-label {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--gray);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-top: 0.35rem;
-    }
-
-    .hero-btns { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-
-    .btn {
-      font-family: var(--head);
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      text-decoration: none;
-      padding: 0.7rem 1.6rem;
-      border: 1px solid var(--red);
-      transition: background 0.25s, box-shadow 0.25s, color 0.25s, border-color 0.25s;
-      display: inline-block;
-    }
-    .btn-primary { background: var(--red); color: var(--white); }
-    .btn-primary:hover {
-      background: var(--red-lite);
-      border-color: var(--red-lite);
-      box-shadow: 0 0 20px var(--red-glow);
-    }
-    .btn-outline { background: transparent; color: var(--red-lite); }
-    .btn-outline:hover { background: var(--red-glow); color: var(--white); }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .hero-content > * { animation: fadeUp 0.6s ease both; }
-    .hero-content > :nth-child(1) { animation-delay: 0.1s; }
-    .hero-content > :nth-child(2) { animation-delay: 0.2s; }
-    .hero-content > :nth-child(3) { animation-delay: 0.3s; }
-    .hero-content > :nth-child(4) { animation-delay: 0.4s; }
-    .hero-content > :nth-child(5) { animation-delay: 0.5s; }
-    .hero-content > :nth-child(6) { animation-delay: 0.6s; }
-
-    /* ── SECTIONS ── */
-    section { padding: 6rem 10%; scroll-margin-top: var(--nav-h); }
-
-    .section-tag {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      color: var(--red-lite);
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      margin-bottom: 0.75rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-    .section-tag::before {
-      content: '';
-      width: 20px; height: 1px;
-      background: var(--red);
-    }
-
-    .section-title {
-      font-family: var(--head);
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      font-weight: 700;
-      margin-bottom: 3rem;
-      letter-spacing: -0.5px;
-    }
-
-    /* ── ABOUT ── */
-    #about { background: var(--bg2); }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 4rem;
-      align-items: start;
-    }
-    .about-text p {
-      color: var(--gray-lite);
-      margin-bottom: 1.2rem;
-      font-size: 0.95rem;
-    }
-    .about-text p:last-child { margin-bottom: 0; }
-
-    .about-certs { display: flex; flex-direction: column; gap: 1rem; }
-
-    .subhead {
-      font-family: var(--head);
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--gray);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 0.25rem;
-    }
-
-    .cert-card {
-      border: 1px solid var(--border);
-      padding: 1.2rem 1.5rem;
-      background: var(--bg3);
-      position: relative;
-      transition: border-color 0.3s;
-    }
-    .cert-card::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 3px;
-      background: var(--red);
-    }
-    .cert-card:hover { border-color: var(--red-dim); }
-
-    .cert-name {
-      font-family: var(--head);
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 0.2rem;
-    }
-    .cert-issuer {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      color: var(--gray);
-      letter-spacing: 1px;
-    }
-    .cert-status {
-      display: inline-block;
-      margin-top: 0.6rem;
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 1px;
-      padding: 0.2rem 0.6rem;
-      background: rgba(192,57,43,0.15);
-      color: var(--red-lite);
-      border: 1px solid var(--red-dim);
-    }
-    .cert-status.pending {
-      background: rgba(255,255,255,0.03);
-      color: var(--gray-lite);
-      border-color: var(--border);
-    }
-
-    /* ── EXPERIENCE ── */
-    #experience { background: var(--bg); }
-
-    .exp-list { display: flex; flex-direction: column; gap: 2rem; }
-
-    .exp-item {
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 2rem;
-      padding-bottom: 2rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .exp-item:last-child { border-bottom: none; padding-bottom: 0; }
-
-    .exp-date {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--red-lite);
-      letter-spacing: 1px;
-      margin-bottom: 0.4rem;
-    }
-    .exp-company {
-      font-family: var(--head);
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--gray);
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-    .exp-role {
-      font-family: var(--head);
-      font-size: 1.3rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
-    }
-    .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
-    .exp-bullets li {
-      font-size: 0.9rem;
-      color: var(--gray-lite);
-      padding-left: 1.2rem;
-      position: relative;
-    }
-    .exp-bullets li::before {
-      content: '›';
-      position: absolute;
-      left: 0;
-      color: var(--red);
-      font-weight: bold;
-    }
-    .exp-bullets li strong { color: var(--white); font-weight: 600; }
-    .exp-bullets li.exp-terms {
-      border-top: 1px solid var(--border);
-      margin-top: 0.35rem;
-      padding-top: 0.8rem;
-      color: var(--gray);
-      font-size: 0.82rem;
-    }
-    .exp-bullets li.exp-terms::before { content: ''; }
-    /* Credential verification link on the TrazTech entry */
-    .exp-verify {
-      display: inline-block;
-      margin-left: 0.7rem;
-      vertical-align: 0.3em;
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.5px;
-      color: var(--red-lite);
-      text-decoration: none;
-      border-bottom: 1px solid var(--red-dim);
-      padding-bottom: 2px;
-      transition: color 0.2s, border-color 0.2s;
-    }
-    .exp-verify:hover { color: var(--white); border-color: var(--red-lite); }
-    @media (max-width: 600px) {
-      .exp-verify { display: block; margin-left: 0; margin-top: 0.4rem; }
-    }
-
-    /* ── SKILLS ── */
-    #skills { background: var(--bg2); }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-      gap: 1.5rem;
-    }
-    .skill-card {
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      padding: 1.5rem;
-      transition: border-color 0.3s, transform 0.3s;
-    }
-    .skill-card:hover { border-color: var(--red-dim); transform: translateY(-3px); }
-
-    .skill-cat {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--red-lite);
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border);
-    }
-    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; }
-    .tag {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      color: var(--gray-lite);
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      padding: 0.25rem 0.6rem;
-      letter-spacing: 0.5px;
-      transition: background 0.2s, border-color 0.2s, color 0.2s;
-    }
-    .tag:hover {
-      background: rgba(192,57,43,0.12);
-      border-color: var(--red-dim);
-      color: var(--white);
-    }
-
-    /* ── PROJECTS ── */
-    #projects { background: var(--bg); }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-      gap: 1.5rem;
-    }
-    .project-card {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      padding: 1.8rem;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.3s, transform 0.3s;
-    }
-    .project-card.featured { grid-column: 1 / -1; border-color: var(--red-dim); }
-    .project-card::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--red), transparent);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.4s;
-    }
-    .project-card:hover { border-color: var(--red-dim); transform: translateY(-4px); }
-    .project-card:hover::after { transform: scaleX(1); }
-    .project-card:focus-within { border-color: #4a4a4a; }
-
-    .project-number {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--gray);
-      letter-spacing: 2px;
-      margin-bottom: 1rem;
-    }
-    .project-title {
-      font-family: var(--head);
-      font-size: 1.2rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
-    .project-date {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      color: var(--gray);
-      margin-bottom: 1rem;
-    }
-    .project-desc { font-size: 0.9rem; color: var(--gray-lite); line-height: 1.7; }
-    .project-desc + .project-desc { margin-top: 0.75rem; }
-
-    .project-links { margin-top: auto; padding-top: 1.2rem; display: flex; gap: 1.5rem; flex-wrap: wrap; }
-    .project-link {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      letter-spacing: 1px;
-      color: var(--red-lite);
-      text-decoration: none;
-      border-bottom: 1px solid var(--red-dim);
-      padding-bottom: 2px;
-      transition: color 0.2s, border-color 0.2s;
-    }
-    .project-link:hover { color: var(--white); border-color: var(--red-lite); }
-
-    /* ── POSTS ── */
-    #posts { background: var(--bg2); }
-
-    .wu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; list-style: none; }
-    .wu-wide { grid-column: 1 / -1; }
-    .wu-card { display: flex; flex-direction: column; height: 100%; padding: 1.5rem; background: var(--bg3); border: 1px solid var(--border); text-decoration: none; color: var(--gray-lite); transition: border-color .25s, transform .25s; }
-    .wu-card:hover { border-color: var(--red-dim); transform: translateY(-3px); color: var(--white); }
-    .wu-meta { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.8rem; }
-    .wu-cat { color: var(--red-lite); white-space: nowrap; }
-    .wu-level { color: var(--gray); }
-    .wu-title { font-family: var(--head); font-size: 1.3rem; font-weight: 700; color: var(--white); line-height: 1.25; margin-bottom: 0.6rem; }
-    .wu-sum { font-size: 0.88rem; line-height: 1.65; margin-bottom: 1rem; }
-    .wu-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; padding-top: 0.5rem; }
-    .wu-tag { font-family: var(--mono); font-size: 0.68rem; color: var(--gray); border: 1px solid var(--border); padding: 0.15rem 0.5rem; }
-    .wu-read { font-family: var(--mono); font-size: 0.78rem; color: var(--red-lite); margin-top: 1rem; }
-    .wu-wide .wu-title { font-size: 1.5rem; }
-    .wu-wide .wu-sum { max-width: 720px; }
-    .wu-more { display: flex; justify-content: center; margin-top: 2.5rem; }
-
-    @media (max-width: 960px) {
-      .wu-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 600px) {
-      .wu-grid { grid-template-columns: 1fr; }
-    }
-
-    /* ── CONTACT ── */
-    #contact { background: var(--bg); text-align: center; }
-    .contact-inner { max-width: 640px; margin: 0 auto; }
-    .contact-inner .section-tag { justify-content: center; }
-    .contact-inner .section-tag::before { display: none; }
-    .contact-actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
-
-    .contact-desc { color: var(--gray-lite); font-size: 0.95rem; margin-bottom: 1rem; }
-    .contact-avail {
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      color: var(--gray);
-      letter-spacing: 1px;
-      margin-bottom: 2.25rem;
-    }
-
-    .contact-links {
-      display: flex;
-      justify-content: center;
-      gap: 0.75rem 1.75rem;
-      flex-wrap: wrap;
-      margin-bottom: 2.5rem;
-      list-style: none;
-    }
-    .contact-link {
-      font-family: var(--mono);
-      font-size: 0.82rem;
-      color: var(--gray-lite);
-      text-decoration: none;
-      letter-spacing: 1px;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.25rem 0;
-      transition: color 0.2s;
-    }
-    .contact-link:hover { color: var(--red-lite); }
-    .contact-link .dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--red);
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      background: var(--bg2);
-      border-top: 1px solid var(--border);
-      padding: 1.5rem 10%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .footer-copy, .footer-links a {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      color: var(--gray);
-      letter-spacing: 1px;
-    }
-    .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
-    .footer-links a { text-decoration: none; transition: color 0.2s; }
-    .footer-links a:hover { color: var(--red-lite); }
-
-    /* Nav: keeps the extra CV link on one line between the tablet and mobile breakpoints */
-    @media (max-width: 1040px) and (min-width: 769px) {
-      .nav-links { gap: 1rem; }
-    }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 900px) {
-      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-    }
-
-    /* Nav: eight items plus three icons need the full width above 1240px, a compact bar to 1101px, and the menu below that */
-    @media (max-width: 1240px) and (min-width: 1101px) {
-      .nav-links { gap: 1.1rem; }
-      .nav-links a { font-size: 0.78rem; letter-spacing: 1.4px; }
-    }
-    @media (max-width: 1100px) and (min-width: 769px) {
-      nav { padding: 0 1.5rem; }
-      .nav-toggle { display: block; }
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: var(--nav-h); left: 0; right: 0;
-        flex-direction: column;
-        gap: 0;
-        background: rgba(10,10,10,0.98);
-        border-bottom: 1px solid var(--border);
-        padding: 0.5rem 1.5rem 1rem;
-      }
-      .nav-links.open { display: flex; }
-      .nav-links a { display: block; padding: 0.8rem 0; font-size: 0.9rem; }
-      .nav-links a::after { display: none; }
-      .nav-links .nav-icons-li { padding: 0.65rem 0 0; border-left: 0; border-top: 1px solid var(--border); }
-      .nav-links a.nav-cv { display: inline-block; padding: 0.55rem 0.8rem; }
-    }
-
-    @media (max-width: 768px) {
-      nav { padding: 0 1.5rem; }
-      .nav-toggle { display: block; }
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: var(--nav-h); left: 0; right: 0;
-        flex-direction: column;
-        gap: 0;
-        background: rgba(10,10,10,0.98);
-        border-bottom: 1px solid var(--border);
-        padding: 0.5rem 1.5rem 1rem;
-      }
-      .nav-links.open { display: flex; }
-      .nav-links a { display: block; padding: 0.8rem 0; font-size: 0.9rem; }
-      .nav-links a::after { display: none; }
-      .nav-links .nav-icons-li { padding: 0.65rem 0 0; border-left: 0; border-top: 1px solid var(--border); }
-      .nav-links a.nav-cv { display: inline-block; padding: 0.55rem 0.8rem; }
-
-      #hero { padding: calc(var(--nav-h) + 2rem) 6% 4rem; }
-      section { padding: 4rem 6%; }
-      .hero-inner { flex-direction: column; gap: 2.5rem; align-items: flex-start; }
-      .hero-photo { width: 160px; height: 160px; }
-      .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
-      .exp-meta { display: flex; gap: 1rem; flex-wrap: wrap; align-items: baseline; }
-      .exp-date { margin-bottom: 0; }
-      footer { flex-direction: column; text-align: center; padding: 1.5rem 6%; }
-    }
-
-    @media (max-width: 480px) {
-      .hero-stats { gap: 1.5rem 2rem; }
-      .btn { padding: 0.65rem 1.2rem; }
-    }
-
-
-    /* ── HTB RANK CARD ── */
-    #htb { background: var(--bg); }
-    .htb-card {
-      --cut: 28px;
-      position: relative;
-      display: grid;
-      grid-template-columns: minmax(240px, 340px) 1fr;
-      gap: 3rem;
-      align-items: center;
-      padding: 2.5rem 3rem;
-      background: linear-gradient(135deg, #1a1111 0%, var(--bg3) 45%, #120c0c 100%);
-      border: 1px solid var(--red-dim);
-      clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
-      box-shadow: inset 0 0 80px rgba(192,57,43,0.12);
-    }
-    .htb-card::before {
-      content: '';
-      position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
-      background: linear-gradient(180deg, var(--red-lite), transparent);
-    }
-    .htb-emblem { position: relative; display: flex; flex-direction: column; align-items: center; }
-    .htb-emblem::before {
-      content: '';
-      position: absolute; top: 38%; left: 50%;
-      width: 120%; aspect-ratio: 1; transform: translate(-50%, -50%);
-      background: radial-gradient(circle, rgba(231,76,60,0.35) 0%, rgba(192,57,43,0.12) 38%, transparent 68%);
-      pointer-events: none;
-      animation: htb-pulse 4.5s ease-in-out infinite;
-    }
-    .htb-badge { position: relative; width: 100%; max-width: 320px; height: auto; display: block; filter: drop-shadow(0 0 18px rgba(231,76,60,0.45)); }
-    .htb-shimmer { animation: htb-sweep 5s ease-in-out infinite; }
-    .htb-spark { animation: htb-twinkle 3s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
-    .htb-spark.b { animation-delay: 1.4s; }
-    .htb-rank-label {
-      position: relative;
-      margin-top: 0.4rem;
-      font-family: var(--head);
-      font-weight: 700;
-      font-size: 2.1rem;
-      letter-spacing: 0.5rem;
-      padding-left: 0.5rem;
-      color: var(--white);
-      text-shadow: 0 0 18px var(--red-glow), 0 0 4px rgba(231,76,60,0.6);
-    }
-    .htb-rank-label::before, .htb-rank-label::after {
-      content: ''; position: absolute; top: 50%; width: 26px; height: 2px; background: var(--red);
-    }
-    .htb-rank-label::before { right: 100%; margin-right: 0.6rem; }
-    .htb-rank-label::after { left: 100%; margin-left: 0.2rem; }
-    .htb-rank-sub { position: relative; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 3px; color: var(--gray); text-transform: uppercase; margin-top: 0.15rem; }
-    @keyframes htb-sweep {
-      0%, 15% { transform: translateX(-260px); }
-      60%, 100% { transform: translateX(260px); }
-    }
-    @keyframes htb-twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.7); } 50% { opacity: 1; transform: scale(1.2); } }
-    @keyframes htb-pulse { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
-
-    .htb-info h3 { font-family: var(--head); font-size: 1.6rem; font-weight: 700; margin-bottom: 0.4rem; }
-    .htb-info p { color: var(--gray-lite); font-size: 0.95rem; font-weight: 300; margin-bottom: 1.5rem; max-width: 52ch; }
-    .htb-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 1.25rem; }
-    .htb-tile {
-      padding: 0.9rem 1rem;
-      background: rgba(0,0,0,0.35);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--red);
-      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
-    }
-    .htb-tile-num { display: block; font-family: var(--head); font-size: 1.8rem; font-weight: 700; color: var(--red-lite); line-height: 1.1; }
-    .htb-tile-label { display: block; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 1.5px; color: var(--gray); text-transform: uppercase; margin-top: 0.25rem; }
-    .htb-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.75rem; }
-    .htb-chip {
-      font-family: var(--mono); font-size: 0.72rem; letter-spacing: 1px;
-      padding: 0.3rem 0.7rem; color: var(--gray-lite);
-      border: 1px solid var(--border); background: rgba(255,255,255,0.03);
-      clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
-    }
-    .htb-chip.hard { color: var(--red-lite); border-color: var(--red-dim); }
-    .htb-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-
-    @media (max-width: 900px) {
-      .htb-card { grid-template-columns: 1fr; gap: 2rem; padding: 2rem 1.5rem; --cut: 20px; text-align: center; }
-      .htb-info p { margin-left: auto; margin-right: auto; }
-      .htb-tiles { text-align: left; }
-      .htb-chips, .htb-actions { justify-content: center; }
-      .htb-badge { max-width: 280px; }
-    }
-    @media (max-width: 480px) {
-      .htb-tiles { grid-template-columns: 1fr; }
-      .htb-rank-label { font-size: 1.7rem; letter-spacing: 0.4rem; }
-      .htb-rank-label::before, .htb-rank-label::after { width: 14px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-      }
-    }
-    /* CV section */
-    .cv-card { border: 1px solid var(--border); background: var(--bg2); padding: 1.25rem; }
-    .cv-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0 0 1.25rem; }
-    .cv-note { color: var(--gray-lite); margin: 0 0 1.25rem; max-width: 60ch; }
-    .cv-frame { display: block; width: 100%; height: 75vh; min-height: 460px; border: 1px solid var(--border); background: var(--bg3); }
-    @media (max-width: 640px) { .cv-frame { display: none; } }
-  /* ---------- capability lines ---------- */
-.capp-list{list-style:none;margin:2.2rem 0 0;padding:0;border-top:1px solid var(--border)}
-.capp{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:2.4rem;padding:1.7rem 0;border-bottom:1px solid var(--border);align-items:start}
-.capp-name{font-family:var(--head);font-size:var(--fs-md);font-weight:700;color:var(--white);margin:0 0 .55rem;line-height:1.2}
-.capp-desc{margin:0;color:var(--gray-lite);font-size:var(--fs-sm);line-height:1.75;max-width:62ch}
-.capp-tools{margin:.8rem 0 0;font-family:var(--mono);font-size:.72rem;letter-spacing:1.2px;color:var(--gray)}
-.capp-ev{display:flex;flex-direction:column;gap:.55rem;padding-top:.2rem}
-.capp-ev a{font-family:var(--mono);font-size:.76rem;letter-spacing:.5px;color:var(--red-lite);text-decoration:none;border-bottom:1px solid var(--red-dim);padding-bottom:2px;align-self:flex-start;transition:color .2s,border-color .2s}
-.capp-ev a:hover{color:var(--white);border-color:var(--red-lite)}
-@media(max-width:760px){.capp{grid-template-columns:1fr;gap:1rem;padding:1.4rem 0}.capp-ev{flex-direction:row;flex-wrap:wrap;gap:.9rem}}
-</style>
-  <!-- Search engines: who this site belongs to -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Ahmed Mahmoud",
-    "alternateName": "svfear",
-    "url": "https://svfear.github.io/cyberseeker/",
-    "image": "https://svfear.github.io/cyberseeker/ahmed-hero.jpg",
-    "jobTitle": "Offensive Security Engineer",
-    "description": "Offensive security engineer focused on penetration testing and red teaming in Alexandria, Egypt. Web application, network and Active Directory testing. HTB Master, bug bounty since 2019.",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Alexandria",
-      "addressCountry": "EG"
-    },
-    "knowsAbout": [
-      "Penetration Testing",
-      "Web Application Security",
-      "Active Directory",
-      "Bug Bounty",
-      "Vulnerability Research"
-    ],
-    "sameAs": [
-      "https://github.com/svfear",
-      "https://www.linkedin.com/in/ahmed-mahmoud-svfear4036742bb/",
-      "https://profile.hackthebox.com/profile/019c50c2-1b66-726c-9c02-517ea6343702"
-    ]
-  }
-  </script>
-  <!-- Shared interactions: scroll progress, section tracking, reveals, counters, copy controls, and write-up search/filters -->
-  <link rel="stylesheet" href="ui.css">
-  <script src="ui.js" defer></script>
-
-<!-- ===== SVFEAR REBRAND PREVIEW LAYER ===== -->
-<style id="svfear-brand">
-.nav-logo,.site-bar-logo,.foot-brand{display:inline-flex;align-items:center;gap:.6rem;letter-spacing:.16em;font-weight:700}
-.sv-mark{width:1.5em;height:1.5em;color:var(--red-lite,#e74c3c);flex:none;filter:drop-shadow(0 0 6px #c0392b66)}
-.nav-logo .sv-word,.site-bar-logo .sv-word,.foot-brand .sv-word{color:#f0f0f0 !important;font-weight:700}
-.nav-icons{display:flex;gap:.9rem;align-items:center;list-style:none}
-.nav-icons a{display:inline-flex;color:#bbb}.nav-icons a:hover{color:var(--red-lite,#e74c3c)}
-.nav-icons svg{width:18px;height:18px;fill:currentColor}
-.nav-links .nav-icons-li{display:flex;align-items:center;gap:.9rem;margin-left:.4rem}
-.nav-links .nav-icons-li a{display:inline-flex;color:#bbb;padding:0}.nav-links .nav-icons-li svg{width:18px;height:18px;fill:currentColor}
-</style>
-<style id="svfear-home">
-#hero{flex-direction:column;justify-content:center;align-items:stretch;padding:calc(var(--nav-h) + 2.5rem) 6% 1.5rem;min-height:100vh}
-.sv-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:4rem;align-items:center}
-.sv-pill{display:inline-flex;align-items:center;gap:.6rem;border:1px solid var(--border);background:#111;border-radius:999px;padding:.4rem 1rem;font:500 .85rem var(--body);color:var(--white);margin-bottom:1.6rem}
-.sv-dot{width:9px;height:9px;border-radius:50%;background:var(--red-lite);box-shadow:0 0 10px var(--red-lite)}
-.sv-title{font-family:var(--head);font-weight:600;font-size:clamp(2.6rem,6vw,5rem);line-height:1.05;letter-spacing:-.01em;color:var(--white);margin-bottom:1.6rem}
-.sv-title .red{color:var(--red-lite)}
-.sv-sub{border-left:2px solid var(--red);padding-left:1.1rem;color:var(--gray-lite);max-width:34rem;line-height:1.7;margin-bottom:2rem;font-size:1.02rem}
-.sv-sub strong{color:var(--white);font-weight:500}
-.sv-panel{margin:0;position:relative;border-radius:24px;overflow:hidden;background:#0d0d0d;border:1px solid var(--border);box-shadow:0 30px 70px #000a,0 0 0 1px #c0392b22;max-width:420px;justify-self:end;width:100%}
-.sv-panel img{display:block;width:100%;height:auto !important;max-height:none;aspect-ratio:8/7;object-fit:cover;object-position:50% 30%}
-.sv-panel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#0a0a0acc);pointer-events:none}
-.sv-panel figcaption{position:absolute;left:1rem;right:1rem;bottom:1rem;z-index:2;display:flex;gap:.5rem;flex-wrap:wrap}
-.sv-chip{font:500 .78rem var(--body);background:#161616e6;border:1px solid var(--border);color:var(--gray-lite);padding:.3rem .75rem;border-radius:999px}
-.sv-chip-red{color:#fff;background:#c0392be0;border-color:#c0392b}
-.sv-strip{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:3rem;border-top:1px solid var(--border);position:relative;z-index:1}
-.sv-strip li{display:flex;flex-direction:column;gap:.25rem;padding:1.3rem 1.4rem;border-right:1px solid var(--border)}
-.sv-strip li:last-child{border-right:0}
-.sv-strip .k{font:500 .68rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gray)}
-.sv-strip b{font:600 1.05rem var(--head);color:var(--white);letter-spacing:.03em}
-.sv-strip span:last-child{font-size:.82rem;color:var(--gray);line-height:1.5}
-.sv-foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:1rem;font:.78rem var(--body);color:var(--gray);position:relative;z-index:1}
-.sv-foot .r{color:var(--gray-lite)}
-.about-photo{margin:0 0 .5rem;border:1px solid var(--border);border-radius:18px;overflow:hidden;max-width:360px;box-shadow:0 18px 40px #0008}
-.about-photo img{display:block;width:100%;height:auto;aspect-ratio:16/15;object-fit:cover;object-position:50% 25%}
-@media(max-width:900px){.sv-hero{grid-template-columns:1fr;gap:2.2rem}.sv-panel{justify-self:center;max-width:420px}.sv-strip{grid-template-columns:1fr 1fr}.sv-strip li:nth-child(2){border-right:0}.sv-strip li:nth-child(-n+2){border-bottom:1px solid var(--border)}}
-@media(max-width:520px){.sv-strip{grid-template-columns:1fr}.sv-strip li{border-right:0;border-bottom:1px solid var(--border)}.sv-foot{flex-direction:column}}
-</style><style id="svfear-pass1">
-/* One scale: seven steps. Grays merged. Red only for links and the primary button. */
-:root{
-  --fs-xs:0.78rem; --fs-sm:0.9rem; --fs-base:1rem; --fs-md:1.15rem;
-  --fs-lg:1.35rem; --fs-xl:2rem; --fs-2xl:3.5rem;
-  --gray:#a1a1a1; --gray-lite:#a1a1a1;
-}
-body{font-size:var(--fs-base);line-height:1.65}
-.section-title{font-size:var(--fs-xl);line-height:1.1;letter-spacing:-.01em;margin-bottom:1.1rem}
-.section-tag{color:var(--gray);font-size:var(--fs-xs);letter-spacing:.18em}
-.section-tag::before{background:var(--gray);opacity:.6}
-.section-lead{font-size:var(--fs-md);color:var(--gray);max-width:620px;line-height:1.6}
-.hero-name,.sv-title{font-size:clamp(2.9rem,5vw,3.5rem);line-height:1.04;letter-spacing:-.015em;margin-bottom:.5rem}
-.sv-role{font-family:var(--mono);font-size:var(--fs-md);color:var(--gray);letter-spacing:.05em;margin-bottom:1.5rem}
-.sv-sub{font-size:var(--fs-base);max-width:600px;line-height:1.7;margin-bottom:2rem}
-.project-desc,.about-text p,.exp-bullets li,.contact-desc,.cv-note{font-size:var(--fs-sm);line-height:1.75;max-width:620px}
-.wu-sum{font-size:var(--fs-sm);line-height:1.65}
-.project-title,.exp-role{font-size:var(--fs-lg);line-height:1.25}
-.skill-cat{font-size:var(--fs-base)}
-.wu-title{font-size:var(--fs-md);line-height:1.3}
-.project-number,.exp-date,.project-date,.sv-foot,.cert-issuer{font-size:var(--fs-xs)}
-.project-card.featured{border-color:var(--border)}
-.project-card:hover{border-color:#3d3d3d}
-.tag:hover{border-color:#3d3d3d;color:var(--white)}
-.project-link:hover{border-color:var(--red-lite)}
-.nav-links{gap:1.8rem}
-@media(max-width:900px){
-  .project-desc,.about-text p,.exp-bullets li,.sv-sub,.contact-desc,.cv-note,.wu-sum{max-width:none}
-}
-</style>
-<style id="svfear-pass2">
-/* red is reserved for links and the primary button */
-.exp-date{color:var(--gray) !important}
-.exp-bullets li::before{color:var(--gray) !important}
-.skill-cat{color:var(--gray) !important}
-.htb-tile-num{color:var(--white) !important}
-.htb-chip.hard{color:var(--gray-lite) !important;border-color:var(--border) !important}
-.sv-chip-red{background:#161616e6 !important;border-color:var(--border) !important;color:var(--gray-lite) !important}
-.project-card.featured{border-color:var(--border) !important}
-.project-card.featured:hover{border-color:#3d3d3d !important}
-/* projects: one featured row, then two halves */
-@media(min-width:761px){.projects-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
-@media(min-width:901px){
-.project-card.featured{display:grid;grid-template-columns:minmax(0,600px) 1fr;column-gap:3rem;row-gap:0}
-.project-card.featured>*{grid-column:1}
-.project-card.featured>.project-number,.project-card.featured>.project-title,.project-card.featured>.project-date{grid-column:1/-1}
-.project-card.featured>.project-links{grid-column:2;grid-row:4;align-self:start;flex-direction:column;align-items:flex-start;gap:.75rem}
-}
-.cap-num{color:var(--gray) !important}
-.wu-cat{color:var(--gray) !important}
-.foot-bottom a{color:var(--gray-lite);text-decoration:none;border-bottom:1px solid var(--border)}
-.foot-bottom a:hover{color:var(--white);border-color:#3d3d3d}
-.card-figure{margin:1.75rem 0 0;border:1px solid var(--border);background:#0a0a0a;border-radius:2px;overflow:hidden}
-.card-figure img{display:block;width:100%;height:auto}
-.card-figure--wu{margin-top:1.5rem}
-@media(min-width:901px){.project-card.featured>.card-figure{grid-column:1/-1}}
-.fig-link{display:block;color:inherit}
-.fig-link img{transition:opacity .2s}
-.fig-link:hover img{opacity:.92}
-.fig-cap{display:none}
-@media(max-width:700px){.fig-cap{display:block;font:500 .72rem var(--mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);padding:.7rem .9rem;border-top:1px solid var(--border)}}
-@media(prefers-reduced-motion:reduce){.project-card:hover{transform:none}}
-/* ---------- tradecraft phases ---------- */
-.phase-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.25rem;margin-top:2.2rem}
-.phase-card{grid-column:span 2;border:1px solid var(--border);background:#0d0d0d;padding:1.5rem 1.4rem}
-.phase-head{display:flex;align-items:baseline;gap:.7rem;margin-bottom:.9rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
-.phase-num{font-family:var(--mono);font-size:.7rem;letter-spacing:2px;color:var(--gray)}
-.phase-name{font-family:var(--mono);font-size:.74rem;letter-spacing:2.2px;text-transform:uppercase;color:var(--red-lite);margin:0;line-height:1.4}
-.tag-linked a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:.35rem}
-.chip-arrow{color:var(--red-lite);font-size:.85em;line-height:1}
-.tag-linked:hover a{color:var(--white)}
-@media(min-width:901px){.phase-card:nth-last-child(-n+2){grid-column:span 3}}
-@media(max-width:900px){.phase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.phase-card{grid-column:auto}}
-@media(max-width:620px){.phase-grid{grid-template-columns:1fr}}
-/* ---------- proof block ---------- */
-.proof-block{margin-top:3.6rem;padding-top:2.2rem;border-top:1px solid var(--border)}
-.proof-title{font-family:var(--head);font-size:var(--fs-lg);line-height:1.25;color:var(--white);margin:.2rem 0 .6rem}
-.proof-lead{margin:0 0 1.6rem;font-size:var(--fs-sm);line-height:1.7;color:var(--gray-lite);max-width:62ch}
-.proof-block .capp-list{margin-top:0}
-
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed Mahmoud (svfear) | Offensive Security | Penetration Testing &amp; Red Teaming</title>
+<meta name="description" content="Offensive security engineer focused on penetration testing and red teaming in Alexandria, Egypt. Web application, network and Active Directory testing. HTB Master, bug bounty since 2019.">
+<meta name="author" content="Ahmed Mahmoud">
+<meta name="theme-color" content="#08080a">
+<link rel="canonical" href="https://svfear.github.io/cyberseeker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SVFEAR">
+<meta property="og:url" content="https://svfear.github.io/cyberseeker/">
+<meta property="og:title" content="Ahmed Mahmoud | Offensive Security | Penetration Testing &amp; Red Teaming">
+<meta property="og:description" content="Offensive security engineer focused on penetration testing and red teaming in Alexandria, Egypt. Web application, network and Active Directory testing. HTB Master, bug bounty since 2019.">
+<meta property="og:image" content="https://svfear.github.io/cyberseeker/og-image-svfear.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="v2.css">
 </head>
 <body>
+<div class="pbar"></div>
 
-  <a class="skip-link" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html" aria-label="Ahmed Mahmoud, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M29 5H11L4 13h19l-6 7H3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter"/><path d="M13 27h16l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" opacity=".65"/></svg>
+      <b>SVFEAR</b>
+    </a>
+    <nav class="bar-nav" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="writeups.html">Write-ups</a>
+      <a href="#experience">Experience</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="kbtn" type="button" data-cmdk aria-label="Open command palette"><span>Search</span><kbd>&#8984;K</kbd></button>
+    <a class="bar-cv" href="resume.pdf" download="Ahmed_Mahmoud_CV.pdf">CV</a>
+  </div>
+</header>
 
-  <nav aria-label="Primary">
-    <a class="nav-logo" href="#hero" aria-label="Ahmed Mahmoud, back to top"><svg class="sv-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M29 5H11L4 13h19l-6 7H3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter"/><path d="M13 27h16l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" opacity=".65"/></svg><b class="sv-word">SVFEAR</b></a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">MENU</button>
-    <ul class="nav-links" id="nav-links">
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#htb">HTB</a></li>
-      <li><a href="#skills">Capabilities</a></li>
-      <li><a href="writeups.html">Write-ups</a></li>
-      <li><a class="nav-cv" href="resume.pdf" download="Ahmed_Mahmoud_CV.pdf">CV</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li class="nav-icons-li"><a href="https://github.com/svfear" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg></a><a href="https://www.linkedin.com/in/ahmed-mahmoud-svfear4036742bb/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a href="mailto:ahmedmahmou5577@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13zm2.1.5 7.9 6.2L19.9 6H4.1zM20 7.9l-7.4 5.8a1 1 0 0 1-1.2 0L4 7.9V18h16V7.9z"/></svg></a></li>
-    </ul>
-  </nav>
+<main class="wrap">
 
-  <main id="main">
+  <section class="hero" aria-label="Introduction">
+    <p class="kick">Offensive security &middot; penetration testing &middot; vulnerability research</p>
+    <div class="hero-grid">
+      <div>
+        <h1>Ahmed Mahmoud</h1>
+        <p class="hero-role">Offensive Security Associate, TrazTech</p>
+        <p class="hero-lede">I test web applications, networks and Active Directory the way an attacker would, then write up the chain so a team can fix it.</p>
+      </div>
+      <figure class="hero-shot">
+        <img src="ahmed-hero.jpg" width="680" height="850" alt="Portrait of Ahmed Mahmoud" fetchpriority="high">
+        <figcaption><span>svfear</span><span>Alexandria, EG</span></figcaption>
+      </figure>
+    </div>
 
-    <!-- HERO -->
-    <section id="hero" aria-labelledby="hero-name">
-      <div class="hero-grid" aria-hidden="true"></div>
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-inner sv-hero">
-        <div class="hero-content sv-copy">
-          <p class="sv-eyebrow">OFFENSIVE SECURITY &middot; PENETRATION TESTING &middot; VULNERABILITY RESEARCH</p>
-          <h1 class="hero-name sv-title" id="hero-name">Ahmed Mahmoud</h1>
-          <p class="sv-role">Offensive Security Associate @TrazTech</p>
-          <p class="sv-sub">I test web applications, networks and Active Directory the way an attacker would, then write up the chain so a team can fix it. NetProbe, my port scanner, is on PyPI, and the write-ups below are the box chains and Android labs behind it; the Hack The Box CPTS and CWES paths are complete, both exams pending.</p>
-          <div class="hero-btns">
-            <a href="writeups.html" class="btn btn-primary">Read the write-ups &rarr;</a>
-            <a href="#contact" class="btn btn-outline">Get in touch</a>
-          </div>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Offensive Security Associate<small>TrazTech, independent contractor <a class="ok" href="https://associate.traztech.ca/verify/TT-ASSOC-2026-0051">verified</a></small></dd></div>
+      <div><dt>Base</dt><dd>Alexandria, Egypt<small>Remote</small></dd></div>
+      <div><dt>Practice</dt><dd>Web, network, Active Directory<small>Android reversing, tooling</small></dd></div>
+      <div><dt>Status</dt><dd>Open to penetration testing roles<small>Bug bounty since 2019</small></dd></div>
+    </dl>
+  </section>
+
+  <section class="sec" id="work" aria-label="Selected work">
+    <div class="sec-head"><span class="n">01</span><h2>Selected work</h2><a class="more" href="writeups.html">All write-ups &rarr;</a></div>
+
+    <article class="feat">
+      <div class="feat-body">
+        <p class="feat-k">Hextree &middot; Android intent attack surface</p>
+        <h3><a href="intent-attack-surface-writeup.html">Seventeen Android labs, written the way a tester keeps notes</a></h3>
+        <p>Exported components, implicit intents, deep links and PendingIntents, in course order. Each lab carries the decompiled code that decides the outcome, the attempts that failed, the capture it rests on, and the lesson. Where my notes and the decompiled code disagreed, the code won and the disagreement is recorded.</p>
+        <p class="feat-facts"><span><b>17/17</b> labs</span><span><b>3/3</b> modules</span><span><b>Dec 2026</b></span><span><b>0</b> flags published</span></p>
+        <div class="feat-links">
+          <a class="btn pri" href="intent-attack-surface-writeup.html">Read the write-up &rarr;</a>
+          <a class="btn" href="hextree-android-reverse-engineering.html">The reversing course</a>
         </div>
-        <figure class="sv-panel">
-          <picture><source type="image/webp" srcset="ahmed-hero-680.webp"><img src="ahmed-hero.jpg" alt="Portrait of Ahmed Mahmoud" width="680" height="600" decoding="async" fetchpriority="high"></picture>
-          <figcaption><span class="sv-chip sv-chip-red">Red Teaming</span><span class="sv-chip">Web Security</span><span class="sv-chip">Pentesting</span></figcaption>
+      </div>
+      <figure class="feat-fig">
+        <a href="intent-attack-surface-writeup.html"><img src="figures/f01-terminal.png" width="1200" height="750" alt="Terminal capture from the Intent attack surface write-up" loading="lazy"></a>
+        <figcaption>Lab 1, exported activity: adb start, then the flag condition in the decompiled code.</figcaption>
+      </figure>
+    </article>
+
+    <article class="feat feat-wide">
+      <div class="feat-body">
+        <p class="feat-k">Tool &middot; Python &middot; on PyPI</p>
+        <h3><a href="https://github.com/svfear/NetProbe">NetProbe: an async port scanner and service fingerprinter</a></h3>
+        <p>TCP connect and SYN scans, UDP without elevated privileges, TLS inspection, and a four-stage detection pipeline driven by 39 YAML match rules. Published as <code>netprobe-scanner</code> on PyPI, MIT licensed, with the benchmark and its raw data in the repo.</p>
+        <p class="feat-facts"><span><b>1.1.4</b> PyPI</span><span><b>39</b> match rules</span><span><b>3.7s</b> vs nmap 19.4s</span><span><b>1 of 4</b> services named</span></p>
+        <div class="feat-links">
+          <a class="btn pri" href="https://github.com/svfear/NetProbe">View on GitHub &rarr;</a>
+          <a class="btn" href="https://github.com/svfear/NetProbe/blob/main/docs/BENCHMARK.md">Read the benchmark</a>
+          <a class="btn" href="https://pypi.org/project/netprobe-scanner/">PyPI</a>
+        </div>
+      </div>
+      <div class="feat-figs">
+        <figure class="feat-fig">
+          <a href="figures/netprobe-run.png"><img src="figures/netprobe-run.png" width="1044" height="642" alt="NetProbe 1.1.4 running against example.com with service detection: two progress bars, a scan summary of 6.35 seconds, and a results table where five ports are open, every service column is populated, and Cloudflare is named as the product on three of them with confidence between 25 and 70 percent" loading="lazy"></a>
+          <figcaption>A run with detection on: five ports open, all five services identified, Cloudflare named as the product on three, confidence between 25 and 70 percent, 6.35 seconds. The target is example.com, a documentation domain that resolved to Cloudflare's edge. No client and no real target. <a href="figures/netprobe-run.png">Full size</a></figcaption>
+        </figure>
+        <figure class="feat-fig">
+          <a href="https://github.com/svfear/NetProbe/blob/main/docs/BENCHMARK.md"><img src="figures/netprobe-benchmark-1600.png" width="1600" height="900" alt="Benchmark figure comparing NetProbe and nmap on scanme.nmap.org: nmap took 19.35 seconds and named all four services, NetProbe took 3.67 seconds and named one" loading="lazy"></a>
+          <figcaption>The published comparison on scanme.nmap.org. Same host, same four ports, and it says where nmap wins.</figcaption>
         </figure>
       </div>
-      <p class="sv-foot"><span>Alexandria, Egypt</span><span class="r">Breaking assumptions. Securing systems.</span></p>
-    </section>
+    </article>
+  </section>
 
-    <!-- EXPERIENCE -->
-    <section id="experience" aria-labelledby="exp-title">
-      <p class="section-tag">Field record</p>
-      <h2 class="section-title" id="exp-title">Experience</h2>
-      <div class="exp-list">
-
-        <article class="exp-item">
-          <div class="exp-meta">
-            <div class="exp-date">DEC 2026 &ndash; PRESENT</div>
-            <div class="exp-company">TrazTech</div>
-            <div class="exp-company">Contractor &middot; Remote</div>
-          </div>
-          <div class="exp-body">
-            <h3 class="exp-role">Offensive Security Associate <a class="exp-verify" href="https://associate.traztech.ca/verify/TT-ASSOC-2026-0051" target="_blank" rel="noopener">Verify credential <span aria-hidden="true">&#8599;</span></a></h3>
-            <ul class="exp-bullets">
-              <li><strong>Penetration Testing:</strong> Web application, network, and infrastructure security assessment.</li>
-              <li><strong>Active Directory Security:</strong> Domain security assessment, attack-path analysis, and infrastructure testing.</li>
-              <li><strong>Vulnerability Research:</strong> Vulnerability analysis, exploitability assessment, and proof-of-concept development.</li>
-              <li><strong>AI/LLM Security:</strong> Security assessment of AI-powered applications, adversarial behavior, and potential attack vectors, where within engagement scope.</li>
-              <li class="exp-terms"><strong>Engagement Model:</strong> Project-based independent contractor engagement through the TrazTech Associate Network, with assignments governed by defined scopes and accepted Work Orders.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="exp-item">
-          <div class="exp-meta">
-            <div class="exp-date">JUL 2026 &ndash; AUG 2026</div>
-            <div class="exp-company">ExploitUs</div>
-          </div>
-          <div class="exp-body">
-            <h3 class="exp-role">Offensive Security Engineer Intern</h3>
-            <ul class="exp-bullets">
-              <li>Researched vulnerabilities in web and mobile targets and validated which ones were actually exploitable.</li>
-              <li>Wrote detailed lab specifications for web and mobile penetration testing environments used for training and assessment.</li>
-              <li>Worked in two-week-style Agile/Scrum sprints and tracked deliverables in Taiga.</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="exp-item">
-          <div class="exp-meta">
-            <div class="exp-date">APR 2019 &ndash; PRESENT</div>
-            <div class="exp-company">HackerOne / Intigriti</div>
-          </div>
-          <div class="exp-body">
-            <h3 class="exp-role">Bug Bounty Hunter</h3>
-            <ul class="exp-bullets">
-              <li>Black-box testing of web applications, focused on injection, XSS, IDOR, SSRF and authentication or access control flaws.</li>
-              <li>Write reports with reproduction steps, CVSS scoring, business impact and remediation advice.</li>
-              <li>Test against the OWASP Top 10 and use my own Python and Bash scripts to automate recon.</li>
-            </ul>
-          </div>
-        </article>
-
-        <p class="exp-extra" style="margin:0.5rem 0 -0.5rem;font-family:var(--mono);font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gray)">Additional experience</p>
-
-        <article class="exp-item">
-          <div class="exp-meta">
-            <div class="exp-date">JUN 2025 &ndash; SEP 2025</div>
-            <div class="exp-company">Vosyn AI</div>
-          </div>
-          <div class="exp-body">
-            <h3 class="exp-role">GRC Intern</h3>
-            <ul class="exp-bullets">
-              <li>Helped align the company with ISO 27001 and NIST by drafting and maintaining security policies and compliance documentation.</li>
-              <li>Assessed the company's WordPress environment for vulnerabilities and wrote up prioritized remediation steps.</li>
-              <li>Took part in internal risk assessments, control reviews and third-party vendor evaluations.</li>
-              <li>Maintained incident response procedures and contributed to security awareness material.</li>
-            </ul>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section id="projects" aria-labelledby="projects-title">
-      <p class="section-tag">Selected work</p>
-      <h2 class="section-title" id="projects-title">Projects</h2>
-      <div class="projects-grid">
-
-        <article class="project-card featured">
-          <div class="project-number">01 / TOOL</div>
-          <h3 class="project-title">NetProbe</h3>
-          <div class="project-date">Python 3.10+ &nbsp;&bull;&nbsp; MIT &nbsp;&bull;&nbsp; On PyPI</div>
-          <p class="project-desc">
-            An async port scanner and service fingerprinter, published on PyPI as netprobe-scanner. TCP connect and SYN scans, UDP without elevated privileges, and a four-stage service and version detection pipeline whose signatures are a YAML file: 39 match rules, each a regex with a confidence score, so a new service is a text edit rather than a plugin. It also inspects TLS certificates, paces itself with adaptive timeouts and rate limiting, and writes a table, JSON, CSV and HTML report from a single run.
-          </p>
-          <p class="project-desc project-result">
-            In the published comparison on scanme.nmap.org, same host and same four ports, NetProbe was about five times faster to a service fingerprint, 3.7 seconds against nmap's 19.4, and named one of the four services where nmap named all four. Both numbers are the same fact: nmap sends dozens of probes per port, NetProbe sends one or two. On a full 65,535-port connect sweep it goes the other way, 8.3 seconds for nmap against 18.1. It is not an nmap replacement, and the benchmark says so with numbers, including where nmap beats it.
-          </p>
-          <p class="project-desc">
-            I built it to understand what nmap does under the hood, so the work is the scan engine itself rather than a wrapper around existing tools.
-          </p>
-          <div class="project-links">
-            <a href="https://github.com/svfear/NetProbe" target="_blank" rel="noopener" class="project-link">View on GitHub &rarr;</a>
-            <a href="https://pypi.org/project/netprobe-scanner/" target="_blank" rel="noopener" class="project-link">pip install netprobe-scanner &rarr;</a>
-            <a href="https://github.com/svfear/NetProbe/blob/main/docs/BENCHMARK.md" target="_blank" rel="noopener" class="project-link">Read the benchmark &rarr;</a>
-          </div>
-          <figure class="card-figure">
-  <a class="fig-link" href="figures/netprobe-benchmark-1600.png" target="_blank" rel="noopener" aria-label="Open the NetProbe benchmark figure at full size">
-  <picture>
-    <source type="image/webp" srcset="figures/netprobe-benchmark-800.webp 800w, figures/netprobe-benchmark-1600.webp 1600w" sizes="(min-width: 1200px) 1060px, (min-width: 760px) 92vw, 94vw">
-    <img src="figures/netprobe-benchmark-1600.png" srcset="figures/netprobe-benchmark-800.png 800w, figures/netprobe-benchmark-1600.png 1600w" sizes="(min-width: 1200px) 1060px, (min-width: 760px) 92vw, 94vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Benchmark figure. nmap 7.80 took 19.35 seconds to service-detect the four ports and named all four: 22 ssh OpenSSH 6.6.1p1 Ubuntu, 80 http Apache 2.4.7, 9929 nping-echo, 31337 Ncat. NetProbe 1.1.4 took 3.67 seconds and named one of the four, with a note that two were achievable; port 22 got a 30 percent port hint because the target withheld the SSH banner after repeated connections. Below that, the start-up floor and discovery timings for both tools.">
-  </picture>
-  </a>
-  <figcaption class="fig-cap">Open full size &rarr;</figcaption>
-</figure>
-        </article>
-
-        <article class="project-card">
-          <div class="project-number">02 / HTB</div>
-          <h3 class="project-title">Hack The Box: CPTS Path</h3>
-          <div class="project-date">Completed 2025 &nbsp;&bull;&nbsp; 18 HTB machines &nbsp;&bull;&nbsp; 250+ lab targets</div>
-          <p class="project-desc">
-            Worked through web application, network and enterprise Active Directory labs, from initial recon to domain compromise. AD chains practiced include Kerberoasting, AS-REP roasting, Pass-the-Hash, DCSync and Golden Ticket attacks.
-          </p>
-          <div class="project-links">
-            <a href="https://profile.hackthebox.com/profile/019c50c2-1b66-726c-9c02-517ea6343702" target="_blank" rel="noopener" class="project-link">HTB profile &rarr;</a>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-number">03 / VOSYN</div>
-          <h3 class="project-title">WordPress Risk Assessment</h3>
-          <div class="project-date">May 2025</div>
-          <p class="project-desc">
-            Designed and ran a security assessment of Vosyn's WordPress environment, built around a 35+ question audit of authentication, plugin sourcing, updates, file permissions, backups and malware monitoring. Findings were prioritized and mapped to CIS benchmarks.
-          </p>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about" aria-labelledby="about-title">
-      <p class="section-tag">Profile</p>
-      <h2 class="section-title" id="about-title">About</h2>
-      <div class="about-grid">
-        <div class="about-text">
-          <p>My interest in offensive security began in middle school with web penetration testing and developed through independent research, CTFs, and hands-on security labs. Hack The Box became a major part of that journey, where I've completed 18 machines and achieved Master rank at level 61. I've also completed the CPTS and CWES learning paths, covering methodologies ranging from reconnaissance to domain compromise across more than 250 lab targets.</p>
-          <p>Since 2019, I've pursued independent bug bounty research through HackerOne and Intigriti, focusing primarily on black-box web application security. My research has involved injection vulnerabilities, XSS, IDOR, SSRF, and authentication and access control weaknesses.</p>
-          <p>Professionally, I've contributed to offensive security research and lab development as an Offensive Security Engineer Intern at ExploitUs, where I researched vulnerabilities, validated exploitability, developed Python proof-of-concept scripts, and contributed specifications for four security labs. I also completed a GRC internship at Vosyn AI, assessing its WordPress environment and developing prioritized remediation recommendations.</p>
-          <p>I'm currently an Associate: Offensive Security at TrazTech through its independent contractor network, with project-based assignments governed by defined scopes and accepted Work Orders.</p>
-          <p>My focus is on web application, network and infrastructure penetration testing, Active Directory security, and vulnerability research. I'm interested in opportunities to contribute to real-world security assessments, strengthen offensive security methodologies, and turn technical findings into actionable security improvements.</p>
-          <p>I document my research, projects, and technical findings throughout this portfolio.</p>
-        </div>
-        <div class="about-certs">
-          <figure class="about-photo"><picture><source type="image/webp" srcset="ahmed-about-640.webp"><img src="ahmed-about.jpg" alt="Ahmed Mahmoud" width="640" height="600" loading="lazy" decoding="async"></picture></figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- HTB -->
-    <section id="htb" aria-labelledby="htb-title">
-      <p class="section-tag">Proof of skill</p>
-      <h2 class="section-title" id="htb-title">Hack The Box</h2>
-      <div class="htb-card">
-        <div class="htb-emblem">
-          <svg class="htb-badge" viewBox="0 0 280 300" role="img" aria-label="Hack The Box Master rank badge" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="hb-metal" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#ff6a58"/><stop offset="0.5" stop-color="#c0392b"/><stop offset="1" stop-color="#5a1912"/>
-            </linearGradient>
-            <linearGradient id="hb-dark" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#2a1210"/><stop offset="1" stop-color="#0d0707"/>
-            </linearGradient>
-            <radialGradient id="hb-core" cx="50%" cy="45%" r="55%">
-              <stop offset="0" stop-color="#e74c3c" stop-opacity="0.55"/><stop offset="1" stop-color="#7b241c" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="hb-shine" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-            </linearGradient>
-            <clipPath id="hb-clip"><path d="M140 34 L206 70 L206 150 L140 232 L74 150 L74 70 Z"/></clipPath>
-          </defs>
-          <!-- wings -->
-          <g fill="url(#hb-metal)" stroke="#7b241c" stroke-width="1.5" stroke-linejoin="round">
-            <path d="M68 92 L10 66 L26 100 L6 112 L30 128 L16 150 L48 150 L64 168 L74 150 Z"/>
-            <path d="M212 92 L270 66 L254 100 L274 112 L250 128 L264 150 L232 150 L216 168 L206 150 Z"/>
-          </g>
-          <g fill="none" stroke="#ffb3a8" stroke-opacity="0.55" stroke-width="1">
-            <path d="M62 100 L26 84 M58 122 L22 118 M54 142 L32 146"/>
-            <path d="M218 100 L254 84 M222 122 L258 118 M226 142 L248 146"/>
-          </g>
-          <!-- crown spike -->
-          <path d="M140 4 L152 30 L140 24 L128 30 Z" fill="url(#hb-metal)" stroke="#7b241c" stroke-width="1.2" stroke-linejoin="round"/>
-          <!-- outer frame -->
-          <path d="M140 22 L218 64 L218 158 L140 252 L62 158 L62 64 Z" fill="url(#hb-dark)" stroke="url(#hb-metal)" stroke-width="5" stroke-linejoin="round"/>
-          <!-- second frame -->
-          <path d="M140 34 L206 70 L206 150 L140 232 L74 150 L74 70 Z" fill="#150909" stroke="#e74c3c" stroke-width="2" stroke-linejoin="round"/>
-          <!-- inner glow + shimmer -->
-          <g clip-path="url(#hb-clip)">
-            <rect x="74" y="34" width="132" height="200" fill="url(#hb-core)"/>
-            <g class="htb-shimmer"><polygon points="130,30 160,30 120,240 90,240" fill="url(#hb-shine)"/></g>
-          </g>
-          <!-- third frame -->
-          <path d="M140 52 L190 80 L190 144 L140 206 L90 144 L90 80 Z" fill="none" stroke="#7b241c" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M140 52 L190 80 L190 144 L140 206 L90 144 L90 80 Z" fill="none" stroke="#e74c3c" stroke-opacity="0.5" stroke-width="0.8" stroke-dasharray="3 5" transform="translate(0 0)"/>
-          <!-- chevrons -->
-          <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
-            <path d="M104 100 L140 126 L176 100" stroke="#e74c3c" stroke-width="9"/>
-            <path d="M104 130 L140 156 L176 130" stroke="#f0f0f0" stroke-width="9"/>
-            <path d="M112 160 L140 180 L168 160" stroke="#c0392b" stroke-width="9"/>
-          </g>
-          <!-- side ticks and sparks -->
-          <path d="M96 92 L96 132 M184 92 L184 132" stroke="#e74c3c" stroke-width="2" stroke-opacity="0.7"/>
-          <path class="htb-spark" d="M140 72 L143 80 L151 83 L143 86 L140 94 L137 86 L129 83 L137 80 Z" fill="#fff"/>
-          <path class="htb-spark b" d="M178 168 L180 173 L185 175 L180 177 L178 182 L176 177 L171 175 L176 173 Z" fill="#ffb3a8"/>
-          <!-- base point -->
-          <path d="M126 246 L140 268 L154 246 L140 254 Z" fill="url(#hb-metal)" stroke="#7b241c" stroke-width="1.2" stroke-linejoin="round"/>
-        </svg>
-          <div class="htb-rank-label">MASTER</div>
-          <div class="htb-rank-sub">HTB Rank</div>
-        </div>
-        <div class="htb-info">
-          <h3>Master rank, Level 61</h3>
-          <p>Hands-on offensive practice on Hack The Box, from Easy boxes to a Hard-rated machine, alongside the CPTS and CWES paths.</p>
-          <div class="htb-tiles">
-            <div class="htb-tile"><span class="htb-tile-num" data-count="18">18</span><span class="htb-tile-label">Machines completed</span></div>
-            <div class="htb-tile"><span class="htb-tile-num">Master</span><span class="htb-tile-label">Rank</span></div>
-            <div class="htb-tile"><span class="htb-tile-num" data-count="61">61</span><span class="htb-tile-label">Level</span></div>
-          </div>
-          <div class="htb-chips" aria-label="Approximate difficulty split">
-            <span class="htb-chip">~10 Easy</span>
-            <span class="htb-chip">~7 Medium</span>
-            <span class="htb-chip hard">1 Hard &middot; Eureka</span>
-          </div>
-          <div class="htb-actions">
-            <a class="btn btn-primary" href="https://profile.hackthebox.com/profile/019c50c2-1b66-726c-9c02-517ea6343702" target="_blank" rel="noopener">HTB Profile</a>
-            <a class="btn btn-outline" href="https://labs.hackthebox.com/achievement/machine/168485/658" target="_blank" rel="noopener">Eureka Achievement</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CAPABILITIES -->
-    <section id="skills" aria-labelledby="skills-title">
-      <p class="section-tag">Tradecraft</p>
-      <h2 class="section-title" id="skills-title">Offensive tradecraft, end to end</h2>
-      <p class="section-lead">From first scan to a report a team can act on. The tooling below is grouped in the order I work a target.</p>
-                  <div class="phase-grid">
-      <article class="phase-card">
-        <div class="phase-head"><span class="phase-num">01</span><h3 class="phase-name">Reconnaissance</h3></div>
-        <ul class="skill-tags">
-          <li class="tag tag-linked"><a href="web-pen-methedology.html">Amass<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li class="tag tag-linked"><a href="web-pen-methedology.html">Subfinder<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li class="tag">theHarvester</li>
-          <li class="tag">Shodan</li>
-          <li class="tag">Maltego</li>
-          <li class="tag tag-linked"><a href="administrator-htb-writeup.html">DNSrecon<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li class="tag">Recon-ng</li>
-          <li class="tag">crt.sh</li>
-        </ul>
-      </article>
-      <article class="phase-card">
-        <div class="phase-head"><span class="phase-num">02</span><h3 class="phase-name">Web application</h3></div>
-        <ul class="skill-tags">
-          <li class="tag tag-linked"><a href="smarthire-htb-writeup.html">Burp Suite<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li class="tag">OWASP ZAP</li>
-          <li class="tag tag-linked"><a href="cat-htb-writeup.html">SQLMap<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li class="tag tag-linked"><a href="smarthire-htb-writeup.html">ffuf<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li class="tag tag-linked"><a href="administrator-htb-writeup.html">Gobuster<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li class="tag">Wfuzz</li>
-          <li class="tag tag-linked"><a href="web-pen-methedology.html">WPScan<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li class="tag">Commix</li>
-          <li class="tag">Nikto</li>
-        </ul>
-      </article>
-      <article class="phase-card">
-        <div class="phase-head"><span class="phase-num">03</span><h3 class="phase-name">Network &amp; Active Directory</h3></div>
-        <ul class="skill-tags">
-          <li class="tag tag-linked"><a href="administrator-htb-writeup.html">Nmap<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li class="tag">Wireshark</li>
-          <li class="tag tag-linked"><a href="administrator-htb-writeup.html">BloodHound<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li class="tag">Impacket</li>
-          <li class="tag">CrackMapExec</li>
-          <li class="tag tag-linked"><a href="administrator-htb-writeup.html">NetExec<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li class="tag">Responder</li>
-          <li class="tag">Mimikatz</li>
-          <li class="tag tag-linked"><a href="administrator-htb-writeup.html">Evil-WinRM<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li class="tag">Enum4linux</li>
-          <li class="tag">rpcclient</li>
-          <li class="tag tag-linked"><a href="htb-footprinting-lab-medium.html">smbclient<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-        </ul>
-      </article>
-      <article class="phase-card">
-        <div class="phase-head"><span class="phase-num">04</span><h3 class="phase-name">Exploitation &amp; credentials</h3></div>
-        <ul class="skill-tags">
-          <li class="tag tag-linked"><a href="fowsniff.html">Metasploit<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li class="tag">msfvenom</li>
-          <li class="tag">SearchSploit</li>
-          <li class="tag tag-linked"><a href="cowboyhacker.html">Hydra<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li class="tag">John the Ripper</li>
-          <li class="tag tag-linked"><a href="administrator-htb-writeup.html">Hashcat<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-        </ul>
-      </article>
-      <article class="phase-card">
-        <div class="phase-head"><span class="phase-num">05</span><h3 class="phase-name">Mobile</h3></div>
-        <ul class="skill-tags">
-          <li class="tag">MobSF</li>
-          <li class="tag">Frida</li>
-          <li class="tag tag-linked"><a href="intent-attack-surface-writeup.html">adb<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li class="tag tag-linked"><a href="intent-attack-surface-writeup.html">JADX<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li class="tag">APKTool</li>
-          <li class="tag">Objection</li>
-        </ul>
-      </article>
-      <article class="phase-card">
-        <div class="phase-head"><span class="phase-num">06</span><h3 class="phase-name">Scripting</h3></div>
-        <ul class="skill-tags">
-          <li class="tag tag-linked"><a href="#projects">Python<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li class="tag tag-linked"><a href="administrator-htb-writeup.html">Bash<span class="chip-arrow" aria-hidden="true">&nearr;</span></a></li>
-          <li class="tag">PowerShell</li>
-        </ul>
-      </article>
-      <article class="phase-card">
-        <div class="phase-head"><span class="phase-num">07</span><h3 class="phase-name">Risk rating and reporting</h3></div>
-        <ul class="skill-tags">
-          <li class="tag">Risk assessment</li>
-          <li class="tag">CVSS scoring</li>
-          <li class="tag">Technical reporting</li>
-          <li class="tag">Agile / Scrum</li>
-        </ul>
-      </article>
-      <article class="phase-card">
-        <div class="phase-head"><span class="phase-num">08</span><h3 class="phase-name">Methodology</h3></div>
-        <ul class="skill-tags">
-          <li class="tag">Privilege escalation</li>
-          <li class="tag">Lateral movement</li>
-          <li class="tag">OWASP Top 10</li>
-          <li class="tag">MITRE ATT&amp;CK</li>
-          <li class="tag">PTES</li>
-          <li class="tag">NIST SP 800-115</li>
-          <li class="tag">Android pentesting</li>
-          <li class="tag">APK reverse engineering</li>
-        </ul>
-      </article>
-      </div>
-
-      <div class="proof-block">
-        <p class="section-tag">Proof</p>
-        <h3 class="proof-title">What I can be handed, and the page that proves it</h3>
-        <p class="proof-lead">Six capabilities, each one linked to the write-up or the tool behind it. This is the proof, the block above is the breadth.</p>
-<ul class="capp-list">
-        <li class="capp">
-          <div class="capp-main">
-            <h3 class="capp-name">Web application testing</h3>
-            <p class="capp-desc">SQL injection, stored XSS, business logic and exposed source, followed from the first request through to root.</p>
-            <p class="capp-tools">Burp Suite &middot; sqlmap &middot; ffuf &middot; Gobuster</p>
-          </div>
-          <div class="capp-ev">
-            <a href="cat-htb-writeup.html">Cat write-up <span aria-hidden="true">&rarr;</span></a>
-            <a href="smarthire-htb-writeup.html">SmartHire write-up <span aria-hidden="true">&rarr;</span></a>
-          </div>
-        </li>
-        <li class="capp">
-          <div class="capp-main">
-            <h3 class="capp-name">Active Directory</h3>
-            <p class="capp-desc">ACL abuse to DCSync: one low-privilege account to domain admin, through GenericAll, GenericWrite and a targeted kerberoast.</p>
-            <p class="capp-tools">BloodHound &middot; hashcat &middot; Evil-WinRM</p>
-          </div>
-          <div class="capp-ev">
-            <a href="administrator-htb-writeup.html">Administrator write-up <span aria-hidden="true">&rarr;</span></a>
-          </div>
-        </li>
-        <li class="capp">
-          <div class="capp-main">
-            <h3 class="capp-name">Android</h3>
-            <p class="capp-desc">Exported components, implicit intents, deep links and a JNI library, reached over adb and read in JADX.</p>
-            <p class="capp-tools">JADX &middot; adb</p>
-          </div>
-          <div class="capp-ev">
-            <a href="intent-attack-surface-writeup.html">17-lab intent write-up <span aria-hidden="true">&rarr;</span></a>
-            <a href="hextree-android-reverse-engineering.html">Android reversing write-up <span aria-hidden="true">&rarr;</span></a>
-          </div>
-        </li>
-        <li class="capp">
-          <div class="capp-main">
-            <h3 class="capp-name">Reconnaissance and tooling</h3>
-            <p class="capp-desc">I wrote the scan engine, the signature engine and the benchmark that measures both against nmap, including where nmap wins.</p>
-            <p class="capp-tools">nmap &middot; Python &middot; Bash</p>
-          </div>
-          <div class="capp-ev">
-            <a href="#projects">NetProbe <span aria-hidden="true">&rarr;</span></a>
-            <a href="https://github.com/svfear/NetProbe/blob/main/docs/BENCHMARK.md">The benchmark <span aria-hidden="true">&rarr;</span></a>
-          </div>
-        </li>
-        <li class="capp">
-          <div class="capp-main">
-            <h3 class="capp-name">Engineering</h3>
-            <p class="capp-desc">Async orchestration over a bounded worker queue, a raw SYN path through Scapy with the blocking calls offloaded to threads, token-bucket pacing and T0 to T5 timing profiles. All of it in the NetProbe source.</p>
-            <p class="capp-tools">Python &middot; asyncio &middot; Scapy</p>
-          </div>
-          <div class="capp-ev">
-            <a href="#projects">NetProbe <span aria-hidden="true">&rarr;</span></a>
-            <a href="https://github.com/svfear/NetProbe">The source <span aria-hidden="true">&rarr;</span></a>
-          </div>
-        </li>
-        <li class="capp">
-          <div class="capp-main">
-            <h3 class="capp-name">Reporting</h3>
-            <p class="capp-desc">Write-ups a team can act on: reproduction steps, impact and the fix, with flags redacted.</p>
-          </div>
-          <div class="capp-ev">
-            <a href="writeups.html">All write-ups <span aria-hidden="true">&rarr;</span></a>
-          </div>
-        </li>
-      </ul>
-      </div>
-    </section>
-
-    <!-- WRITE-UPS -->
-    <section id="posts" aria-labelledby="posts-title">
-      <p class="section-tag">Research</p>
-      <h2 class="section-title" id="posts-title">Write-ups</h2>
-      <ul class="wu-grid">
-        <li class="wu-wide">
-          <a class="wu-card" href="intent-attack-surface-writeup.html">
-            <div class="wu-meta"><span class="wu-cat">Android Labs</span><span class="wu-level">Android reversing &middot; Labs</span></div>
-            <h3 class="wu-title">Intent Attack Surface: Seventeen Android Labs</h3>
-            <p class="wu-sum">Seventeen Hextree labs on Android's intent attack surface, in course order: exported components and the filters that open them, implicit intents and the app that answers them, deep links and intent:// links, and PendingIntents in both directions. Course completed 3/3 modules, 17/17 labs. Flags redacted.</p>
-            <div class="wu-tags"><span class="wu-tag">hextree</span><span class="wu-tag">android</span><span class="wu-tag">intents</span><span class="wu-tag">jadx</span><span class="wu-tag">pendingintent</span></div>
-            <span class="wu-read">Read write-up &rarr;</span>
-          </a>
-        </li>
-
-        <li class="wu-wide">
-          <a class="wu-card" href="hextree-android-reverse-engineering.html">
-            <div class="wu-meta"><span class="wu-cat">Android Labs</span><span class="wu-level">Android reversing &middot; Labs</span></div>
-            <h3 class="wu-title">Hextree: Hidden Activities, an API Key and a JNI Library</h3>
-            <p class="wu-sum">Two Hextree courses: research device and emulator setup, adb to start activities the UI never links to, JADX static analysis, the weather app's API key from its string resources, a manual API replay, APK diffing and a key recovered from a native library. Completed 4 Dec 2026, 11/11 labs. Flags redacted.</p>
-            <div class="wu-tags"><span class="wu-tag">hextree</span><span class="wu-tag">android</span><span class="wu-tag">reversing</span><span class="wu-tag">jadx</span><span class="wu-tag">jni</span></div>
-            <span class="wu-read">Read write-up &rarr;</span>
-          </a>
-        </li>
-
-        <li class="wu-wide">
-          <a class="wu-card" href="cat-htb-writeup.html">
-            <div class="wu-meta"><span class="wu-cat">HTB Machine</span><span class="wu-level">Hack The Box · Medium · Linux</span></div>
-            <h3 class="wu-title">Cat: Exposed Source to Root on a Medium Linux Machine</h3>
-            <p class="wu-sum">Full compromise of a Medium-rated Hack The Box machine: exposed .git source recovery, white-box audit, SQLite SQL injection, log enumeration and a local Gitea stored XSS chain to root. Solved 16 Apr 2025, machine rank #3430. Flags redacted.</p>
-            <div class="wu-tags"><span class="wu-tag">htb</span><span class="wu-tag">medium</span><span class="wu-tag">linux</span><span class="wu-tag">sqli</span><span class="wu-tag">xss</span></div>
-            <span class="wu-read">Read write-up &rarr;</span>
-          </a>
-        </li>
-
-        <li class="wu-wide">
-          <a class="wu-card" href="administrator-htb-writeup.html">
-            <div class="wu-meta"><span class="wu-cat">HTB Machine</span><span class="wu-level">Hack The Box · Medium · Windows</span></div>
-            <h3 class="wu-title">Administrator: ACL Abuse to DCSync on a Medium Windows Machine</h3>
-            <p class="wu-sum">Full compromise of a Medium-rated Hack The Box Active Directory machine: BloodHound enumeration, ACL abuse (GenericAll, GenericWrite), targeted kerberoasting, offline password cracking and DCSync to domain admin. Solved 16 Apr 2025, machine rank #6491. Flags redacted.</p>
-            <div class="wu-tags"><span class="wu-tag">htb</span><span class="wu-tag">medium</span><span class="wu-tag">windows</span><span class="wu-tag">active-directory</span><span class="wu-tag">dcsync</span></div>
-            <span class="wu-read">Read write-up &rarr;</span>
-            <figure class="card-figure card-figure--wu">
-  <picture>
-    <source type="image/webp" srcset="figures/administrator-attackpath-800.webp 800w, figures/administrator-attackpath-1600.webp 1600w" sizes="(min-width: 1200px) 1060px, (min-width: 760px) 92vw, 94vw">
-    <img src="figures/administrator-attackpath-1600.png" srcset="figures/administrator-attackpath-800.png 800w, figures/administrator-attackpath-1600.png 1600w" sizes="(min-width: 1200px) 1060px, (min-width: 760px) 92vw, 94vw" width="1600" height="1000" loading="lazy" decoding="async" alt="Attack-path diagram. olivia, the supplied starting account, uses GenericAll to reset michael's password; michael force-changes benjamin's password; FTP on port 21 exposes Backup.pasafe, a Password Safe v3 vault cracked offline with hashcat; the recovered credentials are sprayed to emily on WinRM; GenericWrite lets emily kerberoast ethan, who holds DCSync rights; DCSync from ethan reaches the Administrator domain control account.">
-  </picture>
-</figure>
-          </a>
-        </li>
-        <li class="wu-wide">
-          <a class="wu-card" href="smarthire-htb-writeup.html">
-            <div class="wu-meta"><span class="wu-cat">HTB Machine</span><span class="wu-level">Hack The Box · Medium · Linux</span></div>
-            <h3 class="wu-title">SmartHire: Subdomain Discovery to Root on a Medium Linux Machine</h3>
-            <p class="wu-sum">Full compromise of a Medium-rated Hack The Box machine: subdomain enumeration, default MLflow credentials, CVE-2024-37054 and a sudo misconfiguration to root. Solved 18 May 2026, machine rank #630. Flags redacted.</p>
-            <div class="wu-tags"><span class="wu-tag">htb</span><span class="wu-tag">medium</span><span class="wu-tag">linux</span><span class="wu-tag">cve</span><span class="wu-tag">privesc</span></div>
-            <span class="wu-read">Read write-up &rarr;</span>
-          </a>
-        </li>
-        <li class="wu-wide">
-          <a class="wu-card" href="variatype-htb-writeup.html">
-            <div class="wu-meta"><span class="wu-cat">HTB Machine</span><span class="wu-level">Hack The Box · Medium · Linux</span></div>
-            <h3 class="wu-title">Variatype: Exposed Git to Root on a Medium Linux Machine</h3>
-            <p class="wu-sum">Full compromise of a Medium-rated Hack The Box machine: Git history recovery, CVE-2025-66034 (fontTools) and sudo script privilege escalation. Flags redacted, CVE cited with advisory.</p>
-            <div class="wu-tags"><span class="wu-tag">htb</span><span class="wu-tag">medium</span><span class="wu-tag">linux</span><span class="wu-tag">cve</span><span class="wu-tag">privesc</span></div>
-            <span class="wu-read">Read write-up &rarr;</span>
-          </a>
-        </li>
-        <li class="wu-wide">
-          <a class="wu-card" href="eureka-htb-writeup.html">
-            <div class="wu-meta"><span class="wu-cat">HTB Machine</span><span class="wu-level">Hack The Box · Hard · Linux</span></div>
-            <h3 class="wu-title">Eureka: Foothold to Root on a Hard Linux Machine</h3>
-            <p class="wu-sum">Full compromise of a Hard-rated Hack The Box machine, written as a clean command log. Solved 4 May 2025, machine rank #631, no flags published.</p>
-            <div class="wu-tags"><span class="wu-tag">htb</span><span class="wu-tag">hard</span><span class="wu-tag">linux</span><span class="wu-tag">privesc</span></div>
-            <span class="wu-read">Read write-up &rarr;</span>
-          </a>
-        </li>
-        <li>
-          <a class="wu-card" href="htb-footprinting-lab-hard.html">
-            <div class="wu-meta"><span class="wu-cat">HTB Academy</span><span class="wu-level">Hack The Box · Hard</span></div>
-            <h3 class="wu-title">Footprinting Lab (Hard): SNMP Enumeration to Database Access</h3>
-            <p class="wu-sum">Exploitation path from SNMP enumeration through IMAP to SSH access and database enumeration.</p>
-            <div class="wu-tags"><span class="wu-tag">snmp</span><span class="wu-tag">imap</span><span class="wu-tag">ssh</span><span class="wu-tag">mysql</span></div>
-            <span class="wu-read">Read write-up &rarr;</span>
-          </a>
-        </li>
-        <li>
-          <a class="wu-card" href="htb-footprinting-lab-medium.html">
-            <div class="wu-meta"><span class="wu-cat">HTB Academy</span><span class="wu-level">Hack The Box · Medium</span></div>
-            <h3 class="wu-title">Footprinting Lab (Medium): NFS Share to Database Compromise</h3>
-            <p class="wu-sum">An exposed NFS share leaks credentials, leading to SMB lateral movement, GUI access and database pillage.</p>
-            <div class="wu-tags"><span class="wu-tag">nfs</span><span class="wu-tag">smb</span><span class="wu-tag">rdp</span><span class="wu-tag">database</span></div>
-            <span class="wu-read">Read write-up &rarr;</span>
-          </a>
-        </li>
-        <li>
-          <a class="wu-card" href="information-gathering-web-skill-assessment.html">
-            <div class="wu-meta"><span class="wu-cat">HTB Academy</span><span class="wu-level">Hack The Box · Skills assessment</span></div>
-            <h3 class="wu-title">Information Gathering (Web Edition) Skills Assessment</h3>
-            <p class="wu-sum">Scoping, WHOIS, technology fingerprinting, vhost discovery and automated crawling on a web target.</p>
-            <div class="wu-tags"><span class="wu-tag">whois</span><span class="wu-tag">fingerprinting</span><span class="wu-tag">vhost</span><span class="wu-tag">crawling</span></div>
-            <span class="wu-read">Read write-up &rarr;</span>
-          </a>
-        </li>
-        <li>
-          <a class="wu-card" href="web-pen-methedology.html">
-            <div class="wu-meta"><span class="wu-cat">Methodology</span><span class="wu-level">Personal workflow</span></div>
-            <h3 class="wu-title">Web Penetration Testing Methodology</h3>
-            <p class="wu-sum">A step-by-step web recon and testing workflow: subdomains, ports, live hosts, directories, Nuclei, URLs, JS analysis and parameter discovery.</p>
-            <div class="wu-tags"><span class="wu-tag">recon</span><span class="wu-tag">subfinder</span><span class="wu-tag">nuclei</span><span class="wu-tag">arjun</span></div>
-            <span class="wu-read">Read write-up &rarr;</span>
-          </a>
-        </li>
-        <li>
-          <a class="wu-card" href="cowboyhacker.html">
-            <div class="wu-meta"><span class="wu-cat">CTF</span><span class="wu-level">TryHackMe · Easy</span></div>
-            <h3 class="wu-title">CowBoyHacker</h3>
-            <p class="wu-sum">Full box walkthrough: Nmap, anonymous FTP enumeration, Hydra SSH brute force, then privilege escalation to root.</p>
-            <div class="wu-tags"><span class="wu-tag">nmap</span><span class="wu-tag">ftp</span><span class="wu-tag">hydra</span><span class="wu-tag">ssh</span><span class="wu-tag">privesc</span></div>
-            <span class="wu-read">Read write-up &rarr;</span>
-          </a>
-        </li>
-        <li>
-          <a class="wu-card" href="fowsniff.html">
-            <div class="wu-meta"><span class="wu-cat">CTF</span><span class="wu-level">TryHackMe · Easy</span></div>
-            <h3 class="wu-title">FowSniff</h3>
-            <p class="wu-sum">Recon to root: a leaked credential dump on GitHub, POP3 mailbox access, SSH login and privilege escalation.</p>
-            <div class="wu-tags"><span class="wu-tag">nmap</span><span class="wu-tag">osint</span><span class="wu-tag">pop3</span><span class="wu-tag">ssh</span><span class="wu-tag">privesc</span></div>
-            <span class="wu-read">Read write-up &rarr;</span>
-          </a>
-        </li>
-        <li>
-          <a class="wu-card" href="learn-cybersec.html">
-            <div class="wu-meta"><span class="wu-cat">Guide</span><span class="wu-level">Article</span></div>
-            <h3 class="wu-title">Learn Cybersecurity: A Getting Started Guide</h3>
-            <p class="wu-sum">Advice for beginners on building foundations, choosing a specialization and staying consistent.</p>
-            <div class="wu-tags"><span class="wu-tag">beginners</span><span class="wu-tag">learning</span></div>
-            <span class="wu-read">Read write-up &rarr;</span>
-          </a>
-        </li>
-      </ul>
-      <div class="wu-more">
-        <a href="writeups.html" class="btn btn-outline">View all write-ups</a>
-      </div>
-    </section>
-
-    <!-- COLOPHON -->
-    <section id="cv" aria-labelledby="cv-title">
-      <p class="section-tag">Resume</p>
-      <h2 class="section-title" id="cv-title">CV</h2>
-      <div class="cv-card">
-        <p class="cv-note">One page, PDF.</p>
-        <div class="cv-actions">
-          <a href="resume.pdf" download="Ahmed_Mahmoud_CV.pdf" class="btn btn-primary">Download CV (PDF)</a>
-          <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-outline">Open in a new tab</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" aria-labelledby="contact-title">
-      <div class="contact-inner">
-        <p class="section-tag">Engage</p>
-        <h2 class="section-title" id="contact-title">Contact</h2>
-        <p class="contact-desc">
-          I'm looking for penetration testing and offensive security roles. If your team is hiring or has an engagement that needs another pair of hands, I'd like to hear about it.
-        </p>
-        <p class="contact-avail">Open to remote work and relocation, including Saudi Arabia and Germany.</p>
-        <ul class="contact-links">
-          <li><a href="https://profile.hackthebox.com/profile/019c50c2-1b66-726c-9c02-517ea6343702" target="_blank" rel="noopener" class="contact-link"><span class="dot" aria-hidden="true"></span>Hack The Box</a></li>
-          <li><a href="https://github.com/svfear" target="_blank" rel="noopener" class="contact-link"><span class="dot" aria-hidden="true"></span>GitHub</a></li>
-          <li><a href="https://github.com/svfear/NetProbe" target="_blank" rel="noopener" class="contact-link"><span class="dot" aria-hidden="true"></span>NetProbe</a></li>
-          <li><a href="https://www.linkedin.com/in/ahmed-mahmoud-svfear4036742bb/" target="_blank" rel="noopener" class="contact-link"><span class="dot" aria-hidden="true"></span>LinkedIn</a></li>
-          <li><a href="mailto:ahmedmahmou5577@gmail.com" class="contact-link"><span class="dot" aria-hidden="true"></span>ahmedmahmou5577@gmail.com</a><button type="button" class="copy-btn" data-copy="ahmedmahmou5577@gmail.com" data-copy-msg="Email copied">Copy</button></li>
-          <li><a href="resume.pdf" target="_blank" rel="noopener" class="contact-link"><span class="dot" aria-hidden="true"></span>CV (PDF)</a></li>
-        </ul>
-        <div class="contact-actions">
-          <a href="mailto:ahmedmahmou5577@gmail.com" class="btn btn-primary">Send a Message</a>
-          <a href="resume.pdf" download="Ahmed_Mahmoud_CV.pdf" class="btn btn-outline">Download CV</a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
- <footer id="site-footer">
-  <div class="foot-grid">
-    <div class="foot-col">
-      <div class="foot-brand"><svg class="sv-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M29 5H11L4 13h19l-6 7H3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter"/><path d="M13 27h16l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" opacity=".65"/></svg><b class="sv-word">SVFEAR</b></div>
-      <p class="foot-note">Offensive Security &middot; Penetration Testing &middot; Red Teaming<br>Alexandria, Egypt &middot; remote and relocation</p>
+  <section class="sec" id="body" aria-label="Body of work">
+    <div class="sec-head"><span class="n">02</span><h2>Body of work</h2><a class="more" href="writeups.html">Filter the index &rarr;</a></div>
+    <div class="rows">
+      <a class="row" href="hextree-android-reverse-engineering.html"><span class="i">01</span><span class="t">Hidden activities, an API key and a JNI library<small>Hextree reversing: adb, JADX, APK diffing</small></span><span class="p">Hextree</span><span class="d">11 labs</span><span class="y">Dec 2026</span></a>
+      <a class="row" href="administrator-htb-writeup.html"><span class="i">02</span><span class="t">Administrator: ACL abuse to DCSync<small>BloodHound, GenericAll, targeted kerberoast, DCSync</small></span><span class="p">HTB</span><span class="d">Medium</span><span class="y">Apr 2025</span></a>
+      <a class="row" href="smarthire-htb-writeup.html"><span class="i">03</span><span class="t">SmartHire: subdomain discovery to root<small>MLflow default credentials, CVE-2024-37054, sudo privesc</small></span><span class="p">HTB</span><span class="d">Medium</span><span class="y">May 2026</span></a>
+      <a class="row" href="variatype-htb-writeup.html"><span class="i">04</span><span class="t">Variatype: exposed Git to root<small>Git history recovery, designspace file write, sudo privesc</small></span><span class="p">HTB</span><span class="d">Medium</span><span class="y">May 2026</span></a>
+      <a class="row" href="cat-htb-writeup.html"><span class="i">05</span><span class="t">Cat: exposed source to root<small>White-box audit, SQLite SQL injection, Gitea stored XSS</small></span><span class="p">HTB</span><span class="d">Medium</span><span class="y">Apr 2025</span></a>
+      <a class="row" href="eureka-htb-writeup.html"><span class="i">06</span><span class="t">Eureka: foothold to root<small>Spring Boot actuator heapdump, Eureka registry poisoning</small></span><span class="p">HTB</span><span class="d">Hard</span><span class="y">May 2025</span></a>
+      <a class="row" href="htb-footprinting-lab-hard.html"><span class="i">07</span><span class="t">Footprinting Lab, Hard: SNMP to database<small>SNMP community string, IMAP, SSH, MySQL</small></span><span class="p">HTB Academy</span><span class="d">Hard</span><span class="y">Lab</span></a>
+      <a class="row" href="htb-footprinting-lab-medium.html"><span class="i">08</span><span class="t">Footprinting Lab, Medium: NFS share to database<small>Exposed NFS, SMB lateral movement, RDP</small></span><span class="p">HTB Academy</span><span class="d">Medium</span><span class="y">Lab</span></a>
+      <a class="row" href="information-gathering-web-skill-assessment.html"><span class="i">09</span><span class="t">Information Gathering, Web Edition<small>WHOIS, fingerprinting, vhost discovery, crawling</small></span><span class="p">HTB Academy</span><span class="d">Assessment</span><span class="y">Lab</span></a>
+      <a class="row" href="cowboyhacker.html"><span class="i">10</span><span class="t">CowBoyHacker<small>Anonymous FTP, Hydra, tar privesc</small></span><span class="p">TryHackMe</span><span class="d">Easy</span><span class="y">CTF</span></a>
+      <a class="row" href="fowsniff.html"><span class="i">11</span><span class="t">FowSniff<small>Leaked credential dump, POP3, SSH</small></span><span class="p">TryHackMe</span><span class="d">Easy</span><span class="y">CTF</span></a>
     </div>
-    <div class="foot-col">
-      <div class="foot-head">Portfolio</div>
-      <a href="#about">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#htb">Hack The Box</a>
-      <a href="#skills">Capabilities</a>
-      <a href="#contact">Contact</a>
+  </section>
+
+  <section class="sec" id="experience" aria-label="Experience">
+    <div class="sec-head"><span class="n">03</span><h2>Experience</h2></div>
+    <div class="xp">
+      <div class="xp-when">Dec 2026 &ndash; Present</div>
+      <div>
+        <h3>Offensive Security Associate <a class="verify" href="https://associate.traztech.ca/verify/TT-ASSOC-2026-0051">Verify credential &#8599;</a></h3>
+        <p class="org">TrazTech &middot; Independent contractor &middot; Remote</p>
+        <ul>
+          <li>Penetration testing: web application, network and infrastructure security assessment.</li>
+          <li>Active Directory security: domain assessment, attack-path analysis, infrastructure testing.</li>
+          <li>Vulnerability research: analysis, exploitability assessment, proof-of-concept development.</li>
+          <li>AI/LLM security assessment, where within engagement scope.</li>
+          <li>Project-based engagements governed by defined scopes and accepted Work Orders.</li>
+        </ul>
+      </div>
     </div>
-    <div class="foot-col">
-      <div class="foot-head">Write-ups</div>
-      <div class="foot-rec-label">Recommended</div>
-      <a class="foot-rec" href="intent-attack-surface-writeup.html"><span class="foot-rec-title">Intent Attack Surface</span><span class="foot-rec-meta">17 Android labs</span></a>
-      <a class="foot-rec" href="administrator-htb-writeup.html"><span class="foot-rec-title">Administrator</span><span class="foot-rec-meta">HTB &middot; Windows</span></a>
-      <a class="foot-rec" href="cat-htb-writeup.html"><span class="foot-rec-title">Cat</span><span class="foot-rec-meta">HTB &middot; Linux</span></a>
-      <div class="foot-rec-label foot-rec-label-more">More write-ups</div>
-      <a href="writeups.html">All write-ups</a>
-      <a href="web-pen-methedology.html">Web pentest methodology</a>
-      <a href="htb-footprinting-lab-hard.html">Footprinting lab (hard)</a>
-      <a href="htb-footprinting-lab-medium.html">Footprinting lab (medium)</a>
-      <a href="information-gathering-web-skill-assessment.html">Information gathering</a>
-      <a href="cowboyhacker.html">CowBoyHacker</a>
-      <a href="fowsniff.html">FowSniff</a>
+    <div class="xp">
+      <div class="xp-when">Jul 2026 &ndash; Aug 2026</div>
+      <div>
+        <h3>Offensive Security Engineer Intern</h3>
+        <p class="org">ExploitUs</p>
+        <ul>
+          <li>Researched vulnerabilities in web and mobile targets and validated which were actually exploitable.</li>
+          <li>Wrote lab specifications for web and mobile penetration testing environments used for training and assessment.</li>
+          <li>Worked in two-week Agile sprints and tracked deliverables in Taiga.</li>
+        </ul>
+      </div>
     </div>
-    <div class="foot-col">
-      <div class="foot-head">Elsewhere</div>
-      <a href="https://github.com/svfear" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://profile.hackthebox.com/profile/019c50c2-1b66-726c-9c02-517ea6343702" target="_blank" rel="noopener">Hack The Box</a>
-      <a href="https://www.linkedin.com/in/ahmed-mahmoud-svfear4036742bb/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="mailto:ahmedmahmou5577@gmail.com">Email</a>
-      <a href="resume.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+    <div class="xp">
+      <div class="xp-when">Apr 2019 &ndash; Present</div>
+      <div>
+        <h3>Bug Bounty Hunter</h3>
+        <p class="org">HackerOne &middot; Intigriti</p>
+        <ul>
+          <li>Black-box testing of web applications: injection, XSS, IDOR, SSRF, authentication and access control flaws.</li>
+          <li>Reports with reproduction steps, CVSS scoring, business impact and remediation advice.</li>
+          <li>Testing against the OWASP Top 10, with my own Python and Bash scripts for recon.</li>
+        </ul>
+      </div>
     </div>
-  </div>
-  <div class="foot-focus" role="group" aria-label="Practice areas">
-    <div class="foot-focus-head">Practice Areas</div>
-    <ul class="foot-focus-list">
-      <li>Offensive Security Engineering</li>
-      <li>Penetration Testing</li>
-      <li>Vulnerability Research</li>
-      <li>Security Tool Development</li>
-      <li>Web, Network &amp; Infrastructure Testing</li>
-      <li>Active Directory Security</li>
-      <li>Android Security</li>
-      <li>AI Security Testing</li>
-    </ul>
-  </div>
-  <div class="foot-bottom">
+    <div class="xp">
+      <div class="xp-when">Jun 2025 &ndash; Sep 2025</div>
+      <div>
+        <h3>GRC Intern</h3>
+        <p class="org">Vosyn AI</p>
+        <ul>
+          <li>Assessed the WordPress environment against a 35+ question audit and wrote prioritized remediation steps.</li>
+          <li>Supported ISO 27001 and NIST CSF alignment and produced security documentation.</li>
+          <li>Took part in risk assessments, control reviews and third-party vendor evaluations.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="capabilities" aria-label="Capabilities">
+    <div class="sec-head"><span class="n">04</span><h2>Capabilities</h2><span class="more">Each line links to the work behind it</span></div>
+    <div class="caps">
+      <div class="cap"><h3>Web and API</h3><p>Black-box and white-box testing: injection, XSS, IDOR, SSRF, authentication and access control. Burp Suite, ffuf, Gobuster, SQLMap.</p><a href="cat-htb-writeup.html">Cat write-up &rarr;</a></div>
+      <div class="cap"><h3>Active Directory</h3><p>Enumeration with BloodHound, ACL abuse, targeted kerberoasting, password spraying, DCSync. Impacket, NetExec, Evil-WinRM, Hashcat.</p><a href="administrator-htb-writeup.html">Administrator &rarr;</a></div>
+      <div class="cap"><h3>Android and mobile</h3><p>Manifest and exported-boundary analysis, JADX decompilation, adb, implicit intents and PendingIntents, APK diffing and JNI.</p><a href="intent-attack-surface-writeup.html">Intent labs &rarr;</a></div>
+      <div class="cap"><h3>Tooling</h3><p>Python and Bash. NetProbe is my own scanner, published on PyPI with a benchmark that reports where it loses.</p><a href="https://github.com/svfear/NetProbe">NetProbe &rarr;</a></div>
+      <div class="cap"><h3>Reporting</h3><p>Findings with severity, impact and remediation, mapped to the advisory; redacted captures; reproducible command chains.</p><a href="smarthire-htb-writeup.html">SmartHire findings &rarr;</a></div>
+    </div>
+  </section>
+
+  <section class="sec" id="training" aria-label="Training and credentials">
+    <div class="sec-head"><span class="n">05</span><h2>Training and credentials</h2><a class="more" href="https://profile.hackthebox.com/profile/019c50c2-1b66-726c-9c02-517ea6343702">HTB profile &rarr;</a></div>
+    <dl class="strip">
+      <div><dt>Hack The Box</dt><dd>Master rank, level 61<small>18 machines, ~10 easy, ~7 medium, 1 hard</small></dd></div>
+      <div><dt>HTB Academy</dt><dd>CPTS and CWES paths<small>Both complete, exams pending</small></dd></div>
+      <div><dt>Hextree</dt><dd>Android reversing and intents<small>28 labs across two courses</small></dd></div>
+      <div><dt>TCM Security</dt><dd>Android Mobile Penetration Testing<small>Completed</small></dd></div>
+    </dl>
+  </section>
+
+  <section class="sec contact" id="contact" aria-label="Contact">
+    <div class="sec-head"><span class="n">06</span><h2>Contact</h2></div>
+    <p class="kick">Open to work</p>
+    <h2>I'm looking for penetration testing and offensive security roles.</h2>
+    <p>If your team is hiring, or an engagement needs another pair of hands, I'd like to hear about it. Write-ups, code and the CV are all linked below.</p>
+    <div class="clinks">
+      <a class="btn pri" href="mailto:ahmedmahmou5577@gmail.com">ahmedmahmou5577@gmail.com</a>
+      <a class="btn" href="resume.pdf" download="Ahmed_Mahmoud_CV.pdf">Download CV</a>
+      <a class="btn" href="https://github.com/svfear">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/ahmed-mahmoud-svfear4036742bb/">LinkedIn</a>
+      <a class="btn" href="https://profile.hackthebox.com/profile/019c50c2-1b66-726c-9c02-517ea6343702">Hack The Box</a>
+    </div>
+  </section>
+
+  <footer class="foot">
     <span>&copy; 2026 Ahmed Mahmoud</span>
-    <span>A framework-free portfolio built with HTML, CSS and JavaScript &middot; <a href="https://github.com/svfear/cyberseeker" target="_blank" rel="noopener">source on GitHub</a></span>
-  </div>
-</footer>
+    <a href="writeups.html">Write-ups</a>
+    <a href="resume.pdf">CV</a>
+    <a href="https://associate.traztech.ca/verify/TT-ASSOC-2026-0051">TrazTech credential</a>
+    <span class="sp"><button class="kbtn" type="button" data-cmdk><kbd>&#8984;K</kbd> search</button></span>
+  </footer>
+</main>
 
-  <script>
-    (function () {
-      var toggle = document.querySelector('.nav-toggle');
-      var links = document.getElementById('nav-links');
-      if (!toggle || !links) return;
-
-      function setOpen(open) {
-        toggle.setAttribute('aria-expanded', String(open));
-        links.classList.toggle('open', open);
-      }
-
-      toggle.addEventListener('click', function () {
-        setOpen(toggle.getAttribute('aria-expanded') !== 'true');
-      });
-
-      links.addEventListener('click', function (e) {
-        if (e.target.closest('a')) setOpen(false);
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') setOpen(false);
-      });
-    })();
-  </script>
-
+<button class="up" type="button" aria-label="Back to top">&#8593;</button>
+<script src="v2.js" defer></script>
 </body>
 </html>

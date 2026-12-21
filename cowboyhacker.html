@@ -111,10 +111,7 @@
     .tag{display:inline-block;background:rgba(42,168,118,0.12);color:var(--muted);padding:6px 8px;border-radius:8px;margin-right:8px;font-size:12px;}
   </style>
   <!-- Article theme: matches the main site palette -->
-  <link rel="stylesheet" href="article.css">
   <!-- Shared interactions: scroll progress, section tracking, reveals, counters, copy controls, and write-up search/filters -->
-  <link rel="stylesheet" href="ui.css">
-  <script src="ui.js" defer></script>
 
 <!-- ===== SVFEAR REBRAND PREVIEW LAYER ===== -->
 <style id="svfear-brand">
@@ -146,42 +143,58 @@
   <meta name="twitter:description" content="TryHackMe CowboyHacker / bounty_hacker writeup — notes, commands, screenshots, and lessons.">
   <meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-image-svfear.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://svfear.github.io/cyberseeker/"},{"@type":"ListItem","position":2,"name":"Write-ups","item":"https://svfear.github.io/cyberseeker/writeups.html"},{"@type":"ListItem","position":3,"name":"CowboyHacker (TryHackMe) — Writeup","item":"https://svfear.github.io/cyberseeker/cowboyhacker.html"}]}</script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="article.css">
+<link rel="stylesheet" href="v2.css">
 </head>
 <body>
-<div class="site-bar">
-  <a class="site-bar-logo" href="index.html" aria-label="Ahmed Mahmoud, home"><svg class="sv-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M29 5H11L4 13h19l-6 7H3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter"/><path d="M13 27h16l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" opacity=".65"/></svg><b class="sv-word">SVFEAR</b></a>
-  <div class="site-bar-links">
-    <span class="site-bar-read"></span>
-    <a href="writeups.html">All write-ups</a>
-    <a href="index.html#contact">Contact</a>
+<div class="pbar"></div>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html" aria-label="Ahmed Mahmoud, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M29 5H11L4 13h19l-6 7H3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter"/><path d="M13 27h16l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" opacity=".65"/></svg>
+      <b>SVFEAR</b>
+    </a>
+    <nav class="bar-nav" aria-label="Primary">
+      <a href="index.html#work">Work</a>
+      <a href="writeups.html">Write-ups</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#capabilities">Capabilities</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <button class="kbtn" type="button" data-cmdk aria-label="Open command palette"><span>Search</span><kbd>&#8984;K</kbd></button>
+    <a class="bar-cv" href="resume.pdf" download="Ahmed_Mahmoud_CV.pdf">CV</a>
   </div>
-</div>
+</header>
 
-  <div class="container" role="main">
+<main class="wrap">
+  <div class="art-top">
+    <p class="crumb"><a href="writeups.html">Write-ups</a><span>/</span>TryHackMe</p>
+    <h1 class="art-title">CowBoyHacker</h1>
+    <p class="art-stand">An easy TryHackMe box: anonymous FTP with a wordlist and a hint, Hydra against SSH, and a sudo tar rule to root through GTFOBins.</p>
+    <dl class="art-meta">
+      <div><dt>Platform</dt><dd>TryHackMe</dd></div>
+      <div><dt>Format</dt><dd>Easy box</dd></div>
+      <div><dt>Status</dt><dd>Complete</dd></div>
+      <div><dt>Tools</dt><dd>nmap, ftp<small>Hydra, GTFOBins</small></dd></div>
+      <div><dt>Focus</dt><dd>FTP, SSH, privesc</dd></div>
+      <div><dt>Evidence</dt><dd>Screenshots</dd></div>
+    </dl>
+  </div>
+
+  <div class="art-layout">
+    <aside class="toc" id="toc" aria-label="Contents"></aside>
+    <article class="art-body">
+<div class="container" role="main">
     <header>
-      <div class="logo">day-0</div>
+      
       <div>
-        <h1>CowboyHacker (TryHackMe) — bounty_hacker</h1>
-        <div class="meta">Writeup · Recon → Exploitation → Privilege Escalation · by <strong>Svfear</strong></div>
+        
+        
       </div>
     </header>
 
-    <div class="card">
-      <nav class="toc">
-        <a href="#nmap">Nmap</a>
-        <a href="#results">Results</a>
-        <a href="#ftp">FTP</a>
-        <a href="#hydra">Brute-force (hydra)</a>
-        <a href="#ssh">SSH & user</a>
-        <a href="#priv-esc">Privilege Escalation</a>
-        <a href="#root">Root</a>
-        <a href="#references">References</a>
-      </nav>
-
-      <div style="margin-top:8px;color:var(--muted);font-size:14px;">
-        Quick summary: found anonymous FTP with file list, retrieved a wordlist & hint leading to password brute-force, obtained SSH access for <code>lin</code>, discovered sudo permission for <code>/bin/tar</code>, used gtfobins technique to get root shell.
-      </div>
-    </div>
+    
 
     <section id="nmap" class="card">
       <h2>Nmap</h2>
@@ -189,7 +202,7 @@
 
       <pre><code>nmap -sV -sS -sC 10.10.16.96 -oA bounty_hacker</code></pre>
 
-      <p>From the website !:</p>
+      <p>The site itself:</p>
       <div class="img-wrap">
         <!-- Upload this file to /assets/cowboyhacker/ and keep the filename -->
         <img class="screenshot" src="assets/cowboyhacker.png" alt="nmap screenshot">
@@ -259,7 +272,7 @@ ftp> get task.txt
         <img class="screenshot" src="assets/ssh.png" alt="hydra screenshot">
       </div>
 
-      <p><strong>Result:</strong> Password found — <code>RedDr4gonSynd1cat3</code></p>
+      <p><strong>Result:</strong> Password found — <code>[redacted]</code></p>
     </section>
 
     <section id="ssh" class="card">
@@ -345,14 +358,25 @@ get task.txt</code></pre>
   <p>Want to keep following the series? See the next machine here:</p>
   <p><a class="next-btn" href="/cyberseeker/fowsniff.html">➡️ Fowsniff — Day_2 (Read next)</a></p>
     </section>
-
-
-    <footer>
-      <span class="tag">TryHackMe</span>
-      <span class="tag">HTB-style workflow</span>
-      <span class="tag">priv-esc</span>
-      <div style="margin-top:12px;">Posted by <strong>Svfear</strong> Thanks For Being Here! .</div>
-    </footer>
+    </article>
   </div>
+
+  <div class="art-end">
+    <a class="btn" href="information-gathering-web-skill-assessment.html">&larr; Information Gathering</a>
+    <a class="btn pri" href="fowsniff.html">FowSniff &rarr;</a>
+    <span class="sp"></span>
+    <a class="btn" href="index.html#contact">Contact</a>
+  </div>
+
+  <footer class="foot">
+    <span>&copy; 2026 Ahmed Mahmoud</span>
+    <a href="index.html">Home</a>
+    <a href="resume.pdf">CV</a>
+    <span class="sp"><button class="kbtn" type="button" data-cmdk><kbd>&#8984;K</kbd> search</button></span>
+  </footer>
+</main>
+
+<button class="up" type="button" aria-label="Back to top">&#8593;</button>
+<script src="v2.js" defer></script>
 </body>
 </html>

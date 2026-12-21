@@ -23,10 +23,7 @@ main { max-width: 70ch; margin: 0 auto; }
 .footer { border-top: 1px solid var(--ui-border); margin-top: 2.5rem; padding-top: 1rem; color: #8f8f8f; font-family: var(--ui-mono); font-size: .72rem; }
 </style>
   <!-- Article theme: matches the main site palette -->
-  <link rel="stylesheet" href="article.css">
   <!-- Shared interactions: scroll progress, section tracking, reveals, counters, copy controls, and write-up search/filters -->
-  <link rel="stylesheet" href="ui.css">
-  <script src="ui.js" defer></script>
 
 <!-- ===== SVFEAR REBRAND PREVIEW LAYER ===== -->
 <style id="svfear-brand">
@@ -59,23 +56,55 @@ main { max-width: 70ch; margin: 0 auto; }
   <meta name="twitter:description" content="HTB Academy Footprinting Lab (Hard) write-up: the exploitation path from SNMP enumeration to database access.">
   <meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-image-svfear.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://svfear.github.io/cyberseeker/"},{"@type":"ListItem","position":2,"name":"Write-ups","item":"https://svfear.github.io/cyberseeker/writeups.html"},{"@type":"ListItem","position":3,"name":"HTB Footprinting Lab (Hard) - Write-up","item":"https://svfear.github.io/cyberseeker/htb-footprinting-lab-hard.html"}]}</script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="article.css">
+<link rel="stylesheet" href="v2.css">
 </head>
 <body>
-<div class="site-bar">
-  <a class="site-bar-logo" href="index.html" aria-label="Ahmed Mahmoud, home"><svg class="sv-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M29 5H11L4 13h19l-6 7H3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter"/><path d="M13 27h16l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" opacity=".65"/></svg><b class="sv-word">SVFEAR</b></a>
-  <div class="site-bar-links">
-    <span class="site-bar-read"></span>
-    <a href="writeups.html">All write-ups</a>
-    <a href="index.html#contact">Contact</a>
+<div class="pbar"></div>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html" aria-label="Ahmed Mahmoud, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M29 5H11L4 13h19l-6 7H3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter"/><path d="M13 27h16l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" opacity=".65"/></svg>
+      <b>SVFEAR</b>
+    </a>
+    <nav class="bar-nav" aria-label="Primary">
+      <a href="index.html#work">Work</a>
+      <a href="writeups.html">Write-ups</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#capabilities">Capabilities</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <button class="kbtn" type="button" data-cmdk aria-label="Open command palette"><span>Search</span><kbd>&#8984;K</kbd></button>
+    <a class="bar-cv" href="resume.pdf" download="Ahmed_Mahmoud_CV.pdf">CV</a>
   </div>
-</div>
+</header>
+
+<main class="wrap">
+  <div class="art-top">
+    <p class="crumb"><a href="writeups.html">Write-ups</a><span>/</span>HTB Academy</p>
+    <h1 class="art-title">Footprinting Lab, Hard: SNMP to database access</h1>
+    <p class="art-stand">SNMP enumeration to database access: a community string, credentials in a mailbox over IMAP, SSH with a recovered key, and MySQL on the host.</p>
+    <dl class="art-meta">
+      <div><dt>Platform</dt><dd>HTB Academy</dd></div>
+      <div><dt>Format</dt><dd>Hard lab</dd></div>
+      <div><dt>Status</dt><dd>Complete</dd></div>
+      <div><dt>Tools</dt><dd>snmpwalk, onesixtyone<small>IMAP, MySQL</small></dd></div>
+      <div><dt>Focus</dt><dd>SNMP, IMAP, SSH</dd></div>
+      <div><dt>Evidence</dt><dd>Screenshots</dd></div>
+    </dl>
+  </div>
+
+  <div class="art-layout">
+    <aside class="toc" id="toc" aria-label="Contents"></aside>
+    <article class="art-body">
 <main>
 
-    <h1>HTB Footprinting Lab&nbsp;-&nbsp;Hard</h1>
-    <p style="color: #a1a1a1;">A comprehensive write-up detailing the exploitation path from SNMP enumeration to Database access.</p>
+    
+    
 
     <h2>1. Initial Reconnaissance</h2>
-    <p>First, let's scan the target with Nmap to know what we have!</p>
+    <p>The first scan was Nmap against the target.</p>
     <pre><code>nmap -sV -sC -Pn 10.129.61.185</code></pre>
     <img src="assets2/first-scan.png" alt="Nmap TCP Scan Results">
     
@@ -89,60 +118,80 @@ main { max-width: 70ch; margin: 0 auto; }
     </ul>
 
     <h2>2. SNMP Enumeration</h2>
-    <p>This lab gives us a hint about SNMP in its description, so let's perform a UDP scan focusing on top ports:</p>
+    <p>The lab description points at SNMP, so the next scan was UDP against the top ports:</p>
     <pre><code>nmap -sV --top-port 100 -sU 10.129.61.185</code></pre>
     <img src="assets2/scan2.png" alt="Nmap UDP Scan Results">
     
-    <p>Found it! <strong>161/UDP SNMP is open!</strong> Let's look for the public string using <code>snmpwalk</code>.</p>
+    <p><strong>161/UDP is open.</strong> The next step was the public community string, via <code>snmpwalk</code>.</p>
     <img src="assets2/timeout.png" alt="SNMPWalk Timeout Error">
-    <p>Hmmm... timeout! No problem, we can look for other community strings by bruteforcing using the <code>onesixtyone</code> tool and SecLists!</p>
+    <p>The first walk timed out, so the next attempt was a community-string brute force with <code>onesixtyone</code> and SecLists.</p>
     <img src="assets2/bruteforce.png" alt="onesixtyone Bruteforce Results">
     
     <div class="success-box">
-        Nice! We got a valid community string called <strong>backup</strong>.
+        One of them, <strong>backup</strong>, was valid.
     </div>
 
-    <p>Now, let's use what we found with <code>snmpwalk</code>:</p>
+    <p>The community string went into <code>snmpwalk</code>:</p>
     <pre><code>snmpwalk -v2c -c backup 10.129.61.185</code></pre>
     <img src="assets2/tom-cred.png" alt="SNMPWalk Results">
-    <p>Pingoo! We retrieved credentials: <strong>tom : NMds732Js2761</strong></p>
+    <p>The walk returned credentials for <strong>tom</strong>: <strong>[redacted]</strong></p>
 
     <h2>3. IMAP Exploitation</h2>
-    <p>If you remember, IMAP is open on our target! We connect to port 143 here as it's the default port for IMAP, and it is unencrypted instead of 993.</p>
-    <img src="" alt="Connecting to IMAP">
+    <p>IMAP was open on 143, the unencrypted default, rather than 993.</p>
     
-    <p>Now let's use the credentials we found for the user Tom:</p>
-    <pre><code>A001 LOGIN tom NMds732Js2761</code></pre>
+    <p>Logging in as tom:</p>
+    <pre><code>A001 LOGIN tom [redacted]</code></pre>
     <img src="assets2/openssl.png" alt="IMAP Login and Reading Emails">
     <img src="assets2/ssh-key.png" alt="IMAP Login and Reading Emails">
     
     <div class="success-box">
-        After getting into the inbox and reading what it contains, we found the <strong>SSH private key</strong>. Yaaahhh!
+        After getting into the inbox and reading what it contains, the inbox held the <strong>SSH private key</strong>.
     </div>
 
     <h2>4. SSH Access & Database Enumeration</h2>
-    <p>Now let's copy the key, save it using <code>nano id_rsa</code>, and do not forget to set the correct permissions: <code>chmod 600 id_rsa</code>.</p>
-    <p>After that, let's SSH into the machine!</p>
+    <p>The key was copied into <code>nano id_rsa</code> and given the permissions SSH expects: <code>chmod 600 id_rsa</code>.</p>
+    <p>Then SSH in:</p>
     <pre><code>ssh -i id_rsa tom@10.129.61.185</code></pre>
     <img src="assets2/ssh-login.png" alt="Successful SSH Login">
-    <p>We are in! Let's check <code>/etc/passwd</code> because I did not find something useful using only <code>ls</code>.</p>
+    <p>With a shell, the home directory showed little, so I read <code>/etc/passwd</code>.</p>
     <img src="assets2/etcpasswd.png" alt="Reading /etc/passwd">
     
-    <p>Note the <strong>mysql</strong> service running! Let's connect to it:</p>
+    <p>The file showed a mysql service account, so I connected:</p>
     <pre><code>mysql -u tom -p</code></pre>
     <img src="assets2/mysql-login.png" alt="MySQL Login">
     
-    <p>Great! Let's discover the databases:</p>
+    <p>Listing the databases:</p>
     <pre><code>show databases;</code></pre>
     <img src="assets2/show-database.png" alt="Showing MySQL Databases">
     
-    <p>We are looking for the HTB password, remember? So let's query the users table:</p>
+    <p>The target was the HTB user's password, in the users table:</p>
     <pre><code>SELECT * FROM users WHERE username LIKE "HTB";</code></pre>
     <img src="assets2/final-pass.png" alt="Extracting HTB Password">
     
     <div class="success-box">
-        <strong>Done :D</strong> Target successfully pawned!
+        <strong>Complete.</strong> The target was pawned.
     </div>
 
-</main></body>
+</main>
+    </article>
+  </div>
+
+  <div class="art-end">
+    <a class="btn" href="eureka-htb-writeup.html">&larr; Eureka</a>
+    <a class="btn pri" href="htb-footprinting-lab-medium.html">Footprinting Lab, Medium &rarr;</a>
+    <span class="sp"></span>
+    <a class="btn" href="index.html#contact">Contact</a>
+  </div>
+
+  <footer class="foot">
+    <span>&copy; 2026 Ahmed Mahmoud</span>
+    <a href="index.html">Home</a>
+    <a href="resume.pdf">CV</a>
+    <span class="sp"><button class="kbtn" type="button" data-cmdk><kbd>&#8984;K</kbd> search</button></span>
+  </footer>
+</main>
+
+<button class="up" type="button" aria-label="Back to top">&#8593;</button>
+<script src="v2.js" defer></script>
+</body>
 </html>

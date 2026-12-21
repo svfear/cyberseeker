@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <title>Web Application Penetration Testing Methodology | SVFEAR</title>
+ <title>Web Application Penetration Testing Methodology | SVFEAR</title>
 
-   <style>
+ <style>
 /* legacy page classes remapped onto the site tokens; the old palette is gone */
 body { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
 main { max-width: 70ch; margin: 0 auto; }
@@ -25,11 +25,8 @@ main { max-width: 70ch; margin: 0 auto; }
 .footer { border-top: 1px solid var(--ui-border); margin-top: 2.5rem; padding-top: 1rem; color: #8f8f8f; font-family: var(--ui-mono); font-size: .72rem; }
 </style>
 
-  <!-- Article theme: matches the main site palette -->
-  <link rel="stylesheet" href="article.css">
-  <!-- Shared interactions: scroll progress, section tracking, reveals, counters, copy controls, and write-up search/filters -->
-  <link rel="stylesheet" href="ui.css">
-  <script src="ui.js" defer></script>
+ <!-- Article theme: matches the main site palette -->
+ <!-- Shared interactions: scroll progress, section tracking, reveals, counters, copy controls, and write-up search/filters -->
 
 <!-- ===== SVFEAR REBRAND PREVIEW LAYER ===== -->
 <style id="svfear-brand">
@@ -42,69 +39,84 @@ main { max-width: 70ch; margin: 0 auto; }
 .nav-links .nav-icons-li{display:flex;align-items:center;gap:.9rem;margin-left:.4rem}
 .nav-links .nav-icons-li a{display:inline-flex;color:#bbb;padding:0}.nav-links .nav-icons-li svg{width:18px;height:18px;fill:currentColor}
 </style>
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="manifest" href="manifest.json">
-  <meta name="description" content="A web application penetration testing methodology, updated as I learn.">
-  <link rel="canonical" href="https://svfear.github.io/cyberseeker/web-pen-methedology.html">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="SVFEAR">
-  <meta property="og:title" content="Web Application Penetration Testing Methodology | SVFEAR">
-  <meta property="og:description" content="A web application penetration testing methodology, updated as I learn.">
-  <meta property="og:url" content="https://svfear.github.io/cyberseeker/web-pen-methedology.html">
-  <meta property="og:image" content="https://svfear.github.io/cyberseeker/og-image-svfear.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Web Application Penetration Testing Methodology | SVFEAR">
-  <meta name="twitter:description" content="A web application penetration testing methodology, updated as I learn.">
-  <meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-image-svfear.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://svfear.github.io/cyberseeker/"},{"@type":"ListItem","position":2,"name":"Write-ups","item":"https://svfear.github.io/cyberseeker/writeups.html"},{"@type":"ListItem","position":3,"name":"Web Application Penetration Testing Methodology","item":"https://svfear.github.io/cyberseeker/web-pen-methedology.html"}]}</script>
+ <link rel="icon" href="favicon.ico" sizes="any">
+ <link rel="icon" href="favicon.svg" type="image/svg+xml">
+ <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+ <link rel="apple-touch-icon" href="apple-touch-icon.png">
+ <link rel="manifest" href="manifest.json">
+ <meta name="description" content="A web application penetration testing methodology, updated as I learn.">
+ <link rel="canonical" href="https://svfear.github.io/cyberseeker/web-pen-methedology.html">
+ <meta property="og:type" content="article">
+ <meta property="og:site_name" content="SVFEAR">
+ <meta property="og:title" content="Web Application Penetration Testing Methodology | SVFEAR">
+ <meta property="og:description" content="A web application penetration testing methodology, updated as I learn.">
+ <meta property="og:url" content="https://svfear.github.io/cyberseeker/web-pen-methedology.html">
+ <meta property="og:image" content="https://svfear.github.io/cyberseeker/og-image-svfear.png">
+ <meta property="og:image:width" content="1200">
+ <meta property="og:image:height" content="630">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:title" content="Web Application Penetration Testing Methodology | SVFEAR">
+ <meta name="twitter:description" content="A web application penetration testing methodology, updated as I learn.">
+ <meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-image-svfear.png">
+ <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://svfear.github.io/cyberseeker/"},{"@type":"ListItem","position":2,"name":"Write-ups","item":"https://svfear.github.io/cyberseeker/writeups.html"},{"@type":"ListItem","position":3,"name":"Web Application Penetration Testing Methodology","item":"https://svfear.github.io/cyberseeker/web-pen-methedology.html"}]}</script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="article.css">
+<link rel="stylesheet" href="v2.css">
 </head>
 <body>
-<div class="site-bar">
-  <a class="site-bar-logo" href="index.html" aria-label="Ahmed Mahmoud, home"><svg class="sv-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M29 5H11L4 13h19l-6 7H3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter"/><path d="M13 27h16l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" opacity=".65"/></svg><b class="sv-word">SVFEAR</b></a>
-  <div class="site-bar-links">
-    <span class="site-bar-read"></span>
-    <a href="writeups.html">All write-ups</a>
-    <a href="index.html#contact">Contact</a>
-  </div>
-</div>
+<div class="pbar"></div>
+<header class="bar">
+ <div class="bar-in">
+ <a class="brand" href="index.html" aria-label="Ahmed Mahmoud, home">
+ <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M29 5H11L4 13h19l-6 7H3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter"/><path d="M13 27h16l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" opacity=".65"/></svg>
+ <b>SVFEAR</b>
+ </a>
+ <nav class="bar-nav" aria-label="Primary">
+ <a href="index.html#work">Work</a>
+ <a href="writeups.html">Write-ups</a>
+ <a href="index.html#experience">Experience</a>
+ <a href="index.html#capabilities">Capabilities</a>
+ <a href="index.html#contact">Contact</a>
+ </nav>
+ <button class="kbtn" type="button" data-cmdk aria-label="Open command palette"><span>Search</span><kbd>&#8984;K</kbd></button>
+ <a class="bar-cv" href="resume.pdf" download="Ahmed_Mahmoud_CV.pdf">CV</a>
+ </div>
+</header>
+
+<main class="wrap">
+ <div class="art-top">
+ <p class="crumb"><a href="writeups.html">Write-ups</a><span>/</span>Notes</p>
+ <h1 class="art-title">Web penetration testing methodology</h1>
+ <p class="art-stand">My working order for web recon and testing: subdomains, ports, live hosts, directories, vulnerability scanning, URL and JavaScript analysis, parameter discovery.</p>
+ <dl class="art-meta">
+ <div><dt>Platform</dt><dd>Notes</dd></div>
+ <div><dt>Format</dt><dd>Methodology</dd></div>
+ <div><dt>Status</dt><dd>Living document</dd></div>
+ <div><dt>Tools</dt><dd>subfinder, nmap, httpx<small>Nuclei, Arjun, sqlmap</small></dd></div>
+ <div><dt>Scope</dt><dd>Web recon and testing</dd></div>
+ <div><dt>Evidence</dt><dd>Command reference</dd></div>
+ </dl>
+ </div>
+
+ <div class="art-layout">
+ <aside class="toc" id="toc" aria-label="Contents"></aside>
+ <article class="art-body">
 <main>
-  <img 
-  src="https://raw.githubusercontent.com/svfear/web-pentest-methodology/main/web-pentest-banner.png" 
-  alt="Web Penetration Testing Banner" 
-  class="banner-image" />
+ <figure class="poster-fig">
+ <img src="assets2/web-pentest-banner.jpg" alt="Web penetration testing banner" width="1024" height="1536" loading="lazy">
+ <figcaption>Banner from the original notes.</figcaption>
+</figure>
 
-  <article class="markdown-body">
-
-<h1>🔎 Web Application Penetration Testing Methodology</h1>
+ <article class="markdown-body">
 
 
-<h2>📖 Table of Contents</h2>
-<ul>
-<li><a href="#-subdomain-enumeration">Subdomain Enumeration</a></li>
-<li><a href="#-port-scanning-with-nmap">Port Scanning with Nmap</a></li>
-<li><a href="#-subdomain-takeover">Subdomain Takeover</a></li>
-<li><a href="#-check-for-live-hosts">Check for Live Hosts</a></li>
-<li><a href="#-request-smuggling-check">Request Smuggling Check</a></li>
-<li><a href="#-directory--file-discovery-dirsearch">Directory &amp; File Discovery (Dirsearch)</a></li>
-<li><a href="#-vulnerability-scanning-nuclei">Vulnerability Scanning (Nuclei)</a></li>
-<li><a href="#-url-gathering">URL Gathering</a></li>
-<li><a href="#-analyze-js--php-files">Analyze JS &amp; PHP Files</a></li>
-<li><a href="#-analyze-javascript-files">Analyze JavaScript Files</a></li>
-<li><a href="#-parameter-discovery-with-arjun">Parameter Discovery with Arjun</a></li>
-<li><a href="#-sql-injection-testing-with-sqlmap">SQL Injection Testing with sqlmap</a></li>
-<li><a href="#-bonus-get-resolved-ips">Bonus: Get Resolved IPs</a></li>
-<li><a href="#-wordpress-specific-enumeration">WordPress-Specific Enumeration</a></li>
-<li><a href="#-bonus-tools">Bonus Tools</a></li>
-</ul>
+
+
+
 
 <hr />
 
-<h2 id="-subdomain-enumeration">1. 🧐 Subdomain Enumeration</h2>
+<h2 id="-subdomain-enumeration">1. Subdomain Enumeration</h2>
 <ul>
 <li>Enumerate subdomains and save them:
 <pre><code>subfinder -d target.com -o subdomains.txt
@@ -119,7 +131,7 @@ main { max-width: 70ch; margin: 0 auto; }
 
 <hr />
 
-<h2 id="-port-scanning-with-nmap">2. ⚡ Port Scanning with Nmap</h2>
+<h2 id="-port-scanning-with-nmap">2. Port Scanning with Nmap</h2>
 <ul>
 <li>Perform a full port scan on all subdomains:
 <pre><code>nmap -iL unique_subdomains.txt -o scan.txt
@@ -131,7 +143,7 @@ main { max-width: 70ch; margin: 0 auto; }
 
 <hr />
 
-<h2 id="-subdomain-takeover">3. 🇴 Subdomain Takeover</h2>
+<h2 id="-subdomain-takeover">3. Subdomain Takeover</h2>
 <ul>
 <li>Run Subzy to check for takeover vulnerabilities:
 <pre><code>subzy run --targets unique_subdomains.txt --vuln --hide_fails
@@ -140,7 +152,7 @@ main { max-width: 70ch; margin: 0 auto; }
 
 <hr />
 
-<h2 id="-check-for-live-hosts">4. 🌐 Check for Live Hosts</h2>
+<h2 id="-check-for-live-hosts">4. Check for Live Hosts</h2>
 <ul>
 <li>Discover live domains:
 <pre><code>cat unique_subdomains.txt | httpx -o httpx
@@ -152,7 +164,7 @@ main { max-width: 70ch; margin: 0 auto; }
 
 <hr />
 
-<h2 id="-request-smuggling-check">5. 🪵 Request Smuggling Check</h2>
+<h2 id="-request-smuggling-check">5. Request Smuggling Check</h2>
 <ul>
 <li>Use <code>smuggler.py</code> to detect request smuggling:
 <pre><code>cat httpx | smuggler
@@ -161,7 +173,7 @@ main { max-width: 70ch; margin: 0 auto; }
 
 <hr />
 
-<h2 id="-directory--file-discovery-dirsearch">6. 📂 Directory &amp; File Discovery (Dirsearch)</h2>
+<h2 id="-directory--file-discovery-dirsearch">6. Directory &amp; File Discovery (Dirsearch)</h2>
 <ul>
 <li>Scan for hidden directories and sensitive files:
 <pre><code>dirsearch -l $(pwd)/httpx -o dirsearch.txt -i 200 -e conf,config,bak,backup,swp,old,db,sql,asp,aspx,py,rb,php,bkp,cache,cgi,csv,html,inc,jar,js,json,jsp,lock,log,rar,sql.gz,sql.zip,tar,txt,wadl,zip,xml
@@ -170,7 +182,7 @@ main { max-width: 70ch; margin: 0 auto; }
 
 <hr />
 
-<h2 id="-vulnerability-scanning-nuclei">7. 🚨 Vulnerability Scanning (Nuclei)</h2>
+<h2 id="-vulnerability-scanning-nuclei">7. Vulnerability Scanning (Nuclei)</h2>
 <ul>
 <li>Run nuclei on all live hosts:
 <pre><code>nuclei -l httpx -o nuclei.txt -t /root/nuclei-templates/
@@ -179,7 +191,7 @@ main { max-width: 70ch; margin: 0 auto; }
 
 <hr />
 
-<h2 id="-url-gathering">8. 🔗 URL Gathering</h2>
+<h2 id="-url-gathering">8. URL Gathering</h2>
 <ul>
 <li>With WaybackURLs:
 <pre><code>cat httpx200.txt | waybackurls &gt;&gt; allurls.txt
@@ -197,7 +209,7 @@ main { max-width: 70ch; margin: 0 auto; }
 
 <hr />
 
-<h2 id="-analyze-js--php-files">9. 🔍 Analyze JS &amp; PHP Files</h2>
+<h2 id="-analyze-js--php-files">9. Analyze JS &amp; PHP Files</h2>
 <ul>
 <li>Extract <code>.js</code> files:
 <pre><code>cat allurls.txt | grep -E "\.js" &gt;&gt; js.txt
@@ -209,7 +221,7 @@ main { max-width: 70ch; margin: 0 auto; }
 
 <hr />
 
-<h2 id="-analyze-javascript-files">10. 🧬 Analyze JavaScript Files</h2>
+<h2 id="-analyze-javascript-files">10. Analyze JavaScript Files</h2>
 <ul>
 <li>Detect API keys and secrets:
 <pre><code>cat js.txt | mantra
@@ -221,7 +233,7 @@ main { max-width: 70ch; margin: 0 auto; }
 
 <hr />
 
-<h2 id="-parameter-discovery-with-arjun">11. 🔑 Parameter Discovery with Arjun</h2>
+<h2 id="-parameter-discovery-with-arjun">11. Parameter Discovery with Arjun</h2>
 <ul>
 <li>For GET parameters:
 <pre><code>arjun -i php.txt -o arjun.txt
@@ -233,7 +245,7 @@ main { max-width: 70ch; margin: 0 auto; }
 
 <hr />
 
-<h2 id="-sql-injection-testing-with-sqlmap">12. 🫸 SQL Injection Testing with sqlmap</h2>
+<h2 id="-sql-injection-testing-with-sqlmap">12. SQL Injection Testing with sqlmap</h2>
 <h3>Example 1: GET Request</h3>
 <p>Found from Arjun:<br />
 <code>https://mars.com/file.php?id=*</code></p>
@@ -256,7 +268,7 @@ id=1&amp;name=ahmed&amp;x=test
 
 <hr />
 
-<h2 id="-bonus-get-resolved-ips">🧠 Bonus: Get Resolved IPs</h2>
+<h2 id="-bonus-get-resolved-ips">Bonus: Get Resolved IPs</h2>
 <ul>
 <li>Resolve IPs from alive subdomains:
 <pre><code>cat alive.txt | httpx -o ip.txt -silent
@@ -265,7 +277,7 @@ id=1&amp;name=ahmed&amp;x=test
 
 <hr />
 
-<h2 id="-wordpress-specific-enumeration">🧰 WordPress-Specific Enumeration</h2>
+<h2 id="-wordpress-specific-enumeration">WordPress-Specific Enumeration</h2>
 <ul>
 <li>WordPress user enumeration:
 <pre><code>wpscan --url target.com --enumerate u
@@ -283,7 +295,7 @@ id=1&amp;name=ahmed&amp;x=test
 
 <hr />
 
-<h2 id="-bonus-tools">🔧 Bonus Tools</h2>
+<h2 id="-bonus-tools">Bonus Tools</h2>
 <ul>
 <li><a href="https://github.com/projectdiscovery/subfinder">subfinder</a> - Subdomain discovery</li>
 <li><a href="https://github.com/projectdiscovery/httpx">httpx</a> - Fast HTTP toolkit</li>
@@ -295,6 +307,27 @@ id=1&amp;name=ahmed&amp;x=test
 <li><a href="https://github.com/sqlmapproject/sqlmap">sqlmap</a> - Automated SQL injection tool</li>
 </ul>
 
-  </article>
-</main></body>
+ </article>
+</main>
+ </article>
+ </div>
+
+ <div class="art-end">
+ <a class="btn" href="fowsniff.html">&larr; FowSniff</a>
+ <a class="btn pri" href="learn-cybersec.html">Learning cybersecurity &rarr;</a>
+ <span class="sp"></span>
+ <a class="btn" href="index.html#contact">Contact</a>
+ </div>
+
+ <footer class="foot">
+ <span>&copy; 2026 Ahmed Mahmoud</span>
+ <a href="index.html">Home</a>
+ <a href="resume.pdf">CV</a>
+ <span class="sp"><button class="kbtn" type="button" data-cmdk><kbd>&#8984;K</kbd> search</button></span>
+ </footer>
+</main>
+
+<button class="up" type="button" aria-label="Back to top">&#8593;</button>
+<script src="v2.js" defer></script>
+</body>
 </html>

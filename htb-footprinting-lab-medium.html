@@ -23,10 +23,7 @@ main { max-width: 70ch; margin: 0 auto; }
 .footer { border-top: 1px solid var(--ui-border); margin-top: 2.5rem; padding-top: 1rem; color: #8f8f8f; font-family: var(--ui-mono); font-size: .72rem; }
 </style>
   <!-- Article theme: matches the main site palette -->
-  <link rel="stylesheet" href="article.css">
   <!-- Shared interactions: scroll progress, section tracking, reveals, counters, copy controls, and write-up search/filters -->
-  <link rel="stylesheet" href="ui.css">
-  <script src="ui.js" defer></script>
 
 <!-- ===== SVFEAR REBRAND PREVIEW LAYER ===== -->
 <style id="svfear-brand">
@@ -59,20 +56,50 @@ main { max-width: 70ch; margin: 0 auto; }
   <meta name="twitter:description" content="HTB Academy Footprinting Lab (Medium) write-up: from an exposed NFS share to database compromise.">
   <meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-image-svfear.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://svfear.github.io/cyberseeker/"},{"@type":"ListItem","position":2,"name":"Write-ups","item":"https://svfear.github.io/cyberseeker/writeups.html"},{"@type":"ListItem","position":3,"name":"From an Exposed NFS Share to Database Compromise","item":"https://svfear.github.io/cyberseeker/htb-footprinting-lab-medium.html"}]}</script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="article.css">
+<link rel="stylesheet" href="v2.css">
 </head>
 <body>
-<div class="site-bar">
-  <a class="site-bar-logo" href="index.html" aria-label="Ahmed Mahmoud, home"><svg class="sv-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M29 5H11L4 13h19l-6 7H3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter"/><path d="M13 27h16l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" opacity=".65"/></svg><b class="sv-word">SVFEAR</b></a>
-  <div class="site-bar-links">
-    <span class="site-bar-read"></span>
-    <a href="writeups.html">All write-ups</a>
-    <a href="index.html#contact">Contact</a>
+<div class="pbar"></div>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html" aria-label="Ahmed Mahmoud, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M29 5H11L4 13h19l-6 7H3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter"/><path d="M13 27h16l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" opacity=".65"/></svg>
+      <b>SVFEAR</b>
+    </a>
+    <nav class="bar-nav" aria-label="Primary">
+      <a href="index.html#work">Work</a>
+      <a href="writeups.html">Write-ups</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#capabilities">Capabilities</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <button class="kbtn" type="button" data-cmdk aria-label="Open command palette"><span>Search</span><kbd>&#8984;K</kbd></button>
+    <a class="bar-cv" href="resume.pdf" download="Ahmed_Mahmoud_CV.pdf">CV</a>
   </div>
-</div>
+</header>
 
+<main class="wrap">
+  <div class="art-top">
+    <p class="crumb"><a href="writeups.html">Write-ups</a><span>/</span>HTB Academy</p>
+    <h1 class="art-title">Footprinting Lab, Medium: NFS share to database compromise</h1>
+    <p class="art-stand">An exposed NFS share leaks a config snippet, SMB lateral movement follows, and an RDP session reaches a database holding clear-text credentials.</p>
+    <dl class="art-meta">
+      <div><dt>Platform</dt><dd>HTB Academy</dd></div>
+      <div><dt>Format</dt><dd>Medium lab</dd></div>
+      <div><dt>Status</dt><dd>Complete</dd></div>
+      <div><dt>Tools</dt><dd>showmount, smbclient<small>xfreerdp, SSMS</small></dd></div>
+      <div><dt>Focus</dt><dd>NFS, SMB, RDP</dd></div>
+      <div><dt>Evidence</dt><dd>Screenshots</dd></div>
+    </dl>
+  </div>
 
+  <div class="art-layout">
+    <aside class="toc" id="toc" aria-label="Contents"></aside>
+    <article class="art-body">
 <div class="container" role="main">
-    <h1>HTB Footprinting Lab: From an Exposed NFS Share to Database Compromise</h1>
+    
     
     <h2>Phase 1: Reconnaissance</h2>
     <p>Started with a comprehensive service scan. While RDP and SMB were open, the real "entry point" was <strong>Port 2049 (NFS)</strong>. Finding NFS on a Windows target is a common misconfiguration that often leads to unauthorized data access.</p>
@@ -99,7 +126,7 @@ main { max-width: 70ch; margin: 0 auto; }
     </div>
 
     <div class="note-box">
-        <strong>Key Finding:</strong> The log leaked a web config snippet for an SMTP server, including credentials for a user named <strong>"alex"</strong> (<code class="highlight">lol123!mD</code>).
+        <strong>Key Finding:</strong> The log leaked a web config snippet for an SMTP server, including credentials for a user named <strong>"alex"</strong> (<code class="highlight">[redacted]</code>).
     </div>
 
     <h2>Phase 3: Lateral Movement (SMB)</h2>
@@ -115,7 +142,7 @@ main { max-width: 70ch; margin: 0 auto; }
         
     </div>
 
-    <p>Hmmm... going through the files, we got another set of credentials: <code>sa:87N1ns@slls83</code></p>
+    <p>Going through the files turned up another set of credentials: <code>sa:[redacted]</code></p>
 
     <h2>Phase 4: Gaining GUI Access & Database Pillage</h2>
     <p>Further investigation led me to use <strong>xfreerdp</strong> to gain a GUI session on the target.</p>
@@ -129,7 +156,7 @@ main { max-width: 70ch; margin: 0 auto; }
     </div>
 
     <div class="note-box">
-        <strong>Note:</strong> While opening Microsoft SQL Server, I used "Run as administrator" utilizing the previously discovered credentials: <code>sa:87N1ns@slls83</code>.
+        <strong>Note:</strong> While opening Microsoft SQL Server, I used "Run as administrator" utilizing the previously discovered credentials: <code>sa:[redacted]</code>.
     </div>
 
     <p>Once inside, I noticed <strong>Microsoft SQL Server Management Studio (SSMS)</strong>. Using the current session's privileges, I accessed the <code>accounts</code> database. Inside the <code>dbo.devsacc</code> table, I successfully retrieved the clear-text password for the target user <strong>HTB</strong>.</p>
@@ -142,6 +169,26 @@ main { max-width: 70ch; margin: 0 auto; }
         <p>Documented for the CPTS Journey | SVFEAR</p>
     </div>
 </div>
-<a href="index.html" style="color: #e74c3c; text-decoration: none;">← Back to Home</a>
+<a href="index.html">← Back to Home</a>
+    </article>
+  </div>
+
+  <div class="art-end">
+    <a class="btn" href="htb-footprinting-lab-hard.html">&larr; Footprinting Lab, Hard</a>
+    <a class="btn pri" href="information-gathering-web-skill-assessment.html">Information Gathering &rarr;</a>
+    <span class="sp"></span>
+    <a class="btn" href="index.html#contact">Contact</a>
+  </div>
+
+  <footer class="foot">
+    <span>&copy; 2026 Ahmed Mahmoud</span>
+    <a href="index.html">Home</a>
+    <a href="resume.pdf">CV</a>
+    <span class="sp"><button class="kbtn" type="button" data-cmdk><kbd>&#8984;K</kbd> search</button></span>
+  </footer>
+</main>
+
+<button class="up" type="button" aria-label="Back to top">&#8593;</button>
+<script src="v2.js" defer></script>
 </body>
 </html>

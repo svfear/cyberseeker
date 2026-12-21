@@ -71,10 +71,7 @@
     .tag {display:inline-block;background:rgba(42,168,118,0.12);color:var(--muted);padding:6px 8px;border-radius:8px;margin-right:8px;font-size:12px;}
   </style>
   <!-- Article theme: matches the main site palette -->
-  <link rel="stylesheet" href="article.css">
   <!-- Shared interactions: scroll progress, section tracking, reveals, counters, copy controls, and write-up search/filters -->
-  <link rel="stylesheet" href="ui.css">
-  <script src="ui.js" defer></script>
 
 <!-- ===== SVFEAR REBRAND PREVIEW LAYER ===== -->
 <style id="svfear-brand">
@@ -106,43 +103,59 @@
   <meta name="twitter:description" content="TryHackMe Fowsniff writeup — Recon, POP3 exploitation, credential cracking, and privilege escalation walkthrough.">
   <meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-image-svfear.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://svfear.github.io/cyberseeker/"},{"@type":"ListItem","position":2,"name":"Write-ups","item":"https://svfear.github.io/cyberseeker/writeups.html"},{"@type":"ListItem","position":3,"name":"Fowsniff (TryHackMe) — Writeup","item":"https://svfear.github.io/cyberseeker/fowsniff.html"}]}</script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="article.css">
+<link rel="stylesheet" href="v2.css">
 </head>
 <body>
-<div class="site-bar">
-  <a class="site-bar-logo" href="index.html" aria-label="Ahmed Mahmoud, home"><svg class="sv-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M29 5H11L4 13h19l-6 7H3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter"/><path d="M13 27h16l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" opacity=".65"/></svg><b class="sv-word">SVFEAR</b></a>
-  <div class="site-bar-links">
-    <span class="site-bar-read"></span>
-    <a href="writeups.html">All write-ups</a>
-    <a href="index.html#contact">Contact</a>
+<div class="pbar"></div>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html" aria-label="Ahmed Mahmoud, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M29 5H11L4 13h19l-6 7H3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter"/><path d="M13 27h16l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" opacity=".65"/></svg>
+      <b>SVFEAR</b>
+    </a>
+    <nav class="bar-nav" aria-label="Primary">
+      <a href="index.html#work">Work</a>
+      <a href="writeups.html">Write-ups</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#capabilities">Capabilities</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <button class="kbtn" type="button" data-cmdk aria-label="Open command palette"><span>Search</span><kbd>&#8984;K</kbd></button>
+    <a class="bar-cv" href="resume.pdf" download="Ahmed_Mahmoud_CV.pdf">CV</a>
   </div>
-</div>
+</header>
 
-  <div class="container" role="main">
+<main class="wrap">
+  <div class="art-top">
+    <p class="crumb"><a href="writeups.html">Write-ups</a><span>/</span>TryHackMe</p>
+    <h1 class="art-title">FowSniff</h1>
+    <p class="art-stand">Recon to root on an easy TryHackMe box: a leaked credential dump on GitHub, POP3 mailbox access, SSH login and privilege escalation.</p>
+    <dl class="art-meta">
+      <div><dt>Platform</dt><dd>TryHackMe</dd></div>
+      <div><dt>Format</dt><dd>Easy box</dd></div>
+      <div><dt>Status</dt><dd>Complete</dd></div>
+      <div><dt>Tools</dt><dd>nmap, OSINT<small>POP3, SSH</small></dd></div>
+      <div><dt>Focus</dt><dd>OSINT, POP3, SSH</dd></div>
+      <div><dt>Evidence</dt><dd>Screenshots</dd></div>
+    </dl>
+  </div>
+
+  <div class="art-layout">
+    <aside class="toc" id="toc" aria-label="Contents"></aside>
+    <article class="art-body">
+<div class="container" role="main">
     <header>
-      <div class="logo">day-1</div>
+      
       <div>
-        <h1>Fowsniff (TryHackMe)</h1>
-        <div class="meta">Writeup · POP3 Exploitation → Credential Discovery → Privilege Escalation · by <strong>Svfear</strong></div>
+        
+        
       </div>
     </header>
-    <div class="box-image">
-      <img src="assets2/fowsniff_ctf.png" alt="Fowsniff Machine" />
-    </div>
+    
 
-    <div class="card">
-      <nav class="toc">
-        <a href="#nmap">Nmap</a>
-        <a href="#recon">Website Recon</a>
-        <a href="#github">GitHub Leak</a>
-        <a href="#pop3">POP3 Enumeration</a>
-        <a href="#ssh">SSH Access</a>
-        <a href="#priv-esc">Privilege Escalation</a>
-        <a href="#root">Root</a>
-      </nav>
-      <div style="margin-top:8px;color:var(--muted);font-size:14px;">
-        Summary: Found leaked credentials via GitHub, cracked hashes, authenticated through POP3 to retrieve internal emails revealing SSH credentials, then gained shell and privilege escalation through a vulnerable script.
-      </div>
-    </div>
+    
 
     <section id="nmap" class="card">
       <h2>Nmap</h2>
@@ -260,13 +273,25 @@ p=subprocess.call(["/bin/sh","-i"]);'</code></pre>
       <div class="img-wrap"><img class="screenshot" src="assets2/root.png" alt="root access screenshot"></div>
       <p>Successfully obtained a root shell and completed the challenge. 🎯</p>
     </section>
-
-    <footer>
-      <span class="tag">TryHackMe</span>
-      <span class="tag">POP3 Exploitation</span>
-      <span class="tag">Privilege Escalation</span>
-      <div style="margin-top:12px;">Posted by <strong>Svfear</strong> — Day_1 of my 90-day Pentesting Challenge.</div>
-    </footer>
+    </article>
   </div>
+
+  <div class="art-end">
+    <a class="btn" href="cowboyhacker.html">&larr; CowBoyHacker</a>
+    <a class="btn pri" href="web-pen-methedology.html">Web penetration testing methodology &rarr;</a>
+    <span class="sp"></span>
+    <a class="btn" href="index.html#contact">Contact</a>
+  </div>
+
+  <footer class="foot">
+    <span>&copy; 2026 Ahmed Mahmoud</span>
+    <a href="index.html">Home</a>
+    <a href="resume.pdf">CV</a>
+    <span class="sp"><button class="kbtn" type="button" data-cmdk><kbd>&#8984;K</kbd> search</button></span>
+  </footer>
+</main>
+
+<button class="up" type="button" aria-label="Back to top">&#8593;</button>
+<script src="v2.js" defer></script>
 </body>
 </html>
