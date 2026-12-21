@@ -436,3 +436,62 @@ body{padding:0!important;margin:0!important;max-width:none!important}
   }
   .cmdk-f span:last-child{display:none}
 }
+
+/* ============================================================
+   AndroidManifest figure: the Intent attack surface as a file
+   ============================================================ */
+.mf-band{
+  border:1px solid var(--rule);background:var(--ink-2);
+  margin:clamp(.9rem,2vw,1.5rem) 0 clamp(1.4rem,3vw,2.2rem);
+}
+.mf{background:var(--ink-2)}
+.mf-top{
+  display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:baseline;
+  padding:.5rem .8rem;border-bottom:1px solid var(--rule);
+  font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tx-3);
+}
+.mf-pkg{color:var(--tx-3)}
+.mf-tally{margin-left:auto;color:var(--tx-2);letter-spacing:.08em}
+.mf-tally b{color:var(--acc-2);font-weight:400}
+.mf-grid{display:grid;grid-template-columns:auto minmax(0,1fr)}
+.mf-code{
+  margin:0;padding:.85rem 1rem;background:none;border:0;
+  font-family:var(--mono);font-size:clamp(.62rem,.5vw + .45rem,.8rem);
+  line-height:1.55;color:var(--tx-3);overflow-x:auto;white-space:pre;
+}
+.c-t{color:var(--tx-3)}
+.c-a{color:var(--tx-2)}
+.c-s{color:#cfcfd4}
+.c-on{color:var(--acc-2)}
+.c-off{color:var(--tx-3)}
+.mf-path{border-left:1px solid var(--rule);padding:.85rem 1.1rem;font-family:var(--mono);min-width:0;max-width:36rem}
+.mf-lab{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tx-3);margin:0 0 .75rem}
+.mf-steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.mf-steps li{padding:.55rem 0 .55rem .8rem;border-left:1px solid var(--rule-2);position:relative}
+.mf-steps li:first-child{border-top:0}
+.mf-steps li + li{margin-top:.15rem}
+.mf-steps li::before{content:"";position:absolute;left:-3px;top:1.15rem;width:5px;height:5px;border-radius:50%;background:var(--acc)}
+.mf-steps .n{font-size:.6rem;letter-spacing:.14em;color:var(--acc-2)}
+.mf-steps .t{display:block;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tx-3);margin:.2rem 0 .35rem}
+.mf-steps code{display:block;font-family:var(--mono);font-size:.68rem;line-height:1.45;color:var(--tx);word-break:break-word;background:none;border:0;padding:0}
+.mf-foot{font-size:.64rem;line-height:1.55;color:var(--tx-3);margin:.9rem 0 0;letter-spacing:.01em}
+@media (max-width:980px){
+  .mf-grid{grid-template-columns:1fr}
+  .mf-path{border-left:0;border-top:1px solid var(--rule)}
+}
+/* card variant */
+.feat-fig-mf{padding:0}
+.feat-fig-mf .mf-link{display:block;text-decoration:none;border:0}
+.mf--card .mf-code{padding:.8rem .9rem}
+.mf--card .mf-path{border-top:1px solid var(--rule);display:flex;gap:1.2rem;align-items:flex-start;flex-wrap:wrap}
+.mf--card .mf-lab{margin:0 0 .5rem;width:100%}
+.mf--card .mf-steps{display:flex;gap:1rem;flex-wrap:wrap}
+.mf--card .mf-steps li{border-left:1px solid var(--rule-2);padding:.1rem 0 .1rem .7rem;margin:0}
+.mf--card .mf-steps li::before{top:.55rem}
+.mf--card .mf-foot{display:none}
+.feat-fig-mf figcaption{font-family:var(--mono);font-size:.68rem;color:var(--tx-3);padding:.5rem .6rem;border-top:1px solid var(--rule);line-height:1.4}
+.feat-fig-mf .mf-top{border-bottom:1px solid var(--rule)}
+@media (max-width:520px){
+  .mf--card .mf-steps{gap:.6rem}
+  .mf--card .mf-steps code{font-size:.64rem}
+}

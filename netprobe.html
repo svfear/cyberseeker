@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NetProbe: async port scanner and service fingerprinter | SVFEAR</title>
+  <meta name="description" content="NetProbe is an async Python port scanner and service fingerprinter: TCP connect, SYN and UDP scans, 39 signature rules, four report formats, and an honest benchmark against nmap including where nmap wins."/>
+  <link rel="canonical" href="https://svfear.github.io/cyberseeker/netprobe.html"/>
+  <meta property="og:title" content="NetProbe: async port scanner and service fingerprinter"/>
+  <meta property="og:description" content="A Python port scanner built as a study in scan engineering, with a benchmark against nmap that says where nmap is faster and better."/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:image" content="https://svfear.github.io/cyberseeker/og-image-svfear.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:url" content="https://svfear.github.io/cyberseeker/netprobe.html"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="NetProbe: async port scanner and service fingerprinter"/>
+  <meta name="twitter:description" content="A Python port scanner built as a study in scan engineering, with an honest benchmark against nmap."/>
+  <meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-image-svfear.png"/>
+  <meta name="theme-color" content="#0a0a0a"/>
+  <meta name="author" content="Ahmed Mahmoud"/>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"NetProbe","description":"An async Python port scanner and service fingerprinter for authorised testing.","codeRepository":"https://github.com/svfear/NetProbe","programmingLanguage":"Python","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"Ahmed Mahmoud","alternateName":"Svfear","url":"https://svfear.github.io/cyberseeker/"},"mainEntityOfPage":"https://svfear.github.io/cyberseeker/netprobe.html"}</script>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="article.css">
+  <link rel="stylesheet" href="v2.css">
+</head>
+<body>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html" aria-label="Ahmed Mahmoud, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M29 5H11L4 13h19l-6 7H3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter"/><path d="M13 27h16l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" opacity=".65"/></svg>
+      <b>SVFEAR</b>
+    </a>
+    <nav class="bar-nav" aria-label="Primary">
+      <a href="index.html#work">Work</a>
+      <a href="writeups.html">Write-ups</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#capabilities">Capabilities</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <button class="kbtn" type="button" data-cmdk aria-label="Open command palette"><span>Search</span><kbd>&#8984;K</kbd></button>
+    <a class="bar-cv" href="resume.pdf" download="Ahmed_Mahmoud_CV.pdf">CV</a>
+  </div>
+</header>
+
+<div class="pbar"></div>
+<main class="wrap">
+  <div class="art-top">
+    <p class="crumb"><a href="index.html#work">Work</a><span>/</span>Tool</p>
+    <h1 class="art-title">NetProbe: an async port scanner that shows its work</h1>
+    <p class="art-stand">A Python port scanner and service fingerprinter built as a study in scan engineering: how a scanner paces itself, reads a banner, decides open from filtered, and reports what it found. It is not an nmap replacement, and the benchmark says so with numbers.</p>
+    <dl class="art-meta">
+      <div><dt>Type</dt><dd>Tool<small>Open source</small></dd></div>
+      <div><dt>Language</dt><dd>Python<small>3.10+</small></dd></div>
+      <div><dt>Distribution</dt><dd>netprobe-scanner<small>1.1.4 on PyPI</small></dd></div>
+      <div><dt>Licence</dt><dd>MIT</dd></div>
+      <div><dt>Tests</dt><dd>142<small>84% coverage</small></dd></div>
+      <div><dt>Evidence</dt><dd>Benchmark doc<small>Raw CSV and JSON</small></dd></div>
+    </dl>
+  </div>
+
+  <div class="art-layout">
+    <aside class="toc" id="toc" aria-label="Contents"></aside>
+    <article class="art-body">
+
+<h2>What it is for</h2>
+<p>One command, one run, four report formats. You point it at an address, a hostname, a CIDR or a file of targets, pick a technique and a port set, and it writes a table to stdout plus text, JSON, CSV and HTML reports if you ask for them. The HTML report is a single self-contained file that makes no network requests when you open it, including no web fonts.</p>
+<pre><code>pip install netprobe-scanner
+netprobe 192.168.1.10 -p 1-1024 -sV -oN report.txt -oJ report.json -oC report.csv -oH report.html</code></pre>
+<p>The distribution is <code>netprobe-scanner</code>, the command is <code>netprobe</code>, and the import package is <code>scanner</code>. It runs unprivileged except for the SYN scan, which needs <code>CAP_NET_RAW</code> or root.</p>
+
+<h2>What it does</h2>
+<table>
+<tr><th>Capability</th><th>Flag</th><th>Detail</th></tr>
+<tr><td>TCP connect scan</td><td><code>-sT</code></td><td>The default. Plain sockets, no root needed.</td></tr>
+<tr><td>TCP SYN scan</td><td><code>-sS</code></td><td>Half-open via scapy. Replies matched to the probe by port, connection torn down with the right sequence number. Falls back to connect with a warning, and the report says which technique actually ran.</td></tr>
+<tr><td>UDP scan</td><td><code>-sU</code></td><td>Unprivileged, <code>connect()</code>-style. Protocol-aware payloads for DNS, NTP and SNMP, four bytes everywhere else.</td></tr>
+<tr><td>Service and version detection</td><td><code>-sV</code></td><td>Null probe, protocol probes, TLS inspection, then a port-number heuristic. 39 match rules with confidence scores in one YAML file.</td></tr>
+<tr><td>TLS inspection</td><td><code>--tls-info</code></td><td>Subject, issuer, SANs, negotiated version and cipher, read from the peer certificate even though the scanner does not trust it.</td></tr>
+<tr><td>Rate limiting</td><td><code>--rate-limit</code></td><td>Token bucket, connections per second.</td></tr>
+<tr><td>Adaptive timeouts</td><td><code>-T0</code> to <code>-T5</code></td><td>Timeout follows observed RTT with a Jacobson/Karels style estimate, clamped per profile, or a fixed <code>--timeout</code>.</td></tr>
+<tr><td>Output</td><td><code>-oN -oJ -oC -oH</code></td><td>Table, text, JSON, CSV and a self-contained HTML report from one run.</td></tr>
+</table>
+
+<h2>What it deliberately does not do</h2>
+<p>No OS fingerprinting. No host discovery: it scans every address you give it, which is the same thing <code>-Pn</code> does for nmap. No IPv6. No script engine. No decoys, fragmentation or evasion. No XML output. No resume.</p>
+<p>Those are decisions, not gaps waiting to be filled, and the limitations section below says what each one costs.</p>
+
+<h2>How a scan runs</h2>
+<p>Targets and ports are expanded into probes and fed to a bounded queue that a fixed pool of workers consumes. The pool size is the timing profile's parallelism, so the target-times-port product never has to fit in memory: a very large run is slow rather than fatal, and the CLI prints the probe count before it starts. CIDRs are capped at 65,536 addresses, so a mistyped range is refused instead of eating the machine, and a bad line in a target file is an error that names the line rather than a silent skip.</p>
+<p>Ports are sorted in every report, so two runs of the same scan diff cleanly instead of appearing in completion order.</p>
+<p>The signature database is package data, not code: seven probes, 39 match rules and 27 port hints in <code>scanner/data/fingerprints.yaml</code>. Adding a service is a text edit and a test, not a change to the scan path. It is declared as package data and the build fails if the wheel is missing it, because a scanner that ships without its signatures reports <code>unknown</code> for everything.</p>
+<p>The scan path is also a library: <code>ScanOrchestrator</code> takes targets, ports and a technique and returns a <code>ScanReport</code> of dataclasses. Nothing in it is CLI-specific.</p>
+
+<h2>The async parts that matter</h2>
+<p>The scanner is asyncio throughout: sockets, the worker pool, the token bucket and the retry loop. Three details do most of the work.</p>
+<ul>
+<li><strong>Adaptive timeouts.</strong> Each probe's timeout follows an RTT estimate in the style of Jacobson/Karels, clamped by the timing profile, so a slow host is not abandoned at the first packet and a fast one is not waited on for seconds.</li>
+<li><strong>One delay per host, not per port.</strong> The timing profile's host delay is paid once before a host's first probe. Before that fix, <code>-T2</code> on 1,000 ports took over 400 seconds.</li>
+<li><strong>Batched SYN probes.</strong> SYN probes go out a chunk of ports at a time and replies are matched in one pass. Batching roughly halves a SYN scan, which is still about sixteen times slower than a connect scan on the same host.</li>
+</ul>
+<table>
+<tr><th>Profile</th><th>Parallel probes</th><th>Initial timeout</th><th>Max timeout</th><th>Host delay</th></tr>
+<tr><td><code>-T0</code> paranoid</td><td>1</td><td>15 s</td><td>15 s</td><td>300 s</td></tr>
+<tr><td><code>-T1</code> sneaky</td><td>5</td><td>10 s</td><td>10 s</td><td>15 s</td></tr>
+<tr><td><code>-T2</code> polite</td><td>25</td><td>5 s</td><td>5 s</td><td>0.4 s</td></tr>
+<tr><td><code>-T3</code> normal</td><td>100</td><td>1.5 s</td><td>3 s</td><td>none</td></tr>
+<tr><td><code>-T4</code> aggressive</td><td>500</td><td>0.5 s</td><td>1.2 s</td><td>none</td></tr>
+<tr><td><code>-T5</code> insane</td><td>1500</td><td>0.3 s</td><td>0.5 s</td><td>none</td></tr>
+</table>
+
+<h2>It reads text a stranger wrote</h2>
+<p>A scanner's input is whatever a target decides to send. Every banner, <code>Server:</code> header and certificate field is flattened to one printable line, control characters and terminal escapes are stripped, and each report escapes what it writes: HTML entities in the HTML report, plain text cells in the terminal, and a leading apostrophe on any CSV cell a spreadsheet would otherwise treat as a formula.</p>
+<p>That matters because a service can answer <code>SSH-2.0&lt;img src=x onerror=...&gt;</code>, and the scanner's job is to make sure that stays text in your terminal, your report and your CSV.</p>
+<ul>
+<li><strong>It trusts you.</strong> Targets, ports, timing, output paths and the signature file are yours to set.</li>
+<li><strong>It does not trust the target.</strong> Banners, headers, certificate fields, ICMP messages and DNS answers are data. None of it is executed or interpreted as markup.</li>
+<li><strong>It does not authenticate anything.</strong> A report records what a host claimed, not what is true. Treat findings as evidence to check.</li>
+<li><strong>It talks to nothing else.</strong> No telemetry, no update check, no traffic beyond the scan you asked for.</li>
+</ul>
+
+<h2>The benchmark</h2>
+<figure>
+<img class="screenshot" src="figures/netprobe-run.png" alt="A NetProbe run against example.com with service detection enabled: five open ports, all five services identified">
+<figcaption class="cap">A run with detection on: <code>netprobe example.com -sV</code>, five ports open, all five services identified, Cloudflare named as the product on three, confidence between 25 and 70 percent, 6.35 seconds. The target is example.com, a documentation domain that resolved to Cloudflare's edge. No client and no real target.</figcaption>
+</figure>
+<p>Two measurements are published, and they answer different questions.</p>
+<h3>Scan engine speed: large port ranges</h3>
+<p>Both tools doing the same thing: TCP connect scan, same target, same port range, same <code>-T4</code>, same machine, same network. Three runs each, median, wall clock measured around the whole process with interpreter start-up included.</p>
+<table>
+<tr><th>Target</th><th>Ports</th><th>NetProbe <code>-sT -T4</code></th><th>nmap 7.95 <code>-sT -Pn -n -T4</code></th><th>Ratio</th></tr>
+<tr><td><code>127.0.0.1</code>, local test host</td><td>1–32767</td><td>6.73 s</td><td>0.34 s</td><td>nmap 20× faster</td></tr>
+<tr><td><code>scanme.nmap.org</code>, 19 ms RTT</td><td>1–65535</td><td>18.1 s</td><td>8.3 s</td><td>nmap 2.2× faster</td></tr>
+</table>
+<p>Both tools found the same open ports on both targets. nmap is faster, and on loopback it is much faster: nmap is C, it has twenty-five years of pacing work behind it, and its connect scan runs at roughly 98,000 connections per second on loopback against NetProbe's 4,900. On a real network the gap narrows to 2.2× because the network, not the tool, sets the pace.</p>
+
+<h3>Discovery and detection: four ports on one host</h3>
+<p>A separate comparison, documented with raw results in <code>docs/BENCHMARK.md</code>, measured four known-open ports on scanme.nmap.org, unprivileged on both sides, with <code>-Pn -n</code> so nmap measured the same work.</p>
+<table>
+<tr><th>Measurement</th><th>nmap 7.80</th><th>NetProbe 1.1.4</th><th>Reading</th></tr>
+<tr><td>Discovery, TCP connect, median of three</td><td>0.04 s</td><td>0.50 s</td><td>Both found the same four ports, six runs out of six</td></tr>
+<tr><td>Start-up floor, <code>--version</code>, no traffic</td><td>0.002 s</td><td>0.500 s</td><td>NetProbe imports scapy, rich and pyyaml before it parses arguments</td></tr>
+<tr><td>Detection, <code>-sV</code></td><td>19.35 s, 4 of 4 identified</td><td>3.67 s, 1 of 4 identified</td><td>nmap runs a far deeper probe set</td></tr>
+</table>
+<p>The discovery gap is the interesting one, and it is not a scanning result: NetProbe's median discovery time on this host equals its own start-up time, because four ports at 20 ms RTT is one round trip either way. The twelve-fold difference is Python import cost, and it does not grow with the number of ports.</p>
+<p>On detection, NetProbe named Apache httpd 2.4.7 exactly as nmap did, from a single HTTP probe, and returned <code>unknown</code> for nping-echo and Ncat chat because it has no signature for either. Port 22 fell back to a 30 percent port hint because scanme.nmap.org withholds the SSH banner after repeated connections; nmap connected first and got it. NetProbe reports OpenSSH 6.6.1p1 at 95 percent when it reaches an unthrottled banner, verified twice on that host, so its honest ceiling there was two of four.</p>
+
+<h3>What the benchmark does not prove</h3>
+<ul>
+<li>One host, one network path, one day. Nothing about other networks or other days is implied.</li>
+<li>The four-port scope held only open ports, so neither tool's classification of a closed or filtered port was exercised.</li>
+<li>Discovery timing was recorded to two decimals, coarse next to nmap's 30 to 40 ms result.</li>
+<li>The two tools run different probe strategies, so a time difference and an identification difference are usually the same fact seen twice.</li>
+<li>nmap is 7.80 in that file and 7.95 in the large-range table. Versions are not interchangeable across the two.</li>
+<li>Both sides were unprivileged, so neither tool's raw-socket path was measured.</li>
+</ul>
+<p>The document says what would need re-running before quoting it as more than an observation: closed and filtered ports in scope, full-precision timing, detection repeated with the order reversed over several rounds, and a second host on a second path.</p>
+
+<h2>Where nmap wins</h2>
+<ul>
+<li><strong>Version detection.</strong> On scanme.nmap.org, nmap's <code>-sV</code> identified all four open ports including OS hints and CPEs in 19 seconds. NetProbe returned in 3.67 and got one, with two more achievable against an unthrottled target.</li>
+<li><strong>OS fingerprinting.</strong> nmap does it with root. NetProbe has the field in its data model and never fills it.</li>
+<li><strong>Script engine.</strong> No equivalent.</li>
+<li><strong>IPv6, host discovery, evasion, XML.</strong> None of these exist here.</li>
+<li><strong>Speed on loopback.</strong> Twenty times faster on a local sweep, for the reasons in the benchmark.</li>
+</ul>
+
+<h2>Where NetProbe is useful</h2>
+<ul>
+<li><strong>UDP without root.</strong> <code>nmap -sU</code> requires privileges; <code>netprobe -sU</code> uses connected UDP sockets and runs as an ordinary user. It is less capable than nmap's UDP scan, but it runs.</li>
+<li><strong>One command, four report formats.</strong> JSON, CSV, HTML and a table from the same run, with no second pass and nothing to convert, and safe to open afterwards.</li>
+<li><strong>Fingerprints as data.</strong> 39 match rules in one YAML file, each with a confidence score and a regex.</li>
+<li><strong>It is a library.</strong> The orchestrator returns dataclasses, so the scanner can be driven from Python without a subprocess.</li>
+</ul>
+
+<h2>Known limitations</h2>
+<ul>
+<li>Service detection stops at 16 ports at a time, and <code>-T0</code> runs it one port at a time on purpose.</li>
+<li>Protocol probes are port-gated: the HTTP probe only goes to a fixed list of web ports, so a web server on an unusual port stays <code>unknown</code> even with <code>-sV</code>.</li>
+<li>UDP has three protocol-specific payloads; everything else gets four zero bytes, so expect <code>open|filtered</code> on most services.</li>
+<li>One null probe plus at most one protocol probe per port will not identify a service that needs a multi-step handshake.</li>
+<li>A very large run is slow, not fast. Memory stays flat, but 65,536 targets times 65,535 ports still takes days.</li>
+<li>The scan is not stealthy. Ports are probed in ascending order, the HTTP probe sends a <code>User-Agent: NetProbe/1.0</code>, and there is no jitter. An IDS will see it.</li>
+<li>The SYN scan needs libpcap for its capture filter, and it is slower than the connect scan: 2.10 seconds batched against 0.13 for connect on the same host and the same 1,024 ports. It buys a half-open connection and a smaller footprint on the target, not speed.</li>
+</ul>
+
+<h2>What it took to make it honest</h2>
+<p>The repository documents what the benchmark and the tests turned up before the first release, and fixing it was most of the work. A selection, because the list is longer than this page:</p>
+<ul>
+<li><strong>Phantom open ports on loopback.</strong> A connect scan across the kernel's ephemeral range could meet one of its own outbound sockets and report a port nothing was listening on. Self-connections are now detected and reported as closed.</li>
+<li><strong><code>--timeout</code> did nothing.</strong> It is now a fixed per-probe timeout that overrides the timing profile.</li>
+<li><strong>A SYN scan could not report an open port.</strong> The probe chose its source port with a field that re-randomised on every read, so every reply was matched against a number that had never been on the wire and discarded.</li>
+<li><strong>The HTML report ran whatever a scanned service sent.</strong> Product, version and certificate fields were interpolated unescaped, so a banner could inject script into a report opened in a browser. Every field is escaped and the report loads no web fonts.</li>
+<li><strong>CSV cells could be spreadsheet formulas.</strong> A <code>Server:</code> header beginning <code>=</code> was written as a live formula.</li>
+<li><strong>The wheel did not include the signature database</strong>, so <code>pip install .</code> produced a scanner that reported <code>unknown</code> for every service. The build now fails if it is missing.</li>
+</ul>
+<p>142 tests at 84 percent line coverage cover the parsers, the fingerprint matcher, the timing profiles, the SYN response classifier and all four report formatters against hostile input. Paths that need a live peer run against a local UDP responder, SSH banner server, HTTP server and TLS server on loopback. CI runs the suite on Python 3.10, 3.11 and 3.12 on every push and pull request.</p>
+
+<h2>Roadmap</h2>
+<ul>
+<li>Per-probe port lists, so a web server on an unusual port still gets probed.</li>
+<li>IPv6 and host discovery.</li>
+<li>XML output, for people who already have parsers.</li>
+<li>Coverage for the error paths that still need a hostile peer: a certificate that fails mid-handshake, a service that closes between probes.</li>
+</ul>
+
+<h2>Source and install</h2>
+<ul>
+<li>Repository: <a href="https://github.com/svfear/NetProbe">github.com/svfear/NetProbe</a></li>
+<li>Benchmark document: <a href="https://github.com/svfear/NetProbe/blob/main/docs/BENCHMARK.md">docs/BENCHMARK.md</a></li>
+<li>Package: <a href="https://pypi.org/project/netprobe-scanner/">netprobe-scanner on PyPI</a></li>
+<li>Licence: MIT</li>
+</ul>
+<pre><code>pip install netprobe-scanner
+netprobe --version</code></pre>
+<p><strong>Authorised use only.</strong> Scan systems you own or have written permission to test.</p>
+</article>
+  </div>
+
+  <div class="art-end">
+    <a class="btn" href="intent-attack-surface-writeup.html">&larr; Intent Attack Surface</a>
+    <a class="btn pri" href="writeups.html">Write-ups index &rarr;</a>
+    <span class="sp"></span>
+    <a class="btn" href="index.html#contact">Contact</a>
+  </div>
+
+  <footer class="foot">
+    <span>&copy; 2026 Ahmed Mahmoud</span>
+    <a href="index.html">Home</a>
+    <a href="resume.pdf">CV</a>
+    <span class="sp"><button class="kbtn" type="button" data-cmdk><kbd>&#8984;K</kbd> search</button></span>
+  </footer>
+</main>
+
+<button class="up" type="button" aria-label="Back to top">&#8593;</button>
+<script src="v2.js" defer></script>
+</body>
+</html>

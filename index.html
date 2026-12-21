@@ -70,6 +70,50 @@
 
   <section class="sec" id="work" aria-label="Selected work">
     <div class="sec-head"><span class="n">01</span><h2>Selected work</h2><a class="more" href="writeups.html">All write-ups &rarr;</a></div>
+<div class="mf-band" role="img" aria-label="AndroidManifest excerpt from the Intent write-up: thirteen of the seventeen lab components are exported, and three exported components can be reached in sequence, an explicit intent, an implicit GIVE_FLAG action and a hex:// deep link.">
+  <div class="mf-top">
+    <span>AndroidManifest.xml</span>
+    <span class="mf-pkg">io.hextree.attacksurface</span>
+    <span class="mf-tally"><b>13</b> of 17 exported</span>
+  </div>
+  <div class="mf-grid">
+    <pre class="mf-code"><span class="c-t">&lt;manifest</span> <span class="c-a">package=</span><span class="c-s">"io.hextree.attacksurface"</span><span class="c-t">&gt;</span>
+  <span class="c-t">&lt;application&gt;</span>
+    <span class="c-t">&lt;activity</span>
+      <span class="c-a">android:name=</span><span class="c-s">".Flag1Activity"</span>
+      <span class="c-a">android:exported=</span><span class="c-on">"true"</span> <span class="c-t">/&gt;</span>
+    <span class="c-t">&lt;activity</span>
+      <span class="c-a">android:name=</span><span class="c-s">".Flag2Activity"</span>
+      <span class="c-a">android:exported=</span><span class="c-on">"true"</span><span class="c-t">&gt;</span>
+      <span class="c-t">&lt;intent-filter&gt;</span>
+        <span class="c-t">&lt;action</span> <span class="c-a">android:name=</span>
+          <span class="c-s">"io.hextree.action.GIVE_FLAG"</span> <span class="c-t">/&gt;</span>
+      <span class="c-t">&lt;/intent-filter&gt;</span>
+    <span class="c-t">&lt;/activity&gt;</span>
+    <span class="c-t">&lt;activity</span>
+      <span class="c-a">android:name=</span><span class="c-s">".Flag6Activity"</span>
+      <span class="c-a">android:exported=</span><span class="c-off">"false"</span> <span class="c-t">/&gt;</span>
+    <span class="c-t">&lt;activity</span>
+      <span class="c-a">android:name=</span><span class="c-s">".DeepLinkActivity"</span>
+      <span class="c-a">android:exported=</span><span class="c-on">"true"</span><span class="c-t">&gt;</span>
+      <span class="c-t">&lt;intent-filter&gt;</span>
+        <span class="c-t">&lt;data</span> <span class="c-a">android:scheme=</span><span class="c-s">"hex"</span>
+              <span class="c-a">android:host=</span><span class="c-s">"token"</span> <span class="c-t">/&gt;</span>
+      <span class="c-t">&lt;/intent-filter&gt;</span>
+    <span class="c-t">&lt;/activity&gt;</span>
+  <span class="c-t">&lt;/application&gt;</span>
+<span class="c-t">&lt;/manifest&gt;</span></pre>
+    <div class="mf-path">
+      <p class="mf-lab">Reachable without an app</p>
+      <ol class="mf-steps">
+        <li><span class="n">01</span><span class="t">explicit intent</span><code>am start -n io.hextree<br>.attacksurface/.Flag1Activity</code></li>
+        <li><span class="n">02</span><span class="t">implicit action</span><code>am start -a<br>io.hextree.action.GIVE_FLAG</code></li>
+        <li><span class="n">03</span><span class="t">deep link</span><code>am start -a android<br>.intent.action.VIEW -d hex://token</code></li>
+      </ol>
+      <p class="mf-foot">Each step reaches a component the file declares. The four components marked <span class="c-off">"false"</span> are the labs where the flag stayed out of reach.</p>
+    </div>
+  </div>
+</div>
 
     <article class="feat">
       <div class="feat-body">
@@ -82,20 +126,46 @@
           <a class="btn" href="hextree-android-reverse-engineering.html">The reversing course</a>
         </div>
       </div>
-      <figure class="feat-fig">
-        <a href="intent-attack-surface-writeup.html"><img src="figures/f01-terminal.png" width="1200" height="750" alt="Terminal capture from the Intent attack surface write-up" loading="lazy"></a>
-        <figcaption>Lab 1, exported activity: adb start, then the flag condition in the decompiled code.</figcaption>
+      <figure class="feat-fig feat-fig-mf">
+        <a class="mf-link" href="intent-attack-surface-writeup.html" aria-label="Read the Intent attack surface write-up">
+          <div class="mf mf--card">
+            <div class="mf-top"><span>AndroidManifest.xml</span><span class="mf-tally"><b>13</b>/17</span></div>
+            <pre class="mf-code"><span class="c-t">&lt;activity</span>
+  <span class="c-a">android:name=</span><span class="c-s">".Flag1Activity"</span>
+  <span class="c-a">android:exported=</span><span class="c-on">"true"</span> <span class="c-t">/&gt;</span>
+<span class="c-t">&lt;activity</span>
+  <span class="c-a">android:name=</span><span class="c-s">".Flag6Activity"</span>
+  <span class="c-a">android:exported=</span><span class="c-off">"false"</span> <span class="c-t">/&gt;</span>
+<span class="c-t">&lt;activity</span>
+  <span class="c-a">android:name=</span><span class="c-s">".DeepLinkActivity"</span>
+  <span class="c-a">android:exported=</span><span class="c-on">"true"</span><span class="c-t">&gt;</span>
+  <span class="c-t">&lt;intent-filter&gt;</span>
+    <span class="c-t">&lt;data</span> <span class="c-a">android:scheme=</span><span class="c-s">"hex"</span>
+          <span class="c-a">android:host=</span><span class="c-s">"token"</span> <span class="c-t">/&gt;</span>
+  <span class="c-t">&lt;/intent-filter&gt;</span>
+<span class="c-t">&lt;/activity&gt;</span></pre>
+            <div class="mf-path">
+              <p class="mf-lab">Reachable without an app</p>
+              <ol class="mf-steps">
+                <li><span class="n">01</span><span class="t">explicit</span><code>am start -n …/.Flag1Activity</code></li>
+                <li><span class="n">02</span><span class="t">deep link</span><code>am start -d hex://token</code></li>
+              </ol>
+            </div>
+          </div>
+        </a>
+        <figcaption>Seventeen labs, thirteen of them exported components. The manifest the app ships is the attack surface.</figcaption>
       </figure>
     </article>
 
     <article class="feat feat-wide">
       <div class="feat-body">
         <p class="feat-k">Tool &middot; Python &middot; on PyPI</p>
-        <h3><a href="https://github.com/svfear/NetProbe">NetProbe: an async port scanner and service fingerprinter</a></h3>
+        <h3><a href="netprobe.html">NetProbe: an async port scanner and service fingerprinter</a></h3>
         <p>TCP connect and SYN scans, UDP without elevated privileges, TLS inspection, and a four-stage detection pipeline driven by 39 YAML match rules. Published as <code>netprobe-scanner</code> on PyPI, MIT licensed, with the benchmark and its raw data in the repo.</p>
         <p class="feat-facts"><span><b>1.1.4</b> PyPI</span><span><b>39</b> match rules</span><span><b>3.7s</b> vs nmap 19.4s</span><span><b>1 of 4</b> services named</span></p>
         <div class="feat-links">
-          <a class="btn pri" href="https://github.com/svfear/NetProbe">View on GitHub &rarr;</a>
+          <a class="btn pri" href="netprobe.html">Project page &rarr;</a>
+          <a class="btn" href="https://github.com/svfear/NetProbe">View on GitHub</a>
           <a class="btn" href="https://github.com/svfear/NetProbe/blob/main/docs/BENCHMARK.md">Read the benchmark</a>
           <a class="btn" href="https://pypi.org/project/netprobe-scanner/">PyPI</a>
         </div>
