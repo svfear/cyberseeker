@@ -6,21 +6,10 @@
   <title>SmartHire: Hack The Box Medium Linux Write-up | SVFEAR</title>
   <meta name="description" content="Hack The Box SmartHire (Medium, Linux): full write-up from recon to root. Solved 18 May 2026, machine rank #630, 845 XP. Flags are redacted."/>
   <link rel="canonical" href="https://svfear.github.io/cyberseeker/smarthire-htb-writeup.html"/>
-  <meta property="og:title" content="SmartHire: Hack The Box Medium Linux Write-up by Svfear"/>
-  <meta property="og:description" content="Hack The Box SmartHire (Medium, Linux): full write-up from recon to root. Solved 18 May 2026, machine rank #630, 845 XP. Flags are redacted."/>
-  <meta property="og:type" content="article"/>
-  <meta property="og:image" content="https://svfear.github.io/cyberseeker/og-smarthire.jpg"/>
-<meta property="og:image:width" content="1200"/>
-<meta property="og:image:height" content="630"/>
-  <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="SmartHire: Hack The Box Medium Linux Write-up by Svfear"/>
-  <meta name="twitter:description" content="Hack The Box SmartHire (Medium, Linux): full write-up from recon to root. Solved 18 May 2026, machine rank #630, 845 XP. Flags are redacted."/>
-  <meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-smarthire.jpg"/>
   <meta name="theme-color" content="#0a0a0a"/>
   <meta property="article:author" content="Ahmed Mahmoud"/>
   <meta property="article:published_time" content="2026-05-18"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"SmartHire: Hack The Box Medium Linux Write-up","description":"Hack The Box SmartHire (Medium, Linux): full write-up from recon to root. Solved 18 May 2026, machine rank #630, 845 XP. Flags are redacted.","datePublished":"2026-12-01","author":{"@type":"Person","name":"Ahmed Mahmoud","alternateName":"Svfear","url":"https://svfear.github.io/cyberseeker/"},"mainEntityOfPage":"https://svfear.github.io/cyberseeker/smarthire-htb-writeup.html","proficiencyLevel":"Expert","about":{"@type":"Thing","name":"Hack The Box SmartHire (Medium Linux)"},"dateModified":"2026-12-01"}</script>
-  <meta property="og:url" content="https://svfear.github.io/cyberseeker/smarthire-htb-writeup.html"/>
   <style>
     :root {
       --bg:#0a0a0a;
@@ -203,6 +192,17 @@ p a,li a,td a{overflow-wrap:anywhere;word-break:break-word}
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="article.css">
 <link rel="stylesheet" href="v2.css">
+<meta property="og:title" content="SmartHire: Hack The Box Medium Linux Write-up | SVFEAR">
+<meta property="og:description" content="Hack The Box SmartHire (Medium, Linux): full write-up from recon to root. Solved 18 May 2026, machine rank #630, 845 XP. Flags are redacted.">
+<meta property="og:image" content="https://svfear.github.io/cyberseeker/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://svfear.github.io/cyberseeker/smarthire-htb-writeup.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SmartHire: Hack The Box Medium Linux Write-up | SVFEAR">
+<meta name="twitter:description" content="Hack The Box SmartHire (Medium, Linux): full write-up from recon to root. Solved 18 May 2026, machine rank #630, 845 XP. Flags are redacted.">
+<meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-image.jpg">
 </head>
 <body>
 <header class="bar">
@@ -304,7 +304,23 @@ p a,li a,td a{overflow-wrap:anywhere;word-break:break-word}
 <p>Recon &amp; vhost fuzzing (<code>models.smarthire.htb</code>) → Default MLflow credentials (<code>admin:password</code>) → <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-37054" rel="noopener">CVE-2024-37054</a> (Pickle deserialization RCE via poisoned <code>python_model.pkl</code> artifact) → Foothold as <code>svcweb</code> (watching out for egress blocks) → Privilege escalation to <code>root</code> via group-writable Python plugin directory (<code>.pth</code> file injection in <code>mlflowctl.py</code>).</p>
 <hr />
     </div>
-    <section id="s1" class="card">
+    <section class="cs" aria-label="Case study record">
+  <p class="cs-k"><span>Case study record</span><span class="cs-meta">Hack The Box &middot; Linux &middot; authorised lab</span></p>
+  <dl class="cs-list">
+    <div><dt>Overview</dt><dd>A Hack The Box Linux machine taken from external reconnaissance to root: subdomain discovery, default credentials on an exposed MLflow service, a deserialization CVE and a sudo misconfiguration.</dd></div>
+    <div><dt>Environment and scope</dt><dd><code>smarthire.htb</code>, nginx on port 80, with a vhost running MLflow 2.14.1 behind basic auth. Authorised lab; flags redacted.</dd></div>
+    <div><dt>Objective</dt><dd>Root, with every step kept as a reproducible log.</dd></div>
+    <div><dt>Method</dt><dd>Virtual-host fuzzing, web enumeration, the MLflow UI and artifact API, then source-level work on a known deserialization flaw and a sudo rule.</dd></div>
+    <div><dt>Investigation</dt><dd><code>ffuf</code> finds <code>models.smarthire.htb</code>; <code>admin:password</code> reaches MLflow; the artifacts API accepts a replaced <code>python_model.pkl</code>; loading the model through <code>/predict</code> deserializes it (CVE-2024-37054) for code execution as <code>svcweb</code>. There <code>sudo -l</code> shows NOPASSWD on <code>mlflowctl.py</code> run as root, whose plugin directory is group-writable; a <code>.pth</code> file dropped in it executes through <code>site.addsitedir</code>, and one sudo run leaves <code>/tmp/rootbash</code> with the SUID bit.</dd></div>
+    <div><dt>Evidence</dt><dd>The achievement card, the chain as a diagram, and a summary table of the key commands. Flags redacted.</dd></div>
+    <div><dt>Findings</dt><dd>Three: factory-default MLflow credentials (High), unsafe pickle deserialization in MLflow 0.9.0 to 2.14.1 (High, CVSS 8.8), and sudo NOPASSWD on a root-run script with a group-writable plugin directory (Critical).</dd></div>
+    <div><dt>Impact</dt><dd>An unauthenticated attacker reaches the MLflow UI and API with write access to model artifacts, then code execution as <code>svcweb</code>, then root.</dd></div>
+    <div><dt>Remediation</dt><dd>Change the defaults and isolate MLflow; restrict artifact-store writes and never deserialize untrusted pickles; no group-write on directories passed to <code>site.addsitedir</code>, and no wildcard arguments in sudoers.</dd></div>
+    <div><dt>Lessons</dt><dd>The page&rsquo;s own line: ML tooling left reachable on internal networks, unsafe deserialization and over-broad NOPASSWD rules are findings that show up in real estates.</dd></div>
+  </dl>
+</section>
+
+<section id="s1" class="card">
       <h2>1. Reconnaissance &amp; Subdomain Discovery</h2>
       <div class="draft-content">
 <p><strong>Target:</strong> <code>smarthire.htb</code> (<code>10.129.34.73</code>)</p>

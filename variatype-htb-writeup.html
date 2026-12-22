@@ -5,20 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>HTB Variatype Write-up: Exposed Git to Root | SVFEAR</title>
   <meta name="description" content="Hack The Box Variatype (Medium, Linux) write-up by Svfear: exposed Git history, credential extraction, malicious designspace file write to RCE, ZIP filename injection and sudo script privilege escalation. Flags redacted."/>
-  <meta property="og:image" content="https://svfear.github.io/cyberseeker/og-variatype.jpg"/>
-<meta property="og:image:width" content="1200"/>
-<meta property="og:image:height" content="630"/>
-  <meta property="og:site_name" content="SVFEAR"/>
-  <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="HTB Variatype Write-up: Exposed Git to Root"/>
-  <meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-variatype.jpg"/>
   <meta name="author" content="Ahmed Mahmoud (Svfear)"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"HTB Variatype Write-up: Exposed Git to Root","author":{"@type":"Person","name":"Ahmed Mahmoud","alternateName":"Svfear","url":"https://svfear.github.io/cyberseeker/"},"url":"https://svfear.github.io/cyberseeker/variatype-htb-writeup.html","image":"https://svfear.github.io/cyberseeker/og-variatype.jpg","about":"Hack The Box Variatype, Medium Linux machine","keywords":"Hack The Box, Variatype, designspace file write, ZIP filename injection, Linux privilege escalation, penetration testing write-up","datePublished":"2026-12-01","dateModified":"2026-12-01"}</script>
   <link rel="canonical" href="https://svfear.github.io/cyberseeker/variatype-htb-writeup.html"/>
-  <meta property="og:title" content="HTB Variatype Write-up: Exposed Git to Root"/>
-  <meta property="og:description" content="Hack The Box Variatype (Medium, Linux) write-up by Svfear: exposed Git history, credential extraction, malicious designspace file write to RCE, ZIP filename injection and sudo script privilege escalation. Flags redacted."/>
-  <meta property="og:type" content="article"/>
-  <meta property="og:url" content="https://svfear.github.io/cyberseeker/variatype-htb-writeup.html"/>
   <style>
     :root {
       --bg:#07130b;
@@ -152,6 +141,17 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="article.css">
 <link rel="stylesheet" href="v2.css">
+<meta property="og:title" content="HTB Variatype Write-up: Exposed Git to Root | SVFEAR">
+<meta property="og:description" content="Hack The Box Variatype (Medium, Linux) write-up by Svfear: exposed Git history, credential extraction, malicious designspace file write to RCE, ZIP filename injection and sudo script privilege esca...">
+<meta property="og:image" content="https://svfear.github.io/cyberseeker/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://svfear.github.io/cyberseeker/variatype-htb-writeup.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HTB Variatype Write-up: Exposed Git to Root | SVFEAR">
+<meta name="twitter:description" content="Hack The Box Variatype (Medium, Linux) write-up by Svfear: exposed Git history, credential extraction, malicious designspace file write to RCE, ZIP filename injection and sudo script privilege esca...">
+<meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-image.jpg">
 </head>
 <body>
 <header class="bar">
@@ -209,7 +209,23 @@
 <strong>Attack Path:</strong> Exposed <code>.git</code> → Unreachable commit credentials → designspace file-write RCE → ZIP filename injection (<code>steve</code>) → <code>sudo</code> Python script abuse (<code>root</code>)</p>
 <hr />
 
-    <section id="s1-enumeration-and-recon" class="card">
+    <section class="cs" aria-label="Case study record">
+  <p class="cs-k"><span>Case study record</span><span class="cs-meta">Hack The Box &middot; Linux &middot; authorised lab</span></p>
+  <dl class="cs-list">
+    <div><dt>Overview</dt><dd>A medium-rated Hack The Box Linux machine, solved from foothold to root on 21 May 2026 (machine rank #4122, 845 XP).</dd></div>
+    <div><dt>Environment and scope</dt><dd><code>variatype.htb</code> and <code>portal.variatype.htb</code> at 10.129.202.93, SSH on 22 and HTTP on 80. Authorised lab; flags redacted.</dd></div>
+    <div><dt>Objective</dt><dd>Foothold to root, with the reasoning for each move rather than only the commands.</dd></div>
+    <div><dt>Method</dt><dd>Port scan, virtual-host enumeration, then source review of the repository the portal exposed, and application-level abuse from there.</dd></div>
+    <div><dt>Investigation</dt><dd>An exposed <code>.git</code> is recovered with <code>git-dumper</code>, and a commit that removed credentials still leaves them reachable, which authenticates to the portal. Unsafe <code>.designspace</code> parsing honours a public validator file and writes into the web root, giving a PHP shell as <code>www-data</code>. A scheduled font processor passes a ZIP entry name into a shell command, which pivots to <code>steve</code>. NOPASSWD on <code>install_validator.py</code> with a wildcard argument fetches a file from an attacker URL and installs it as root.</dd></div>
+    <div><dt>Evidence</dt><dd>The achievement card, and the findings table with severity, impact and remediation for each entry. Flags redacted.</dd></div>
+    <div><dt>Findings</dt><dd>Four: an exposed <code>.git</code> directory (High), unsafe <code>.designspace</code> parsing with an arbitrary file write (Critical), ZIP filename command injection (High), and sudo NOPASSWD with a wildcard argument (Critical).</dd></div>
+    <div><dt>Impact</dt><dd>From a repository history sitting in the web root to full host compromise: a web shell, a pivot to a second user, and a root SSH key.</dd></div>
+    <div><dt>Remediation</dt><dd>Keep <code>.git</code> out of web roots and rotate and purge secrets from history rather than relying on a removal commit; validate and canonicalize output paths; never pass archive filenames into shell commands; no wildcards in sudoers, and audit root-run scripts.</dd></div>
+    <div><dt>Lessons</dt><dd>The first hop was not an exploit but a repository history left in the web root, and the rest followed from code that trusted its input.</dd></div>
+  </dl>
+</section>
+
+<section id="s1-enumeration-and-recon" class="card">
       <h2>1. Enumeration and recon</h2>
       <p>We begin with a full TCP port scan against the target to identify open ports and services:</p>
       <pre><code>nmap -Pn -T4 --open -p- --min-rate=1000 -oN nmap_initial 10.129.202.93</code></pre>

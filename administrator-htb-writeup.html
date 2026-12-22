@@ -6,20 +6,9 @@
   <title>Administrator: Hack The Box Medium Windows Write-up | SVFEAR</title>
     <meta name="description" content="Hack The Box Administrator (Medium, Windows AD): full write-up from a supplied low-privilege account to full domain compromise. Solved 16 Apr 2025, machine rank #6491, 845 XP. Flags and recovered passwords are redacted."/>
   <link rel="canonical" href="https://svfear.github.io/cyberseeker/administrator-htb-writeup.html"/>
-  <meta property="og:title" content="Administrator: Hack The Box Medium Windows Write-up by Svfear"/>
-  <meta property="og:description" content="Hack The Box Administrator (Medium, Windows AD): full write-up from a supplied low-privilege account to full domain compromise. Solved 16 Apr 2025, machine rank #6491, 845 XP. Flags and recovered passwords are redacted."/>
-  <meta property="og:type" content="article"/>
-  <meta property="og:image" content="https://svfear.github.io/cyberseeker/og-administrator.jpg"/>
-<meta property="og:image:width" content="1200"/>
-<meta property="og:image:height" content="630"/>
-  <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="Administrator: Hack The Box Medium Windows Write-up by Svfear"/>
-  <meta name="twitter:description" content="Hack The Box Administrator (Medium, Windows AD): full write-up from a supplied low-privilege account to full domain compromise. Solved 16 Apr 2025, machine rank #6491, 845 XP. Flags and recovered passwords are redacted."/>
-  <meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-administrator.jpg"/>
   <meta name="theme-color" content="#0a0a0a"/>
   <meta property="article:author" content="Ahmed Mahmoud"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Administrator: Hack The Box Medium Windows Write-up","description":"Hack The Box Administrator (Medium, Windows AD): full write-up. Solved 16 Apr 2025, machine rank #6491, 845 XP. Flags are redacted.","author":{"@type":"Person","name":"Ahmed Mahmoud","alternateName":"Svfear","url":"https://svfear.github.io/cyberseeker/"},"mainEntityOfPage":"https://svfear.github.io/cyberseeker/administrator-htb-writeup.html","about":{"@type":"Thing","name":"Hack The Box Administrator (Medium Windows)"},"datePublished":"2026-12-01","dateModified":"2026-12-01"}</script>
-  <meta property="og:url" content="https://svfear.github.io/cyberseeker/administrator-htb-writeup.html"/>
   <style>
     :root {
       --bg:#0a0a0a;
@@ -188,6 +177,17 @@ p a,li a,td a{overflow-wrap:anywhere;word-break:break-word}
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="article.css">
 <link rel="stylesheet" href="v2.css">
+<meta property="og:title" content="Administrator: Hack The Box Medium Windows Write-up | SVFEAR">
+<meta property="og:description" content="Hack The Box Administrator (Medium, Windows AD): full write-up from a supplied low-privilege account to full domain compromise. Solved 16 Apr 2025, machine rank #6491, 845 XP. Flags and recovered p...">
+<meta property="og:image" content="https://svfear.github.io/cyberseeker/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://svfear.github.io/cyberseeker/administrator-htb-writeup.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Administrator: Hack The Box Medium Windows Write-up | SVFEAR">
+<meta name="twitter:description" content="Hack The Box Administrator (Medium, Windows AD): full write-up from a supplied low-privilege account to full domain compromise. Solved 16 Apr 2025, machine rank #6491, 845 XP. Flags and recovered p...">
+<meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-image.jpg">
 </head>
 <body>
 <header class="bar">
@@ -301,7 +301,23 @@ p a,li a,td a{overflow-wrap:anywhere;word-break:break-word}
 
       </div>
     </section>
-    <section id="s2" class="card">
+    <section class="cs" aria-label="Case study record">
+  <p class="cs-k"><span>Case study record</span><span class="cs-meta">Hack The Box &middot; Active Directory &middot; authorised lab</span></p>
+  <dl class="cs-list">
+    <div><dt>Overview</dt><dd>A Hack The Box Active Directory machine, solved from one supplied low-privilege account to full domain compromise: the Administrator hash, reached by chaining permissions rather than exploits.</dd></div>
+    <div><dt>Environment and scope</dt><dd><code>administrator.htb</code>, a domain controller with FTP 21, Kerberos 88, SMB 445 and WinRM 5985 open. Credentials for one low-privilege user, Olivia, were supplied. Authorised lab; flags and recovered passwords redacted.</dd></div>
+    <div><dt>Objective</dt><dd>Reach domain Administrator from that one account, and record which permission allowed each hop.</dd></div>
+    <div><dt>Method</dt><dd>Active Directory enumeration, BloodHound for the permission graph, then ACL abuse, an offline-cracked credential vault, targeted Kerberoasting and DCSync.</dd></div>
+    <div><dt>Investigation</dt><dd>Olivia holds GenericAll over michael, so the password resets; michael can force a change on benjamin; benjamin&rsquo;s FTP share holds <code>Backup.psafe3</code>, cracked with <code>hashcat -m 5200</code>; the recovered passwords spray into emily and a WinRM shell; emily holds GenericWrite over ethan, whose SPN kerberoasts and cracks offline; ethan holds replication rights, so DCSync returns every hash in the domain.</dd></div>
+    <div><dt>Evidence</dt><dd>The achievement card, and the chain drawn as an attack-path graph. Where the notes do not hold the exact commands the write-up says so: the targeted Kerberoast and DCSync stages are shown as a flow, not as transcripts.</dd></div>
+    <div><dt>Findings</dt><dd>Five, each with severity, impact and remediation: excessive delegated ACLs (High), a Password Safe vault on FTP with a weak master password (High), password reuse (High), a kerberoastable account with a crackable password (Medium), and DCSync rights held by a standard user (Critical).</dd></div>
+    <div><dt>Impact</dt><dd>Full domain compromise: every account hash, Administrator included, replicated by a standard user.</dd></div>
+    <div><dt>Remediation</dt><dd>Audit delegated ACLs and high-privilege rights; keep credential vaults off reachable services; stop password reuse; enforce strong random passwords on SPN accounts and alert on SPN changes; restrict and monitor replication rights.</dd></div>
+    <div><dt>Lessons</dt><dd>The page&rsquo;s own takeaway: excessive AD permissions, sensitive files on open shares and crackable service-account passwords are everyday findings in real estates. No CVE appears anywhere in this path.</dd></div>
+  </dl>
+</section>
+
+<section id="s2" class="card">
       <h2>1. Reconnaissance &amp; initial enumeration</h2>
       <div class="draft-content">
 <p>Target: administrator.htb (DC.administrator.htb, 10.10.11.42)</p>
