@@ -20,14 +20,14 @@
 <meta name="twitter:description" content="Full penetration test report, not a walkthrough: file upload to RCE and SUID to root. Simulated engagement, isolated lab.">
 <meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-report.png?v=4a40648611">
 <meta name="theme-color" content="#08080a">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
-  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
-<link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="v2.css">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="nav.css">
+<link rel="icon" href="favicon.svg?v=da06f2a4a7" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=2abd3add33">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png?v=4ca69421d7">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=3024ea28a2">
+<link rel="stylesheet" href="fonts.css?v=61d304cc16">
+<link rel="stylesheet" href="v2.css?v=3101e123a4">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2002c4ffe2">
+<link rel="stylesheet" href="nav.css?v=35bec05980">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://svfear.github.io/cyberseeker/"},{"@type":"ListItem","position":2,"name":"Report samples","item":"https://svfear.github.io/cyberseeker/reports.html"},{"@type":"ListItem","position":3,"name":"Unauthenticated RCE to Root","item":"https://svfear.github.io/cyberseeker/unauthenticated-rce-to-root.html"}]}</script>
 </head>
 <body>
@@ -52,7 +52,7 @@
     <a class="mnav-l" href="index.html#capabilities">Capabilities</a>
     <a class="mnav-l" href="index.html#experience">Experience</a>
     <a class="mnav-l" href="index.html#credentials">Credentials</a>
-    <a class="mnav-l" href="resume.pdf">CV</a>
+    <a class="mnav-l" href="resume.pdf?v=176fba2ad5">CV</a>
     <p class="mnav-h">Elsewhere</p>
     <a class="mnav-l mnav-x" href="https://profile.hackthebox.com/profile/019c50c2-1b66-726c-9c02-517ea6343702" target="_blank" rel="noopener noreferrer">HTB profile</a>
     <a class="mnav-l mnav-x" href="https://github.com/svfear" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -61,7 +61,7 @@
   </div>
 </nav>
 <!-- end mobile nav -->
-<script src="nav-menu.js" defer></script>
+<script src="nav-menu.js?v=51972b0747" defer></script>
 <div class="pbar"></div>
 <header class="bar">
   <div class="bar-in">
@@ -78,7 +78,7 @@
       <a href="index.html#contact">Contact</a>
     </nav>
     <button class="kbtn" type="button" data-cmdk aria-label="Open command palette"><span>Search</span><kbd>&#8984;K</kbd></button>
-    <a target="_blank" rel="noopener noreferrer" class="bar-cv" href="resume.pdf">CV</a>
+    <a target="_blank" rel="noopener noreferrer" class="bar-cv" href="resume.pdf?v=176fba2ad5">CV</a>
   </div>
 </header>
 <main class="wrap">
@@ -94,7 +94,7 @@
       <div><dt>Tested</dt><dd>22 Dec 2026<small>Single session</small></dd></div>
       <div><dt>Author</dt><dd>Ahmed Mahmoud<small>Tester and author</small></dd></div>
     </dl>
-    <p style="margin:1.3rem 0 0"><a class="btn pri" href="unauthenticated-rce-to-root-report.pdf" download>Download the report (PDF, 9 pages)</a></p>
+    <p style="margin:1.3rem 0 0"><a class="btn pri" href="unauthenticated-rce-to-root-report.pdf?v=2815dcf90f" download>Download the report (PDF, 9 pages)</a></p>
   </div>
   <div class="art-layout">
     <aside class="toc" aria-label="Contents of the report">
@@ -134,19 +134,19 @@
       <p class="kick">The report</p>
       <h2 class="doc-title" id="doc-h">Read the report here</h2>
       <p class="doc-lede">Nine pages, in order, rendered from the PDF. Scroll to read the whole document, or open a page on its own to zoom in. The original file stays one click away, here and at the top of this page.</p>
-      <p class="doc-act"><a class="btn pri" href="unauthenticated-rce-to-root-report.pdf" download>Download the report (PDF, 9 pages)</a></p>
+      <p class="doc-act"><a class="btn pri" href="unauthenticated-rce-to-root-report.pdf?v=2815dcf90f" download>Download the report (PDF, 9 pages)</a></p>
       <p class="doc-hint">Pinch to zoom, or tap a page for full size</p>
     </header>
     <ol class="doc-pages" role="list">
-      <li id="p1"><a class="doc-page" href="assets/report-pages/unauthenticated-rce-to-root/page-01.webp" target="_blank" rel="noopener"><img src="assets/report-pages/unauthenticated-rce-to-root/page-01.webp" width="1786" height="2526" alt="Page 1 of 9 of the report Unauthenticated RCE to Root: the cover, with the title, the target, the scope and the overall risk rated critical" loading="eager" decoding="async" fetchpriority="high"></a></li>
-      <li id="p2"><a class="doc-page" href="assets/report-pages/unauthenticated-rce-to-root/page-02.webp" target="_blank" rel="noopener"><img src="assets/report-pages/unauthenticated-rce-to-root/page-02.webp" width="1786" height="2526" alt="Page 2 of 9 of the report Unauthenticated RCE to Root: the document control table and the table of contents for sections 1 to 9" loading="eager" decoding="async"></a></li>
-      <li id="p3"><a class="doc-page" href="assets/report-pages/unauthenticated-rce-to-root/page-03.webp" target="_blank" rel="noopener"><img src="assets/report-pages/unauthenticated-rce-to-root/page-03.webp" width="1786" height="2526" alt="Page 3 of 9 of the report Unauthenticated RCE to Root: scope and rules of engagement, the testing methodology and the risk rating definitions" loading="lazy" decoding="async"></a></li>
-      <li id="p4"><a class="doc-page" href="assets/report-pages/unauthenticated-rce-to-root/page-04.webp" target="_blank" rel="noopener"><img src="assets/report-pages/unauthenticated-rce-to-root/page-04.webp" width="1786" height="2526" alt="Page 4 of 9 of the report Unauthenticated RCE to Root: the findings summary table, critical 9.8 and high 7.8, and the opening of Finding 6.1 with its CVSS vector" loading="lazy" decoding="async"></a></li>
-      <li id="p5"><a class="doc-page" href="assets/report-pages/unauthenticated-rce-to-root/page-05.webp" target="_blank" rel="noopener"><img src="assets/report-pages/unauthenticated-rce-to-root/page-05.webp" width="1786" height="2526" alt="Page 5 of 9 of the report Unauthenticated RCE to Root: evidence for Finding 6.1, the upload request that placed a .phtml web shell, the command output from it, and the criteria the finding is judged against" loading="lazy" decoding="async"></a></li>
-      <li id="p6"><a class="doc-page" href="assets/report-pages/unauthenticated-rce-to-root/page-06.webp" target="_blank" rel="noopener"><img src="assets/report-pages/unauthenticated-rce-to-root/page-06.webp" width="1786" height="2526" alt="Page 6 of 9 of the report Unauthenticated RCE to Root: the end of Finding 6.1 with its impact and recommendation, and the start of Finding 6.2 on the SUID systemctl escalation" loading="lazy" decoding="async"></a></li>
-      <li id="p7"><a class="doc-page" href="assets/report-pages/unauthenticated-rce-to-root/page-07.webp" target="_blank" rel="noopener"><img src="assets/report-pages/unauthenticated-rce-to-root/page-07.webp" width="1786" height="2526" alt="Page 7 of 9 of the report Unauthenticated RCE to Root: evidence for Finding 6.2, the SUID enumeration, the unit file written to /tmp and the systemctl call that loaded it" loading="lazy" decoding="async"></a></li>
-      <li id="p8"><a class="doc-page" href="assets/report-pages/unauthenticated-rce-to-root/page-08.webp" target="_blank" rel="noopener"><img src="assets/report-pages/unauthenticated-rce-to-root/page-08.webp" width="1786" height="2526" alt="Page 8 of 9 of the report Unauthenticated RCE to Root: the attack chain in five steps, and the remediation roadmap" loading="lazy" decoding="async"></a></li>
-      <li id="p9"><a class="doc-page" href="assets/report-pages/unauthenticated-rce-to-root/page-09.webp" target="_blank" rel="noopener"><img src="assets/report-pages/unauthenticated-rce-to-root/page-09.webp" width="1786" height="2526" alt="Page 9 of 9 of the report Unauthenticated RCE to Root: the conclusion and Appendix A, the tools used in the test" loading="lazy" decoding="async"></a></li>
+      <li id="p1"><a class="doc-page" href="assets/report-pages/unauthenticated-rce-to-root/page-01.webp?v=9430f9313b" target="_blank" rel="noopener"><img src="assets/report-pages/unauthenticated-rce-to-root/page-01.webp?v=9430f9313b" width="1786" height="2526" alt="Page 1 of 9 of the report Unauthenticated RCE to Root: the cover, with the title, the target, the scope and the overall risk rated critical" loading="eager" decoding="async" fetchpriority="high"></a></li>
+      <li id="p2"><a class="doc-page" href="assets/report-pages/unauthenticated-rce-to-root/page-02.webp?v=f23684d13a" target="_blank" rel="noopener"><img src="assets/report-pages/unauthenticated-rce-to-root/page-02.webp?v=f23684d13a" width="1786" height="2526" alt="Page 2 of 9 of the report Unauthenticated RCE to Root: the document control table and the table of contents for sections 1 to 9" loading="eager" decoding="async"></a></li>
+      <li id="p3"><a class="doc-page" href="assets/report-pages/unauthenticated-rce-to-root/page-03.webp?v=f3ea8aaeed" target="_blank" rel="noopener"><img src="assets/report-pages/unauthenticated-rce-to-root/page-03.webp?v=f3ea8aaeed" width="1786" height="2526" alt="Page 3 of 9 of the report Unauthenticated RCE to Root: scope and rules of engagement, the testing methodology and the risk rating definitions" loading="lazy" decoding="async"></a></li>
+      <li id="p4"><a class="doc-page" href="assets/report-pages/unauthenticated-rce-to-root/page-04.webp?v=36cff77676" target="_blank" rel="noopener"><img src="assets/report-pages/unauthenticated-rce-to-root/page-04.webp?v=36cff77676" width="1786" height="2526" alt="Page 4 of 9 of the report Unauthenticated RCE to Root: the findings summary table, critical 9.8 and high 7.8, and the opening of Finding 6.1 with its CVSS vector" loading="lazy" decoding="async"></a></li>
+      <li id="p5"><a class="doc-page" href="assets/report-pages/unauthenticated-rce-to-root/page-05.webp?v=e75795a01f" target="_blank" rel="noopener"><img src="assets/report-pages/unauthenticated-rce-to-root/page-05.webp?v=e75795a01f" width="1786" height="2526" alt="Page 5 of 9 of the report Unauthenticated RCE to Root: evidence for Finding 6.1, the upload request that placed a .phtml web shell, the command output from it, and the criteria the finding is judged against" loading="lazy" decoding="async"></a></li>
+      <li id="p6"><a class="doc-page" href="assets/report-pages/unauthenticated-rce-to-root/page-06.webp?v=a6a0aa2e8c" target="_blank" rel="noopener"><img src="assets/report-pages/unauthenticated-rce-to-root/page-06.webp?v=a6a0aa2e8c" width="1786" height="2526" alt="Page 6 of 9 of the report Unauthenticated RCE to Root: the end of Finding 6.1 with its impact and recommendation, and the start of Finding 6.2 on the SUID systemctl escalation" loading="lazy" decoding="async"></a></li>
+      <li id="p7"><a class="doc-page" href="assets/report-pages/unauthenticated-rce-to-root/page-07.webp?v=c57c7904cc" target="_blank" rel="noopener"><img src="assets/report-pages/unauthenticated-rce-to-root/page-07.webp?v=c57c7904cc" width="1786" height="2526" alt="Page 7 of 9 of the report Unauthenticated RCE to Root: evidence for Finding 6.2, the SUID enumeration, the unit file written to /tmp and the systemctl call that loaded it" loading="lazy" decoding="async"></a></li>
+      <li id="p8"><a class="doc-page" href="assets/report-pages/unauthenticated-rce-to-root/page-08.webp?v=fd0d470eae" target="_blank" rel="noopener"><img src="assets/report-pages/unauthenticated-rce-to-root/page-08.webp?v=fd0d470eae" width="1786" height="2526" alt="Page 8 of 9 of the report Unauthenticated RCE to Root: the attack chain in five steps, and the remediation roadmap" loading="lazy" decoding="async"></a></li>
+      <li id="p9"><a class="doc-page" href="assets/report-pages/unauthenticated-rce-to-root/page-09.webp?v=94e940c4f8" target="_blank" rel="noopener"><img src="assets/report-pages/unauthenticated-rce-to-root/page-09.webp?v=94e940c4f8" width="1786" height="2526" alt="Page 9 of 9 of the report Unauthenticated RCE to Root: the conclusion and Appendix A, the tools used in the test" loading="lazy" decoding="async"></a></li>
     </ol>
   </section>
   <div class="art-end">
@@ -158,11 +158,11 @@
       <p class="stamp">Last updated <time datetime="2026-12-22">22 Dec 2026</time></p>
     <span>&copy; 2026 Ahmed Mahmoud</span>
     <a href="index.html">Home</a>
-    <a target="_blank" rel="noopener noreferrer" href="resume.pdf">CV</a>
+    <a target="_blank" rel="noopener noreferrer" href="resume.pdf?v=176fba2ad5">CV</a>
     <span class="sp"><button class="kbtn" type="button" data-cmdk><kbd>&#8984;K</kbd> search</button></span>
   </footer>
 </main>
 <button class="up" type="button" aria-label="Back to top">&#8593;</button>
-<script src="v2.js" defer></script>
+<script src="v2.js?v=408e70c8cc" defer></script>
 </body>
 </html>

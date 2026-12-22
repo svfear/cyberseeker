@@ -544,10 +544,10 @@ body{padding:0!important;margin:0!important;max-width:none!important}
 .rep-thumb:hover,.rep-thumb:focus-visible{border-color:var(--acc)}
 /* the site's .ent rule drops to two columns at 820px; a report card keeps its
    three columns until the phone breakpoint, so the cover stays beside the text */
-@media (min-width:641px) and (max-width:820px){
+@media (min-width:700px) and (max-width:820px){
   .ent--rep{grid-template-columns:2.8rem 9rem minmax(0,1fr)}
 }
-@media (max-width:640px){
+@media (max-width:699px){
   /* phone: the card stacks, with the cover across the full content column.
      The 2:1 box crops the page at 35%, which lands just below the cover
      subtitle at any width, so the crop reads as deliberate and the card
