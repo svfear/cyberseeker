@@ -135,7 +135,7 @@
 .p-caps .caps{display:flex;flex-direction:column;gap:.85rem}
 .caps b a{color:var(--tx);text-decoration:none}
 .caps b a:hover{color:var(--acc)}
-.cap-tk{display:grid;grid-template-columns:6.4rem minmax(0,1fr);gap:.12rem .7rem;margin:.4rem 0 0}
+.cap-tk{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:.12rem .7rem;margin:.4rem 0 0}
 .cap-tk dt{font-family:var(--mono);font-size:.58rem;letter-spacing:.11em;text-transform:uppercase;color:var(--tx-3);opacity:.75}
 .cap-tk dd{margin:0;font-family:var(--mono);font-size:.62rem;letter-spacing:.04em;color:var(--acc);opacity:.9}
 .cap-tl{display:block;margin-top:.28rem;font-family:var(--mono);font-style:normal;font-size:.6rem;letter-spacing:.11em;text-transform:uppercase;color:var(--acc);opacity:.85}
