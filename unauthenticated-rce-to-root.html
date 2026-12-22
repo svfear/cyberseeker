@@ -83,13 +83,13 @@
 
 <main class="wrap">
   <div class="art-top">
-    <p class="crumb"><a href="reports.html">Report samples</a><span>/</span>Lab environment</p>
+    <p class="crumb"><a href="reports.html">Report samples</a><span>/</span>Simulated engagement</p>
     <h1 class="art-title">Unauthenticated RCE to Root: File Upload and SUID Privilege Escalation</h1>
     <p class="art-stand">A penetration test report on an internal web application: an upload handler that accepts and executes PHP with no authentication, and a SUID systemctl binary that carries the resulting foothold to root.</p>
     <dl class="art-meta">
       <div><dt>Document</dt><dd>Report<small>v1.0, final</small></dd></div>
-      <div><dt>Format</dt><dd>PDF, 9 pages<small>51 KB</small></dd></div>
-      <div><dt>Environment</dt><dd>Isolated lab<small>Not client work</small></dd></div>
+      <div><dt>Format</dt><dd>PDF, 9 pages<small>108 KB</small></dd></div>
+      <div><dt>Environment</dt><dd>Isolated lab<small>No client data</small></dd></div>
       <div><dt>Findings</dt><dd>Two<small>Critical 9.8 &middot; High 7.8</small></dd></div>
       <div><dt>Tested</dt><dd>22 Dec 2026<small>Single session</small></dd></div>
       <div><dt>Author</dt><dd>Ahmed Mahmoud<small>Tester and author</small></dd></div>
@@ -112,16 +112,16 @@
 
     <article class="art-body">
     <section class="cs" aria-label="Environment and disclosure">
-      <p class="cs-k"><span>Lab environment</span><span class="cs-meta">Not a client engagement</span></p>
+      <p class="cs-k"><span>Simulated engagement</span><span class="cs-meta">Not a client engagement</span></p>
       <div class="cs-list">
-        <div><dt>Tested in</dt><dd><strong>An isolated lab network.</strong> A deliberately vulnerable practice machine from a public lab platform, stood up for the exercise. No client, no client system and no production data were involved at any point.</dd></div>
-        <div><dt>Not</dt><dd>A client engagement, and not a redacted version of one. Nothing in this report comes from paid or confidential work.</dd></div>
+        <div><dt>Tested in</dt><dd><strong>An isolated lab network.</strong> The target is the Vulnversity room on TryHackMe, a deliberately vulnerable practice machine stood up for the exercise. No client, production system or client data was involved at any point.</dd></div>
+        <div><dt>Run as</dt><dd>A full engagement end to end, following the same process as client work: scoping, testing, evidence, findings and remediation.</dd></div>
         <div><dt>Published as</dt><dd>A sample of how I write a report: the structure, the evidence behind each finding, and the remediation order.</dd></div>
       </div>
     </section>
 
     <h2>The engagement</h2>
-    <p>One internal web application on a single lab host, tested black-box in one session, with the scope set before anything was sent: the upload function first, then whatever host-level access that upload produced. The document states its own scope, rules of engagement and rating scale before it reaches a finding.</p>
+    <p>One internal web application on a single TryHackMe lab host, tested black-box in one session, with the scope set before anything was sent: the upload function first, then whatever host-level access that upload produced. The document states its own scope, rules of engagement and rating scale before it reaches a finding.</p>
 
     <h2>What the document contains</h2>
     <ul>

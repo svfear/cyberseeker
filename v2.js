@@ -31,7 +31,7 @@
     { g: 'Write-ups', t: 'Web penetration testing methodology', h: 'web-pen-methedology.html', k: 'notes', kw: 'methodology recon subfinder nuclei arjun sqlmap wordpress workflow' },
     { g: 'Write-ups', t: 'Learning cybersecurity: a getting started guide', h: 'learn-cybersec.html', k: 'notes', kw: 'beginner guide learning career start' },
 
-    { g: 'Reports', t: 'Unauthenticated RCE to root: file upload and SUID privilege escalation (lab)', h: 'unauthenticated-rce-to-root.html', k: 'page', kw: 'report sample penetration test file upload phtml rce suid systemctl privilege escalation root lab' },
+    { g: 'Reports', t: 'Unauthenticated RCE to root: file upload and SUID privilege escalation (TryHackMe)', h: 'unauthenticated-rce-to-root.html', k: 'page', kw: 'report sample penetration test file upload phtml rce suid systemctl privilege escalation root lab' },
     { g: 'Reports', t: 'Unauthenticated RCE to root: report PDF, 9 pages', h: 'unauthenticated-rce-to-root-report.pdf', k: 'pdf', kw: 'report pdf download sample penetration test file upload rce privilege escalation' },
 
     { g: 'Elsewhere', t: 'TrazTech credential: TT-ASSOC-2026-0051 (verify)', h: 'https://associate.traztech.ca/verify/TT-ASSOC-2026-0051', k: 'verify', kw: 'traztech credential verify associate contractor' },
