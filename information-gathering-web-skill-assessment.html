@@ -4,6 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HTB Write-up | Information Gathering - Web Edition | SVFEAR</title>
+<meta name="description" content="HTB Academy Information Gathering (Web Edition) skills assessment: the enumeration path, the findings, and how each one was reached.">
+<link rel="canonical" href="https://svfear.github.io/cyberseeker/information-gathering-web-skill-assessment.html">
+<meta property="og:site_name" content="Ahmed Mahmoud (svfear)">
+<meta property="og:title" content="HTB Write-up | Information Gathering - Web Edition">
+<meta property="og:description" content="HTB Academy Information Gathering (Web Edition) skills assessment: the enumeration path, the findings, and how each one was reached.">
+<meta property="og:image" content="https://svfear.github.io/cyberseeker/og-card.png?v=39914ea487">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://svfear.github.io/cyberseeker/information-gathering-web-skill-assessment.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HTB Write-up | Information Gathering - Web Edition">
+<meta name="twitter:description" content="HTB Academy Information Gathering (Web Edition) skills assessment: the enumeration path, the findings, and how each one was reached.">
+<meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-card.png?v=39914ea487">
     <style>
 /* legacy page classes remapped onto the site tokens; the old palette is gone */
 body { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
@@ -24,7 +38,6 @@ main { max-width: 70ch; margin: 0 auto; }
 </style>
   <!-- Article theme: matches the main site palette -->
   <!-- Shared interactions: scroll progress, section tracking, reveals, counters, copy controls, and write-up search/filters -->
-
 <!-- ===== SVFEAR REBRAND PREVIEW LAYER ===== -->
 <style id="svfear-brand">
 .nav-logo,.site-bar-logo,.foot-brand{display:inline-flex;align-items:center;gap:.6rem;letter-spacing:.16em;font-weight:700}
@@ -44,23 +57,10 @@ main { max-width: 70ch; margin: 0 auto; }
   <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
-  <meta name="description" content="HTB Academy Information Gathering (Web Edition) skills assessment write-up.">
-  <link rel="canonical" href="https://svfear.github.io/cyberseeker/information-gathering-web-skill-assessment.html">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://svfear.github.io/cyberseeker/"},{"@type":"ListItem","position":2,"name":"Write-ups","item":"https://svfear.github.io/cyberseeker/writeups.html"},{"@type":"ListItem","position":3,"name":"HTB Write-up","item":"https://svfear.github.io/cyberseeker/information-gathering-web-skill-assessment.html"}]}</script>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="article.css">
 <link rel="stylesheet" href="v2.css">
-<meta property="og:title" content="HTB Write-up | Information Gathering - Web Edition | SVFEAR">
-<meta property="og:description" content="HTB Academy Information Gathering (Web Edition) skills assessment write-up. Last updated 22 Dec 2026.">
-<meta property="og:image" content="https://svfear.github.io/cyberseeker/og-image.jpg?v=a6da8c3fe6">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:url" content="https://svfear.github.io/cyberseeker/information-gathering-web-skill-assessment.html">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="HTB Write-up | Information Gathering - Web Edition | SVFEAR">
-<meta name="twitter:description" content="HTB Academy Information Gathering (Web Edition) skills assessment write-up. Last updated 22 Dec 2026.">
-<meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-image.jpg?v=a6da8c3fe6">
 <link rel="stylesheet" href="nav.css">
 </head>
 <body>
@@ -114,7 +114,6 @@ main { max-width: 70ch; margin: 0 auto; }
     <a target="_blank" rel="noopener noreferrer" class="bar-cv" href="resume.pdf">CV</a>
   </div>
 </header>
-
 <main class="wrap">
   <div class="art-top">
     <p class="crumb"><a href="writeups.html">Write-ups</a><span>/</span>HTB Academy</p>
@@ -129,13 +128,11 @@ main { max-width: 70ch; margin: 0 auto; }
       <div><dt>Evidence</dt><dd>Screenshots</dd></div>
     </dl>
   </div>
-
   <div class="art-layout">
     <aside class="toc" id="toc" aria-label="Contents"></aside>
     <article class="art-body">
 <p class="author">By: Svfear</p>
     </header>
-
     <div class="container" role="main">
         
         <div class="card">
@@ -145,7 +142,6 @@ main { max-width: 70ch; margin: 0 auto; }
             <pre><code># Command used:
 echo "10.129.x.x  inlanefreight.htb" | sudo tee -a /etc/hosts</code></pre>
         </div>
-
         <div class="card">
             <h2>WHOIS Record Enumeration</h2>
             <p>Passive reconnaissance began with a WHOIS lookup. The goal was to extract organizational data and registrar details. Specifically, I needed to identify the <strong>IANA ID</strong>, which provides insight into the domain's registrar and management history.</p>
@@ -153,13 +149,11 @@ echo "10.129.x.x  inlanefreight.htb" | sudo tee -a /etc/hosts</code></pre>
             <img src="assets/whois-id.png" alt="Screenshot: WHOIS output highlighting the Registrar IANA ID" class="step-img">
             <p>The IANA ID was successfully located within the registrar information block, completing the initial footprinting requirements.</p>
         </div>
-
         <div class="card">
             <h2>Infrastructure & Technology Fingerprinting</h2>
             <p>To understand the attack surface, I performed technology fingerprinting using <code>whatweb</code>. Identifying the backend technologies helps in choosing the right exploits or discovery wordlists. The scan confirmed the target utilizes an <strong>nginx</strong> web server.</p>
             <img src="assets/whatweb.png" alt="Screenshot: WhatWeb scan results showing nginx server version" class="step-img">
         </div>
-
         <div class="card">
             <h2>Virtual Host (Vhost) Discovery</h2>
             <p>Standard web crawling on the main domain yielded limited results. I pivoted to Virtual Host brute-forcing to find subdomains that might be hosted on the same server but not indexed by public DNS. This led to the discovery of <code>web1337.inlanefreight.htb</code>.</p>
@@ -169,7 +163,6 @@ echo "10.129.x.x  inlanefreight.htb" | sudo tee -a /etc/hosts</code></pre>
             <img src="assets/robots-curl.png" alt="Screenshot: Curled robots.txt revealing the admin directory" class="step-img">
             <div class="info-box">Extracted the first administrative API key from the newly discovered directory.</div>
         </div>
-
         <div class="card">
             <h2>Automated Crawling & Deep Enumeration</h2>
             <p>The final objective required a deeper dive to locate sensitive contact information. An initial crawl with <code>ReconSpider.py</code> on the <code>web1337</code> subdomain came back empty, indicating that the target data was likely nested deeper within a dev environment.</p>
@@ -184,14 +177,12 @@ echo "10.129.x.x  inlanefreight.htb" | sudo tee -a /etc/hosts</code></pre>
         </div>
     </article>
   </div>
-
   <div class="art-end">
     <a class="btn" href="htb-footprinting-lab-medium.html">&larr; Footprinting Lab, Medium</a>
     <a class="btn pri" href="cowboyhacker.html">CowBoyHacker &rarr;</a>
     <span class="sp"></span>
     <a class="btn" href="index.html#contact">Contact</a>
   </div>
-
   <footer class="foot">
       <p class="stamp">Last updated <time datetime="2026-12-22">22 Dec 2026</time></p>
     <span>&copy; 2026 Ahmed Mahmoud</span>
@@ -200,7 +191,6 @@ echo "10.129.x.x  inlanefreight.htb" | sudo tee -a /etc/hosts</code></pre>
     <span class="sp"><button class="kbtn" type="button" data-cmdk><kbd>&#8984;K</kbd> search</button></span>
   </footer>
 </main>
-
 <button class="up" type="button" aria-label="Back to top">&#8593;</button>
 <script src="v2.js" defer></script>
 </body>

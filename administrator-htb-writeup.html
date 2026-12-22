@@ -4,8 +4,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Administrator: Hack The Box Medium Windows Write-up | SVFEAR</title>
-    <meta name="description" content="Hack The Box Administrator (Medium, Windows AD): full write-up from a supplied low-privilege account to full domain compromise. Solved 16 Apr 2025, machine rank #6491, 845 XP. Flags and recovered passwords are redacted."/>
-  <link rel="canonical" href="https://svfear.github.io/cyberseeker/administrator-htb-writeup.html"/>
+<meta name="description" content="HTB Administrator (Windows AD): one low-privilege account to domain compromise via ACL abuse, kerberoast and DCSync. Flags redacted.">
+<link rel="canonical" href="https://svfear.github.io/cyberseeker/administrator-htb-writeup.html">
+<meta property="og:site_name" content="Ahmed Mahmoud (svfear)">
+<meta property="og:title" content="Administrator: Hack The Box Medium Windows Write-up">
+<meta property="og:description" content="HTB Administrator (Windows AD): one low-privilege account to domain compromise via ACL abuse, kerberoast and DCSync. Flags redacted.">
+<meta property="og:image" content="https://svfear.github.io/cyberseeker/og-card.png?v=39914ea487">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://svfear.github.io/cyberseeker/administrator-htb-writeup.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Administrator: Hack The Box Medium Windows Write-up">
+<meta name="twitter:description" content="HTB Administrator (Windows AD): one low-privilege account to domain compromise via ACL abuse, kerberoast and DCSync. Flags redacted.">
+<meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-card.png?v=39914ea487">
   <meta name="theme-color" content="#0a0a0a"/>
   <meta property="article:author" content="Ahmed Mahmoud"/>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Administrator: Hack The Box Medium Windows Write-up","description":"Hack The Box Administrator (Medium, Windows AD): full write-up. Solved 16 Apr 2025, machine rank #6491, 845 XP. Flags are redacted.","author":{"@type":"Person","name":"Ahmed Mahmoud","alternateName":"Svfear","url":"https://svfear.github.io/cyberseeker/"},"mainEntityOfPage":"https://svfear.github.io/cyberseeker/administrator-htb-writeup.html","about":{"@type":"Thing","name":"Hack The Box Administrator (Medium Windows)"},"datePublished":"2026-12-01","dateModified":"2026-12-01"}</script>
@@ -74,7 +86,6 @@
     footer {margin-top:26px;color:var(--muted);font-size:13px;}
     .tag {display:inline-block;background:rgba(231,76,60,0.12);color:var(--muted);padding:6px 8px;border-radius:8px;margin-right:8px;font-size:12px;}
   
-
 .hero{position:relative;overflow:hidden;border:1px solid #2a2a2a;border-left:3px solid #e74c3c;background:radial-gradient(120% 140% at 85% 0%,rgba(231,76,60,.22),transparent 55%),linear-gradient(180deg,#121212,#0b0b0b);padding:clamp(18px,4vw,34px);margin:0 0 22px}
 .hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%);pointer-events:none}
 .hero-in{position:relative;display:flex;gap:clamp(14px,3vw,28px);align-items:center}
@@ -109,7 +120,6 @@ pre{max-width:100%}
 .container,.card{min-width:0}
 @media(max-width:520px){.hero-in{flex-direction:column;align-items:flex-start}.ach-card{flex:1 1 100%;display:block;max-width:560px}.ach-card img{width:100%;height:auto;margin:0;border:1px solid #2a2a2a;border-radius:6px;box-shadow:none;display:block}
 .ach-badge{width:112px;height:112px}}
-
 .sv-graph{margin:18px 0 6px;border:1px solid #2a2a2a;border-left:3px solid #e74c3c;border-radius:10px;background:#0d0d0d;padding:18px;font-family:'Share Tech Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
 .sv-graph-head{display:flex;justify-content:space-between;align-items:baseline;color:#e74c3c;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
 .sv-graph-head .sv-brand{color:#5a5a5a;font-size:11px;letter-spacing:.2em}
@@ -121,7 +131,6 @@ pre{max-width:100%}
 .sv-dn{color:#e74c3c;font-size:12px;padding-top:1px}
 .sv-dt{color:#a8a8a8;font-size:12.5px;line-height:1.55}
 .sv-dt code{color:#d6d6d6;background:#161616;padding:1px 5px;border-radius:4px;font-size:11.5px}
-
 .sv-stack{display:none}
 @media(max-width:560px){
 .sv-ascii{display:none}
@@ -131,7 +140,6 @@ pre{max-width:100%}
 .sv-node .dim{display:block;color:#5a5a5a;font-size:11px;margin-top:2px}
 .sv-edge{color:#e74c3c;font-size:11.5px;padding:5px 0 5px 16px}
 .sv-edge::before{content:"↓";margin-right:8px;color:#e74c3c}
-
 .draft-content pre.term{position:relative}
 .draft-content pre.term code .p{color:#e74c3c;font-weight:700}
 .draft-content pre.term code .c{color:#5a5a5a}
@@ -140,7 +148,6 @@ pre{max-width:100%}
 .sv-table th{color:#e74c3c;font:11px 'Share Tech Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;text-align:left;padding:6px 10px;border-bottom:2px solid #e74c3c}
 .sv-table td{color:#c9c9c9;padding:7px 10px;border-bottom:1px solid #222;vertical-align:top}
 .sv-table td code{color:#d6d6d6;background:#161616;padding:1px 5px;border-radius:4px;font-size:12px}
-
     pre{scrollbar-width:thin;scrollbar-color:#7b241c #0d0d0d}
     pre::-webkit-scrollbar{height:8px;width:8px}
     pre::-webkit-scrollbar-track{background:#0d0d0d}
@@ -161,9 +168,7 @@ p a,li a,td a{overflow-wrap:anywhere;word-break:break-word}
 .diagram{background:var(--code-bg);border:1px solid #2a2a2a;border-left:3px solid #e74c3c;border-radius:10px;padding:16px 18px;font:13px/1.6 'Share Tech Mono',ui-monospace,monospace;color:#d6d6d6;overflow:auto;max-width:100%}
 .diagram .dl{color:#e74c3c}
 </style>
-
 <!-- ===== SVFEAR REBRAND PREVIEW LAYER ===== -->
-
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -173,21 +178,9 @@ p a,li a,td a{overflow-wrap:anywhere;word-break:break-word}
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://svfear.github.io/cyberseeker/"},{"@type":"ListItem","position":2,"name":"Write-ups","item":"https://svfear.github.io/cyberseeker/writeups.html"},{"@type":"ListItem","position":3,"name":"Administrator: Hack The Box Medium Windows Write-up","item":"https://svfear.github.io/cyberseeker/administrator-htb-writeup.html"}]}</script>
-
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="article.css">
 <link rel="stylesheet" href="v2.css">
-<meta property="og:title" content="Administrator: Hack The Box Medium Windows Write-up | SVFEAR">
-<meta property="og:description" content="Hack The Box Administrator (Medium, Windows AD): full write-up from a supplied low-privilege account to full domain compromise. Solved 16 Apr 2025, machine rank #6491, 845 XP. Flags and recovered p... Last updated 22 Dec 2026.">
-<meta property="og:image" content="https://svfear.github.io/cyberseeker/og-image.jpg?v=a6da8c3fe6">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:url" content="https://svfear.github.io/cyberseeker/administrator-htb-writeup.html">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Administrator: Hack The Box Medium Windows Write-up | SVFEAR">
-<meta name="twitter:description" content="Hack The Box Administrator (Medium, Windows AD): full write-up from a supplied low-privilege account to full domain compromise. Solved 16 Apr 2025, machine rank #6491, 845 XP. Flags and recovered p... Last updated 22 Dec 2026.">
-<meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-image.jpg?v=a6da8c3fe6">
 <link rel="stylesheet" href="nav.css">
 </head>
 <body>
@@ -240,7 +233,6 @@ p a,li a,td a{overflow-wrap:anywhere;word-break:break-word}
     <a target="_blank" rel="noopener noreferrer" class="bar-cv" href="resume.pdf">CV</a>
   </div>
 </header>
-
 <div class="pbar"></div>
 <main class="wrap">
   <div class="art-top">
@@ -256,7 +248,6 @@ p a,li a,td a{overflow-wrap:anywhere;word-break:break-word}
       <div><dt>Evidence</dt><dd>Attack-path graph<small>Findings table</small></dd></div>
     </dl>
   </div>
-
   <div class="art-layout">
     <aside class="toc" id="toc" aria-label="Contents"></aside>
     <article class="art-body">
@@ -331,7 +322,6 @@ p a,li a,td a{overflow-wrap:anywhere;word-break:break-word}
 <div class="sv-legend">[host / DC] &nbsp; {creds store} &nbsp; (domain account)</div>
 <div class="sv-d"><div class="sv-dn">01</div><div class="sv-dt">Supplied credentials for <code>olivia</code> + time sync enable Kerberos domain enumeration (ldeep, bloodhound-python).</div></div><div class="sv-d"><div class="sv-dn">02</div><div class="sv-dt"><code>GenericAll</code> on michael: targeted kerberoast does not crack and shadow credentials fail (the KDC rejects PKINIT), so reset his password directly over SMB/RPC.</div></div><div class="sv-d"><div class="sv-dn">03</div><div class="sv-dt">michael can force-change benjamin's password.</div></div><div class="sv-d"><div class="sv-dn">04</div><div class="sv-dt">benjamin's FTP access exposes <code>Backup.psafe3</code> (Password Safe v3); hashcat cracks the master password.</div></div><div class="sv-d"><div class="sv-dn">05</div><div class="sv-dt">Exported entries spray into valid credentials for <code>emily</code> &rarr; WinRM shell + <code>user.txt</code>.</div></div><div class="sv-d"><div class="sv-dn">06</div><div class="sv-dt">emily's <code>GenericWrite</code> on ethan enables a targeted kerberoast; cracking the TGS yields ethan, whose <code>DCSync</code> rights dump the domain.</div></div>
 </div>
-
       </div>
     </section>
     <section class="cs" aria-label="Case study record">
@@ -349,7 +339,6 @@ p a,li a,td a{overflow-wrap:anywhere;word-break:break-word}
     <div><dt>Lessons</dt><dd>The page&rsquo;s own takeaway: excessive AD permissions, sensitive files on open shares and crackable service-account passwords are everyday findings in real estates. No CVE appears anywhere in this path.</dd></div>
   </dl>
 </section>
-
 <section id="s2" class="card">
       <h2>1. Reconnaissance &amp; initial enumeration</h2>
       <div class="draft-content">
@@ -472,14 +461,12 @@ ethan holds DCSync privileges over the domain.</code></pre>
     </section>
     </article>
   </div>
-
   <div class="art-end">
     <a class="btn" href="hextree-android-reverse-engineering.html">&larr; Hidden activities</a>
     <a class="btn pri" href="smarthire-htb-writeup.html">SmartHire &rarr;</a>
     <span class="sp"></span>
     <a class="btn" href="index.html#contact">Contact</a>
   </div>
-
   <footer class="foot">
       <p class="stamp">Last updated <time datetime="2026-12-22">22 Dec 2026</time></p>
           <span>&copy; 2026 Ahmed Mahmoud</span>
@@ -488,7 +475,6 @@ ethan holds DCSync privileges over the domain.</code></pre>
     <span class="sp"><button class="kbtn" type="button" data-cmdk><kbd>&#8984;K</kbd> search</button></span>
   </footer>
 </main>
-
 <button class="up" type="button" aria-label="Back to top">&#8593;</button>
 <script src="v2.js" defer></script>
 </body>

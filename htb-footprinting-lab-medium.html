@@ -4,6 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>From an Exposed NFS Share to Database Compromise | SVFEAR</title>
+<meta name="description" content="HTB Academy Footprinting Lab (Medium): from an exposed NFS share to database compromise, step by step.">
+<link rel="canonical" href="https://svfear.github.io/cyberseeker/htb-footprinting-lab-medium.html">
+<meta property="og:site_name" content="Ahmed Mahmoud (svfear)">
+<meta property="og:title" content="From an Exposed NFS Share to Database Compromise">
+<meta property="og:description" content="HTB Academy Footprinting Lab (Medium): from an exposed NFS share to database compromise, step by step.">
+<meta property="og:image" content="https://svfear.github.io/cyberseeker/og-card.png?v=39914ea487">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://svfear.github.io/cyberseeker/htb-footprinting-lab-medium.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="From an Exposed NFS Share to Database Compromise">
+<meta name="twitter:description" content="HTB Academy Footprinting Lab (Medium): from an exposed NFS share to database compromise, step by step.">
+<meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-card.png?v=39914ea487">
     <style>
 /* legacy page classes remapped onto the site tokens; the old palette is gone */
 body { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
@@ -24,7 +38,6 @@ main { max-width: 70ch; margin: 0 auto; }
 </style>
   <!-- Article theme: matches the main site palette -->
   <!-- Shared interactions: scroll progress, section tracking, reveals, counters, copy controls, and write-up search/filters -->
-
 <!-- ===== SVFEAR REBRAND PREVIEW LAYER ===== -->
 <style id="svfear-brand">
 .nav-logo,.site-bar-logo,.foot-brand{display:inline-flex;align-items:center;gap:.6rem;letter-spacing:.16em;font-weight:700}
@@ -44,23 +57,10 @@ main { max-width: 70ch; margin: 0 auto; }
   <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
-  <meta name="description" content="HTB Academy Footprinting Lab (Medium) write-up: from an exposed NFS share to database compromise.">
-  <link rel="canonical" href="https://svfear.github.io/cyberseeker/htb-footprinting-lab-medium.html">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://svfear.github.io/cyberseeker/"},{"@type":"ListItem","position":2,"name":"Write-ups","item":"https://svfear.github.io/cyberseeker/writeups.html"},{"@type":"ListItem","position":3,"name":"From an Exposed NFS Share to Database Compromise","item":"https://svfear.github.io/cyberseeker/htb-footprinting-lab-medium.html"}]}</script>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="article.css">
 <link rel="stylesheet" href="v2.css">
-<meta property="og:title" content="From an Exposed NFS Share to Database Compromise | SVFEAR">
-<meta property="og:description" content="HTB Academy Footprinting Lab (Medium) write-up: from an exposed NFS share to database compromise. Last updated 22 Dec 2026.">
-<meta property="og:image" content="https://svfear.github.io/cyberseeker/og-image.jpg?v=a6da8c3fe6">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:url" content="https://svfear.github.io/cyberseeker/htb-footprinting-lab-medium.html">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="From an Exposed NFS Share to Database Compromise | SVFEAR">
-<meta name="twitter:description" content="HTB Academy Footprinting Lab (Medium) write-up: from an exposed NFS share to database compromise. Last updated 22 Dec 2026.">
-<meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-image.jpg?v=a6da8c3fe6">
 <link rel="stylesheet" href="nav.css">
 </head>
 <body>
@@ -114,7 +114,6 @@ main { max-width: 70ch; margin: 0 auto; }
     <a target="_blank" rel="noopener noreferrer" class="bar-cv" href="resume.pdf">CV</a>
   </div>
 </header>
-
 <main class="wrap">
   <div class="art-top">
     <p class="crumb"><a href="writeups.html">Write-ups</a><span>/</span>HTB Academy</p>
@@ -129,7 +128,6 @@ main { max-width: 70ch; margin: 0 auto; }
       <div><dt>Evidence</dt><dd>Screenshots</dd></div>
     </dl>
   </div>
-
   <div class="art-layout">
     <aside class="toc" id="toc" aria-label="Contents"></aside>
     <article class="art-body">
@@ -142,7 +140,6 @@ main { max-width: 70ch; margin: 0 auto; }
     <div class="image-container">
         <img src="assets/nmap.png" alt="Nmap Scan Results showing open ports">
     </div>
-
     <h2>Phase 2: NFS Enumeration & Info Disclosure</h2>
     <p>Using <code>showmount -e</code>, I discovered an exported share named <code>/TechSupport</code> accessible by "everyone". After mounting it locally, I found a chat log (<code>ticket.txt</code>) containing a conversation between a developer and support.</p>
     
@@ -153,20 +150,16 @@ main { max-width: 70ch; margin: 0 auto; }
     <div class="image-container">
         <img src="assets/content.png" alt="Mounting the NFS Share locally">
     </div>
-
     <p>Let's read the contents of the directory:</p>
     
     <div class="image-container">
         <img src="assets/read.png" alt="Reading the ticket.txt file">
     </div>
-
     <div class="note-box">
         <strong>Key Finding:</strong> The log leaked a web config snippet for an SMTP server, including credentials for a user named <strong>"alex"</strong> (<code class="highlight">[redacted]</code>).
     </div>
-
     <h2>Phase 3: Lateral Movement (SMB)</h2>
     <p>With Alex's credentials, I moved to SMB enumeration using <code>smbclient</code> and found a <code>devshare</code>.</p>
-
     <div class="image-container">
         <img src="assets/smb.png" alt="SMB client enumeration">
     </div>
@@ -176,30 +169,22 @@ main { max-width: 70ch; margin: 0 auto; }
         <img src="assets/cred.png" alt="Accessing devshare files">
         
     </div>
-
     <p>Going through the files turned up another set of credentials: <code>sa:[redacted]</code></p>
-
     <h2>Phase 4: Gaining GUI Access & Database Pillage</h2>
     <p>Further investigation led me to use <strong>xfreerdp</strong> to gain a GUI session on the target.</p>
-
     <div class="image-container">
         <img src="assets/gui.png" alt="Running xfreerdp command">
     </div>
-
     <div class="image-container">
         <img src="assets/run.png" alt="Successful RDP Session">
     </div>
-
     <div class="note-box">
         <strong>Note:</strong> While opening Microsoft SQL Server, I used "Run as administrator" utilizing the previously discovered credentials: <code>sa:[redacted]</code>.
     </div>
-
     <p>Once inside, I noticed <strong>Microsoft SQL Server Management Studio (SSMS)</strong>. Using the current session's privileges, I accessed the <code>accounts</code> database. Inside the <code>dbo.devsacc</code> table, I successfully retrieved the clear-text password for the target user <strong>HTB</strong>.</p>
-
     <div class="image-container">
         <img src="assets/flag.png" alt="SSMS Database dump showing clear-text passwords">
     </div>
-
     <div class="footer">
         <p>Documented for the CPTS Journey | SVFEAR</p>
     </div>
@@ -207,14 +192,12 @@ main { max-width: 70ch; margin: 0 auto; }
 <a href="index.html">← Back to Home</a>
     </article>
   </div>
-
   <div class="art-end">
     <a class="btn" href="htb-footprinting-lab-hard.html">&larr; Footprinting Lab, Hard</a>
     <a class="btn pri" href="information-gathering-web-skill-assessment.html">Information Gathering &rarr;</a>
     <span class="sp"></span>
     <a class="btn" href="index.html#contact">Contact</a>
   </div>
-
   <footer class="foot">
       <p class="stamp">Last updated <time datetime="2026-12-22">22 Dec 2026</time></p>
     <span>&copy; 2026 Ahmed Mahmoud</span>
@@ -223,7 +206,6 @@ main { max-width: 70ch; margin: 0 auto; }
     <span class="sp"><button class="kbtn" type="button" data-cmdk><kbd>&#8984;K</kbd> search</button></span>
   </footer>
 </main>
-
 <button class="up" type="button" aria-label="Back to top">&#8593;</button>
 <script src="v2.js" defer></script>
 </body>

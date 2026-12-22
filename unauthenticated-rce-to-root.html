@@ -4,9 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Unauthenticated RCE to Root: File Upload and SUID Privilege Escalation | Report sample | Ahmed Mahmoud (svfear)</title>
-<meta name="description" content="A penetration test report on an internal web application in an isolated lab: unauthenticated file upload to remote code execution, and SUID systemctl to root">
-<meta name="theme-color" content="#08080a">
+<meta name="description" content="Full penetration test report, not a walkthrough: file upload to RCE and SUID to root. Simulated engagement, isolated lab.">
 <link rel="canonical" href="https://svfear.github.io/cyberseeker/unauthenticated-rce-to-root.html">
+<meta property="og:site_name" content="Ahmed Mahmoud (svfear)">
+<meta property="og:title" content="Unauthenticated RCE to Root: File Upload and SUID Privilege Escalation">
+<meta property="og:description" content="Full penetration test report, not a walkthrough: file upload to RCE and SUID to root. Simulated engagement, isolated lab.">
+<meta property="og:image" content="https://svfear.github.io/cyberseeker/og-report.png?v=6637ff519a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://svfear.github.io/cyberseeker/unauthenticated-rce-to-root.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Unauthenticated RCE to Root: File Upload and SUID Privilege Escalation">
+<meta name="twitter:description" content="Full penetration test report, not a walkthrough: file upload to RCE and SUID to root. Simulated engagement, isolated lab.">
+<meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-report.png?v=6637ff519a">
+<meta name="theme-color" content="#08080a">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
   <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
@@ -14,17 +26,6 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="v2.css">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:title" content="Unauthenticated RCE to Root: File Upload and SUID Privilege Escalation">
-<meta property="og:description" content="A penetration test report from an isolated lab: unauthenticated file upload to remote code execution, and SUID systemctl to root. Published as a report sample.">
-<meta property="og:image" content="https://svfear.github.io/cyberseeker/og-image.jpg?v=a6da8c3fe6">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:url" content="https://svfear.github.io/cyberseeker/unauthenticated-rce-to-root.html">
-<meta property="og:type" content="article">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Unauthenticated RCE to Root: File Upload and SUID Privilege Escalation">
-<meta name="twitter:description" content="A penetration test report from an isolated lab: unauthenticated file upload to remote code execution, and SUID systemctl to root. Published as a report sample.">
-<meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-image.jpg?v=a6da8c3fe6">
 <link rel="stylesheet" href="nav.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://svfear.github.io/cyberseeker/"},{"@type":"ListItem","position":2,"name":"Report samples","item":"https://svfear.github.io/cyberseeker/reports.html"},{"@type":"ListItem","position":3,"name":"Unauthenticated RCE to Root","item":"https://svfear.github.io/cyberseeker/unauthenticated-rce-to-root.html"}]}</script>
 </head>
@@ -61,7 +62,6 @@
 <!-- end mobile nav -->
 <script src="nav-menu.js" defer></script>
 <div class="pbar"></div>
-
 <header class="bar">
   <div class="bar-in">
     <a class="brand" href="index.html" aria-label="Ahmed Mahmoud, home">
@@ -80,7 +80,6 @@
     <a target="_blank" rel="noopener noreferrer" class="bar-cv" href="resume.pdf">CV</a>
   </div>
 </header>
-
 <main class="wrap">
   <div class="art-top">
     <p class="crumb"><a href="reports.html">Report samples</a><span>/</span>Simulated engagement</p>
@@ -96,7 +95,6 @@
     </dl>
     <p style="margin:1.3rem 0 0"><a class="btn pri" href="unauthenticated-rce-to-root-report.pdf" download>Download the report &mdash; PDF, 9 pages</a></p>
   </div>
-
   <div class="art-layout">
     <aside class="toc" aria-label="Contents of the report">
       <p class="toc-k">In the report</p>
@@ -109,7 +107,6 @@
         <li><a href="unauthenticated-rce-to-root-report.pdf#page=9">Conclusion and tools</a></li>
       </ol>
     </aside>
-
     <article class="art-body">
     <section class="cs" aria-label="Environment and disclosure">
       <p class="cs-k"><span>Simulated engagement</span><span class="cs-meta">Not a client engagement</span></p>
@@ -119,10 +116,8 @@
         <div><dt>Published as</dt><dd>A sample of how I write a report: the structure, the evidence behind each finding, and the remediation order.</dd></div>
       </div>
     </section>
-
     <h2>The engagement</h2>
     <p>One internal web application on a single TryHackMe lab host, tested black-box in one session, with the scope set before anything was sent: the upload function first, then whatever host-level access that upload produced. The document states its own scope, rules of engagement and rating scale before it reaches a finding.</p>
-
     <h2>What the document contains</h2>
     <ul>
       <li>Two findings, each written as evidence, condition, criteria, risk and recommendation: an unauthenticated upload handler that executes PHP (Critical, 9.8) and a SUID <code>systemctl</code> binary (High, 7.8).</li>
@@ -130,17 +125,14 @@
       <li>The chain from an unauthenticated request to root, in five steps, and a remediation roadmap ordered by what breaks that chain first.</li>
       <li>The tools used, and the limits of what was tested.</li>
     </ul>
-
     <p>This page introduces the report. The report itself is the deliverable.</p>
     </article>
   </div>
-
   <div class="art-end">
     <a class="btn" href="reports.html">&larr; Report samples</a>
     <span class="sp"></span>
     <a class="btn" href="index.html#contact">Contact</a>
   </div>
-
   <footer class="foot">
       <p class="stamp">Last updated <time datetime="2026-12-22">22 Dec 2026</time></p>
     <span>&copy; 2026 Ahmed Mahmoud</span>
@@ -149,7 +141,6 @@
     <span class="sp"><button class="kbtn" type="button" data-cmdk><kbd>&#8984;K</kbd> search</button></span>
   </footer>
 </main>
-
 <button class="up" type="button" aria-label="Back to top">&#8593;</button>
 <script src="v2.js" defer></script>
 </body>

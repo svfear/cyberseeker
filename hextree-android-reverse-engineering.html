@@ -4,8 +4,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Reverse Engineering Android Apps: Hextree Write-up | SVFEAR</title>
-  <meta name="description" content="Hextree Reverse Engineering Android Apps and Research Device &amp; Emulator Setup course write-up: research device and emulator setup, adb, JADX static analysis, API key recovery, APK diffing and recovering a key from a JNI library. Completed 4 Dec 2026, 11/11 labs. Flags redacted."/>
-  <link rel="canonical" href="https://svfear.github.io/cyberseeker/hextree-android-reverse-engineering.html"/>
+<meta name="description" content="Hextree Android reversing: adb, JADX, an API key replayed by hand, APK diffing and a key pulled from a JNI library. 11/11 labs.">
+<link rel="canonical" href="https://svfear.github.io/cyberseeker/hextree-android-reverse-engineering.html">
+<meta property="og:site_name" content="Ahmed Mahmoud (svfear)">
+<meta property="og:title" content="Reverse Engineering Android Apps: Hextree Write-up">
+<meta property="og:description" content="Hextree Android reversing: adb, JADX, an API key replayed by hand, APK diffing and a key pulled from a JNI library. 11/11 labs.">
+<meta property="og:image" content="https://svfear.github.io/cyberseeker/og-card.png?v=39914ea487">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://svfear.github.io/cyberseeker/hextree-android-reverse-engineering.html">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reverse Engineering Android Apps: Hextree Write-up">
+<meta name="twitter:description" content="Hextree Android reversing: adb, JADX, an API key replayed by hand, APK diffing and a key pulled from a JNI library. 11/11 labs.">
+<meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-card.png?v=39914ea487">
   <meta name="theme-color" content="#0a0a0a"/>
   <meta property="article:published_time" content="2026-12-04"/>
   <meta property="article:author" content="Ahmed Mahmoud"/>
@@ -125,7 +137,6 @@ pre{max-width:100%}
 @media(max-width:520px){.hero-in{flex-direction:column;align-items:flex-start}.ach-card{flex:1 1 100%;display:block;max-width:560px}.ach-card img{width:100%;height:auto;margin:0;border:1px solid #2a2a2a;border-radius:6px;box-shadow:none;display:block}
 .ach-badge{width:112px;height:112px}}
 </style>
-
 <!-- ===== SVFEAR REBRAND PREVIEW LAYER ===== -->
 <style id="svfear-brand">
 .nav-logo,.site-bar-logo,.foot-brand{display:inline-flex;align-items:center;gap:.6rem;letter-spacing:.16em;font-weight:700}
@@ -149,17 +160,6 @@ pre{max-width:100%}
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="article.css">
 <link rel="stylesheet" href="v2.css">
-<meta property="og:title" content="Reverse Engineering Android Apps: Hextree Write-up | SVFEAR">
-<meta property="og:description" content="Hextree Reverse Engineering Android Apps and Research Device & Emulator Setup course write-up: research device and emulator setup, adb, JADX static analysis, API key recovery, APK diffing and recov... Last updated 22 Dec 2026.">
-<meta property="og:image" content="https://svfear.github.io/cyberseeker/og-image.jpg?v=a6da8c3fe6">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:url" content="https://svfear.github.io/cyberseeker/hextree-android-reverse-engineering.html">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Reverse Engineering Android Apps: Hextree Write-up | SVFEAR">
-<meta name="twitter:description" content="Hextree Reverse Engineering Android Apps and Research Device & Emulator Setup course write-up: research device and emulator setup, adb, JADX static analysis, API key recovery, APK diffing and recov... Last updated 22 Dec 2026.">
-<meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-image.jpg?v=a6da8c3fe6">
 <link rel="stylesheet" href="nav.css">
 </head>
 <body>
@@ -212,7 +212,6 @@ pre{max-width:100%}
     <a target="_blank" rel="noopener noreferrer" class="bar-cv" href="resume.pdf">CV</a>
   </div>
 </header>
-
 <div class="pbar"></div>
 <main class="wrap">
   <div class="art-top">
@@ -228,7 +227,6 @@ pre{max-width:100%}
       <div><dt>Evidence</dt><dd>Lab captures<small>Decompiled source</small></dd></div>
     </dl>
   </div>
-
   <div class="art-layout">
     <aside class="toc" id="toc" aria-label="Contents"></aside>
     <article class="art-body">
@@ -243,7 +241,6 @@ pre{max-width:100%}
     <p><strong>Environment:</strong> Android Emulator in Android Studio, physical device optional
 <strong>Path:</strong> Developer Mode &rarr; USB debugging &rarr; adb &rarr; hidden activity &rarr; JADX static analysis &rarr; API key from a string resource &rarr; manual API call &rarr; APK diffing &rarr; native library called from a custom app.</p>
 <hr />
-
     <section id="s1-1-research-device-amp-emulator-setup" class="card">
 <h2>1. Research Device &amp; Emulator Setup</h2>
 <p>A research device needs two switches, Developer Mode and USB debugging. It needs no root and no particular Android version. I ran every lab on this page on the Android Emulator in Android Studio, so the physical-device steps below are the course's procedure and untested by me.</p>
@@ -272,25 +269,19 @@ adb -s emulator-5554 shell    # the device with this specific serial number
 <h3>Commands used for managing apps</h3>
 <pre><code class="language-bash">adb install &lt;path to .apk&gt;
 # Install an APK from the command line. First step with any target app.
-
 adb shell pm list packages
 # All installed packages, system ones included. Useful to see everything on the device.
-
 adb shell pm list packages -3
 # Third party packages only. This is the one to use to find the app I just installed
 # without scrolling through system packages.
-
 adb shell pm clear &lt;package_name&gt;
 # Wipe the app's data without removing the app. Resets an app to a fresh state
 # between test runs.
-
 adb shell dumpsys package &lt;package_name&gt;
 # Information about a package, including its activities and permissions.
 # This is how a hidden activity gets found.
-
 adb shell am start &lt;package_name&gt;/&lt;activity_name&gt;
 # Start the named activity of the package, whether or not the app links to it.
-
 adb uninstall &lt;package_name&gt;
 # Remove the app. Also the cure for a signature mismatch, shown below.
 </code></pre>
@@ -412,10 +403,8 @@ User-Agent: HextreeForecastUSA/v4.x
 <h4>The InternetUtil class</h4>
 <p>The app side has to match the exported symbol exactly: package <code>io.hextree.weatherusa</code>, class <code>InternetUtil</code>, method <code>getKey</code>. A mismatch means the native function is never bound. <code>InternetUtil.java</code> loads the library, declares the native method and has one public method of my own, <code>solve()</code>, that returns the native call's result:</p>
 <pre><code class="language-java">package io.hextree.weatherusa;
-
 public class InternetUtil {
     private static native String getKey(String str);
-
     public static String solve() {
         System.loadLibrary("native-lib");
         return getKey("mo1ba1cybar8smart4sher1ff4securi");
@@ -426,7 +415,6 @@ public class InternetUtil {
 <h4>Calling it from MainActivity</h4>
 <p>The UI is Jetpack Compose. <code>MainActivity</code> (Kotlin) calls <code>InternetUtil.solve()</code> (Java) once in <code>onCreate</code> and shows the result in a <code>Text</code> composable, centred in a <code>Box</code> inside a <code>Scaffold</code>, at 24sp:</p>
 <pre><code class="language-kotlin">package io.hextree.weatherusa
-
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -441,15 +429,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.sp
 import io.hextree.weatherusa.ui.theme.PoCTheme
-
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-
         // 1. Call the Java method to get the flag
         val apiKey = InternetUtil.solve()
-
         setContent {
             PoCTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding -&gt;
@@ -507,7 +492,6 @@ class MainActivity : ComponentActivity() {
         </div>
       </div>
     </section>
-
     <section id="references" class="card">
       <h2>References</h2>
       <ul>
@@ -517,14 +501,12 @@ class MainActivity : ComponentActivity() {
     </section>
     </article>
   </div>
-
   <div class="art-end">
     <a class="btn" href="intent-attack-surface-writeup.html">&larr; Intent Attack Surface</a>
     <a class="btn pri" href="administrator-htb-writeup.html">Administrator &rarr;</a>
     <span class="sp"></span>
     <a class="btn" href="index.html#contact">Contact</a>
   </div>
-
   <footer class="foot">
       <p class="stamp">Last updated <time datetime="2026-12-22">22 Dec 2026</time></p>
     <span>&copy; 2026 Ahmed Mahmoud</span>
@@ -533,7 +515,6 @@ class MainActivity : ComponentActivity() {
     <span class="sp"><button class="kbtn" type="button" data-cmdk><kbd>&#8984;K</kbd> search</button></span>
   </footer>
 </main>
-
 <button class="up" type="button" aria-label="Back to top">&#8593;</button>
 <script src="v2.js" defer></script>
 </body>
