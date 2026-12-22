@@ -2,7 +2,7 @@
 
 Personal portfolio and write-up site for **Ahmed Mahmoud (svfear)** — Offensive Security Engineer.
 
-Live: https://svfear.github.io/cyberseeker/
+Live: https://svfear.github.io/
 
 ## What is here
 

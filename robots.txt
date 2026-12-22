@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://svfear.github.io/cyberseeker/sitemap.xml
+Sitemap: https://svfear.github.io/sitemap.xml

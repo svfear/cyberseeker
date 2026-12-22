@@ -5,24 +5,24 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Reverse Engineering Android Apps: Hextree Write-up | SVFEAR</title>
 <meta name="description" content="Hextree Android reversing: adb, JADX, an API key replayed by hand, APK diffing and a key pulled from a JNI library. 11/11 labs.">
-<link rel="canonical" href="https://svfear.github.io/cyberseeker/hextree-android-reverse-engineering.html">
+<link rel="canonical" href="https://svfear.github.io/hextree-android-reverse-engineering.html">
 <meta property="og:site_name" content="Ahmed Mahmoud (svfear)">
 <meta property="og:title" content="Reverse Engineering Android Apps: Hextree Write-up">
 <meta property="og:description" content="Hextree Android reversing: adb, JADX, an API key replayed by hand, APK diffing and a key pulled from a JNI library. 11/11 labs.">
-<meta property="og:image" content="https://svfear.github.io/cyberseeker/og-card.png?v=39914ea487">
+<meta property="og:image" content="https://svfear.github.io/og-card.png?v=39914ea487">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ahmed Mahmoud (svfear) card: portrait photograph, name, and offensive security associate at TrazTech.">
-<meta property="og:url" content="https://svfear.github.io/cyberseeker/hextree-android-reverse-engineering.html">
+<meta property="og:url" content="https://svfear.github.io/hextree-android-reverse-engineering.html">
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Reverse Engineering Android Apps: Hextree Write-up">
 <meta name="twitter:description" content="Hextree Android reversing: adb, JADX, an API key replayed by hand, APK diffing and a key pulled from a JNI library. 11/11 labs.">
-<meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-card.png?v=39914ea487">
+<meta name="twitter:image" content="https://svfear.github.io/og-card.png?v=39914ea487">
   <meta name="theme-color" content="#0a0a0a"/>
   <meta property="article:published_time" content="2026-12-04"/>
   <meta property="article:author" content="Ahmed Mahmoud"/>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Reverse Engineering Android Apps: Hextree Write-up", "description": "Hextree Reverse Engineering Android Apps and Research Device & Emulator Setup course write-up: research device and emulator setup, adb, JADX static analysis, API key recovery, APK diffing and recovering a key from a JNI library. Completed 4 Dec 2026, 11/11 labs. Flags redacted.", "datePublished": "2026-12-04", "author": {"@type": "Person", "name": "Ahmed Mahmoud", "alternateName": "Svfear", "url": "https://svfear.github.io/cyberseeker/"}, "mainEntityOfPage": "https://svfear.github.io/cyberseeker/hextree-android-reverse-engineering.html", "keywords": "Hextree, Android, reverse engineering, JADX, adb, mobile security, write-up"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Reverse Engineering Android Apps: Hextree Write-up", "description": "Hextree Reverse Engineering Android Apps and Research Device & Emulator Setup course write-up: research device and emulator setup, adb, JADX static analysis, API key recovery, APK diffing and recovering a key from a JNI library. Completed 4 Dec 2026, 11/11 labs. Flags redacted.", "datePublished": "2026-12-04", "author": {"@type": "Person", "name": "Ahmed Mahmoud", "alternateName": "Svfear", "url": "https://svfear.github.io/"}, "mainEntityOfPage": "https://svfear.github.io/hextree-android-reverse-engineering.html", "keywords": "Hextree, Android, reverse engineering, JADX, adb, mobile security, write-up"}</script>
   <style>
     :root {
       --bg:#07130b;

@@ -28,8 +28,8 @@ import argparse
 import pathlib
 import sys
 
-OLD_BASE = "https://svfear.github.io/cyberseeker/"
-NEW_BASE = "https://svfear.github.io/cyberseeker/"
+OLD_BASE = "https://svfear.github.io/"
+NEW_BASE = "https://svfear.github.io/"
 
 TEXT_SUFFIXES = {".html", ".xml", ".txt", ".md", ".json", ".css", ".js"}
 SKIP_DIRS = {".git", "node_modules"}
