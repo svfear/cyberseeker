@@ -495,3 +495,34 @@ body{padding:0!important;margin:0!important;max-width:none!important}
   .mf--card .mf-steps{gap:.6rem}
   .mf--card .mf-steps code{font-size:.64rem}
 }
+
+/* ============================================================
+   Case study record: the spine above each write-up body
+   ============================================================ */
+.cs{
+  border:1px solid var(--rule);background:var(--ink-2);
+  margin:0 0 clamp(1.6rem,3vw,2.4rem);
+}
+.cs-k{
+  display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:baseline;justify-content:space-between;
+  margin:0;padding:.55rem .95rem;border-bottom:1px solid var(--rule);
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tx-3);
+}
+.cs-meta{color:var(--tx-3);letter-spacing:.1em}
+.cs-list{margin:0;padding:0}
+.cs-list > div{
+  display:grid;grid-template-columns:minmax(6.2rem,7.6rem) minmax(0,1fr);
+  gap:0 1.1rem;padding:.62rem .95rem;border-top:1px solid var(--rule-2);
+}
+.cs-list > div:first-child{border-top:0}
+.cs-list dt{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--tx-3);padding-top:.22rem;
+}
+.cs-list dd{margin:0;font-size:.9rem;line-height:1.5;color:var(--tx-2)}
+.cs-list dd code{font-size:.85em}
+@media (max-width:700px){
+  .cs-list > div{grid-template-columns:1fr;gap:.18rem;padding:.75rem .9rem}
+  .cs-list dt{padding-top:0}
+  .cs-list dd{font-size:.92rem}
+}
