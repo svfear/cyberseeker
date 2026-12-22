@@ -526,3 +526,5 @@ body{padding:0!important;margin:0!important;max-width:none!important}
   .cs-list dt{padding-top:0}
   .cs-list dd{font-size:.92rem}
 }
+
+.stamp{margin:1rem 0 0;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--tx-3);opacity:.7}
