@@ -335,11 +335,3 @@
     }
   })();
 })();
-
-/* load mobile navigation on every page that includes v2.js */
-(function () {
-  if (document.querySelector('script[src*="mnav.js"]')) return;
-  var s = document.createElement('script');
-  s.src = 'mnav.js'; s.defer = true;
-  document.head.appendChild(s);
-})();
