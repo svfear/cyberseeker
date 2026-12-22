@@ -295,6 +295,7 @@
   .hero-k{font-size:.58rem;letter-spacing:.12em}
   .hero-role{font-size:.76rem;letter-spacing:.05em}
   .exp-list{grid-column:1}
+  .p-exp .exp-scope,.p-exp .exp-res{grid-column:1}
   .cred{grid-template-columns:1fr}
   .method{columns:1}
 
@@ -336,5 +337,6 @@
   .hero-proof,.hero-avail,.cap-tk dd,.pcard-sub,.cred span{font-size:.82rem}
   .rail-host,.rail-path,.rail-status,.rail-nav a,.rail-out a,.rail-caps,.hero-k,.hero-tag,.panel-h,.panel-facts,.cap-pf,.panel-sub,.cap-lk,.cap-tk dt,.cap-tl,.exp-when,.pcard em,.pcard-mf .mf-top,.pcard-mf .mf-code,.work-foot,.method .n,.cred-foot,.foot-tag,.foot-copy,.hero-role,.verify,.cap-n,.exp-scope b,.exp-res b{font-size:.8rem}
   .panel p:not(.panel-h):not(.panel-sub):not(.cap-n):not(.exp-scope):not(.exp-res),.caps li>div>span,.exp-list li,.method em,.quote-note,.exp-scope,.exp-res{font-size:1rem;line-height:1.65}
+  .p-exp .exp-scope,.p-exp .exp-res{font-size:1rem;line-height:1.65}
   .art-body p{margin-bottom:1.05em}
 }
