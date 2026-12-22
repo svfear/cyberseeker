@@ -208,39 +208,7 @@
         <p class="panel-facts"><span><b>18</b> HTB machines</span><span><b>Master</b> rank</span><span><b>28</b> Android labs</span></p>
       </article>
 
-      <article class="panel p-caps" style="--bg:url('figures/netprobe-run.png')" id="capabilities">
-        <p class="panel-h"><span>Capabilities</span><span class="n">03</span></p>
-        <ul class="caps">
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18"/></svg>
-            <div><b>Web and API</b><span>Injection, XSS, IDOR, SSRF, authentication and access control. Burp Suite, ffuf, SQLMap.</span><em class="cap-pf">Cat, CowboyHacker, Fowsniff</em></div>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="5"/><rect x="2" y="16" width="6" height="5"/><rect x="16" y="16" width="6" height="5"/><path d="M12 8v4M5 16v-4h14v4"/></svg>
-            <div><b>Active Directory</b><span>BloodHound enumeration, ACL abuse, targeted kerberoasting, password spraying, DCSync.</span><em class="cap-pf">Five machines to domain admin</em></div>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10.5 5.5h3M10 19h4"/></svg>
-            <div><b>Android</b><span>Manifest and exported-boundary analysis, JADX, adb, implicit intents and PendingIntents.</span><em class="cap-pf">Seventeen labs</em></div>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h6M16 12h6M8 7h8M8 17h8"/><circle cx="12" cy="12" r="2.5"/></svg>
-            <div><b>Network and enumeration</b><span>Port and service discovery, virtual-host and subdomain enumeration. nmap, ffuf.</span><em class="cap-pf">Footprinting labs, SmartHire vhosts</em></div>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 18V9l6-4 6 4v9"/><path d="M10 18v-4h4v4"/></svg>
-            <div><b>Linux privilege escalation</b><span>Sudo misconfiguration, SUID, writable paths, credential recovery.</span><em class="cap-pf">Two machines to root</em></div>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M6 9l3 3-3 3M11.5 15h5"/></svg>
-            <div><b>Tooling</b><span>Python and Bash. NetProbe is my own async scanner.</span><em class="cap-pf">On PyPI, benchmarked against nmap</em></div>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h4.5"/></svg>
-            <div><b>Reporting</b><span>Severity, impact and remediation, redacted evidence, reproducible chains.</span><em class="cap-pf">Four case records</em></div>
-          </li>
-        </ul>
-      </article>
+      
 
       <article class="panel p-exp" style="--bg:url('figures/f13-command.png')" id="experience">
         <p class="panel-h"><span>Professional experience</span><span class="n">04</span></p>
@@ -266,6 +234,37 @@
             <p class="exp-note">Programme scopes only, reported through the platform that runs them.</p>
           </li>
         </ol>
+      </article>
+
+      <article class="panel p-caps" style="--bg:url('figures/netprobe-run.png')" id="capabilities">
+        <p class="panel-h"><span>Capabilities</span><span class="n">03</span></p>
+        <p class="panel-sub">Each line links to the work behind it</p>
+        <ul class="caps">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18"/></svg>
+            <div><b><a href="cat-htb-writeup.html">Web Application &amp; API Security</a></b><span>Assessing web applications and APIs for exploitable weaknesses across authentication, authorization, input handling and business logic. Hands-on focus includes SQL injection, XSS, IDOR, SSRF, access-control flaws and session-management weaknesses.</span><em class="cap-tl">Tools: Burp Suite, ffuf, SQLMap.</em></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h6M16 12h6M8 7h8M8 17h8"/><circle cx="12" cy="12" r="2.5"/></svg>
+            <div><b><a href="htb-footprinting-lab-hard.html">Network &amp; Infrastructure Security</a></b><span>Conducting infrastructure assessments through service discovery, enumeration, vulnerability identification and exploitation. Investigating exposed services, misconfigurations, attack paths and opportunities for privilege escalation across network environments.</span><em class="cap-tl">Tools: Nmap, NetExec, Impacket, Metasploit, Wireshark.</em></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="5"/><rect x="2" y="16" width="6" height="5"/><rect x="16" y="16" width="6" height="5"/><path d="M12 8v4M5 16v-4h14v4"/></svg>
+            <div><b><a href="administrator-htb-writeup.html">Active Directory Security</a></b><span>Enumerating Windows domain environments and identifying paths to elevated privileges through misconfigurations and weak access controls. Practical areas include BloodHound analysis, ACL abuse, Kerberoasting, password spraying and DCSync attack-path assessment.</span><em class="cap-tl">Tools: BloodHound, Impacket, NetExec, PowerView.</em></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10.5 5.5h3M10 19h4"/></svg>
+            <div><b><a href="intent-attack-surface-writeup.html">Android Application Security</a></b><span>Analyzing Android application attack surfaces through manifest inspection, component exposure and inter-component communication. Investigating exported components, implicit intents, PendingIntent configurations and insecure application behavior.</span><em class="cap-tl">Tools: JADX, ADB, APKTool.</em></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M6 9l3 3-3 3M11.5 15h5"/></svg>
+            <div><b><a href="netprobe.html">Security Research &amp; Tool Development</a></b><span>Building and refining security tooling to support reconnaissance, enumeration and assessment workflows. Developed NetProbe, an asynchronous Python port scanner published on PyPI, with transparent benchmarks documenting its performance and limitations against established alternatives.</span><em class="cap-tl">Languages: Python, Bash.</em></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h4.5"/></svg>
+            <div><b><a href="smarthire-htb-writeup.html">Technical Reporting &amp; Communication</a></b><span>Translating technical findings into actionable security reports. Documenting reproducible exploitation paths, affected assets, evidence, severity, business impact and practical remediation recommendations, supported by sanitized captures and clear technical explanations.</span></div>
+          </li>
+        </ul>
       </article>
 
       <article class="panel p-method" style="--bg:url('figures/f11-success.png')" id="method">
