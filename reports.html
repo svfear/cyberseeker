@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report samples: penetration test reports | Ahmed Mahmoud (svfear)</title>
+<meta name="description" content="Penetration test reports by Ahmed Mahmoud, published in full: scope, methodology, findings and remediation, each stating the environment it came from">
+<meta name="theme-color" content="#08080a">
+<link rel="canonical" href="https://svfear.github.io/cyberseeker/reports.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="v2.css">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Report samples: penetration test reports | Ahmed Mahmoud (svfear)">
+<meta property="og:description" content="Penetration test reports by Ahmed Mahmoud, published in full: scope, methodology, findings and remediation, each stating the environment it came from. Last updated 22 Dec 2026.">
+<meta property="og:image" content="https://svfear.github.io/cyberseeker/og-image.jpg?v=a6da8c3fe6">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://svfear.github.io/cyberseeker/reports.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Report samples: penetration test reports | Ahmed Mahmoud (svfear)">
+<meta name="twitter:description" content="Penetration test reports by Ahmed Mahmoud, published in full: scope, methodology, findings and remediation, each stating the environment it came from. Last updated 22 Dec 2026.">
+<meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-image.jpg?v=a6da8c3fe6">
+<link rel="stylesheet" href="nav.css">
+</head>
+<body>
+<!-- mobile nav: markup in the HTML, state by CSS, JS only for Escape and scroll lock -->
+<input type="checkbox" id="mnav-t" class="mnav-t" aria-label="Open menu">
+<div class="mbar" role="banner">
+  <a class="mbar-mark" href="index.html">SVFEAR</a>
+  <label class="mbar-btn" for="mnav-t" aria-label="Menu"><span></span><span></span><span></span></label>
+</div>
+<nav class="mnav" id="mnav" aria-label="Site menu">
+  <div class="mnav-in">
+    <p class="mnav-h">Navigate</p>
+    <a class="mnav-l" href="index.html">Home</a>
+    <a class="mnav-l" href="writeups.html">Write-ups</a>
+    <a class="mnav-l" href="reports.html">Reports</a>
+    <a class="mnav-l" href="administrator-htb-writeup.html">Administrator</a>
+    <a class="mnav-l" href="intent-attack-surface-writeup.html">Intent</a>
+    <a class="mnav-l" href="smarthire-htb-writeup.html">SmartHire</a>
+    <a class="mnav-l" href="variatype-htb-writeup.html">Variatype</a>
+    <a class="mnav-l" href="cat-htb-writeup.html">Cat</a>
+    <a class="mnav-l" href="web-pen-methedology.html">Methodology</a>
+    <a class="mnav-l" href="index.html#capabilities">Capabilities</a>
+    <a class="mnav-l" href="index.html#experience">Experience</a>
+    <a class="mnav-l" href="index.html#credentials">Credentials</a>
+    <a class="mnav-l" href="resume.pdf">CV</a>
+    <p class="mnav-h">Elsewhere</p>
+    <a class="mnav-l mnav-x" href="https://profile.hackthebox.com/profile/019c50c2-1b66-726c-9c02-517ea6343702" target="_blank" rel="noopener noreferrer">HTB profile</a>
+    <a class="mnav-l mnav-x" href="https://github.com/svfear" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="mnav-l mnav-x" href="https://www.linkedin.com/in/ahmed-mahmoud-svfear4036742bb/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a class="mnav-l mnav-x" href="https://associate.traztech.ca/verify/TT-ASSOC-2026-0051" target="_blank" rel="noopener noreferrer">TrazTech credential</a>
+  </div>
+</nav>
+<!-- end mobile nav -->
+<script src="nav-menu.js" defer></script>
+<div class="pbar"></div>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="index.html" aria-label="Ahmed Mahmoud, home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M29 5H11L4 13h19l-6 7H3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linejoin="miter"/><path d="M13 27h16l-5-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter" opacity=".65"/></svg>
+      <b>SVFEAR</b>
+    </a>
+    <nav class="bar-nav" aria-label="Primary">
+      <a href="index.html#work">Work</a>
+      <a href="writeups.html">Write-ups</a>
+      <a href="reports.html" aria-current="page">Reports</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="index.html#capabilities">Capabilities</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <button class="kbtn" type="button" data-cmdk aria-label="Open command palette"><span>Search</span><kbd>&#8984;K</kbd></button>
+    <a target="_blank" rel="noopener noreferrer" class="bar-cv" href="resume.pdf">CV</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <header class="idx-head">
+    <p class="kick">Deliverables</p>
+    <h1>Report samples</h1>
+    <p>The reports themselves, published in full rather than summarised. Each one carries its scope, methodology, findings and remediation, with the evidence every finding rests on. Every entry states the environment it was written in, so a reader never has to guess whether a client was involved.</p>
+  </header>
+
+  <div class="idx-list" id="idx">
+    <article class="ent">
+      <span class="n">01</span>
+      <div>
+        <h2><a href="unauthenticated-rce-to-root.html">Unauthenticated RCE to Root: File Upload and SUID Privilege Escalation</a></h2>
+        <p>A full report on an internal web application in a simulated engagement against an isolated lab: an upload handler that accepts and executes PHP with no authentication, and a SUID <span class="mono">systemctl</span> binary that carries the resulting foothold to root. Two findings rated Critical and High, each judged against a named criterion, closing with a remediation roadmap ordered by what breaks the chain first.</p>
+        <p class="tags"><span>File upload</span><span>Remote code execution</span><span>Privilege escalation</span><span>Report writing</span></p>
+      </div>
+      <div class="m"><b>TryHackMe</b>Simulated engagement<br>9 pages<br>22 Dec 2026</div>
+    </article>
+  </div>
+
+  <footer class="foot">
+      <p class="stamp">Last updated <time datetime="2026-12-22">22 Dec 2026</time></p>
+    <span>&copy; 2026 Ahmed Mahmoud</span>
+    <a href="index.html">Home</a>
+    <a target="_blank" rel="noopener noreferrer" href="resume.pdf">CV</a>
+    <span class="sp"><button class="kbtn" type="button" data-cmdk><kbd>&#8984;K</kbd> search</button></span>
+  </footer>
+</main>
+
+<button class="up" type="button" aria-label="Back to top">&#8593;</button>
+<script src="v2.js" defer></script>
+</body>
+</html>

@@ -7,6 +7,7 @@
   var SITE = [
     { g: 'Pages', t: 'Home', h: 'index.html', k: 'page', kw: 'home start main' },
     { g: 'Pages', t: 'Write-ups index', h: 'writeups.html', k: 'page', kw: 'all writeups list filter index' },
+    { g: 'Pages', t: 'Report samples', h: 'reports.html', k: 'page', kw: 'reports samples penetration test report deliverables pdf downloads' },
     { g: 'Pages', t: 'CV (PDF)', h: 'resume.pdf', k: 'pdf', kw: 'resume curriculum vitae cv' },
     { g: 'Pages', t: 'Contact', h: 'index.html#contact', k: 'page', kw: 'contact email hire work' },
     { g: 'Selected work', t: 'NetProbe: async port scanner', h: 'netprobe.html', k: 'tool', kw: 'netprobe scanner python port scanner async pypi nmap benchmark tool' },
@@ -29,6 +30,9 @@
     { g: 'Write-ups', t: 'FowSniff (TryHackMe)', h: 'fowsniff.html', k: 'thm', kw: 'osint github leak pop3 ssh privesc thm easy' },
     { g: 'Write-ups', t: 'Web penetration testing methodology', h: 'web-pen-methedology.html', k: 'notes', kw: 'methodology recon subfinder nuclei arjun sqlmap wordpress workflow' },
     { g: 'Write-ups', t: 'Learning cybersecurity: a getting started guide', h: 'learn-cybersec.html', k: 'notes', kw: 'beginner guide learning career start' },
+
+    { g: 'Reports', t: 'Unauthenticated RCE to root: file upload and SUID privilege escalation (TryHackMe)', h: 'unauthenticated-rce-to-root.html', k: 'page', kw: 'report sample penetration test file upload phtml rce suid systemctl privilege escalation root lab' },
+    { g: 'Reports', t: 'Unauthenticated RCE to root: report PDF, 9 pages', h: 'unauthenticated-rce-to-root-report.pdf', k: 'pdf', kw: 'report pdf download sample penetration test file upload rce privilege escalation' },
 
     { g: 'Elsewhere', t: 'TrazTech credential: TT-ASSOC-2026-0051 (verify)', h: 'https://associate.traztech.ca/verify/TT-ASSOC-2026-0051', k: 'verify', kw: 'traztech credential verify associate contractor' },
     { g: 'Elsewhere', t: 'Hack The Box profile', h: 'https://profile.hackthebox.com/profile/019c50c2-1b66-726c-9c02-517ea6343702', k: 'htb', kw: 'hackthebox htb profile machines rank master level' },

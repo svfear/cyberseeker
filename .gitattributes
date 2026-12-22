@@ -1,0 +1,2 @@
+# PDFs are binary: no line diffs, no text conversion, no merge
+*.pdf binary
