@@ -572,3 +572,18 @@ body{padding:0!important;margin:0!important;max-width:none!important}
 .hero-proof a,.work-foot a{display:inline-block;padding-block:.25rem;margin-block:-.25rem;position:relative}
 .cap-n a,.rep-act a,.verify{position:relative}
 .cap-n a::after,.rep-act a::after,.verify::after{content:"";position:absolute;left:0;right:0;top:-5px;bottom:-5px}
+
+/* Phone reading scale. Below 700px only: every value above that width is
+   exactly as it was. This sets the smallest a phone may use, nothing else. */
+@media (max-width:700px){
+  :root{--tx-3:#8f8f98}
+
+  /* small print: nothing text-bearing stays under 0.8rem */
+  .hero-shot figcaption,.meta dd small,.feat-facts,.feat-fig figcaption,.strip dd small,.art-body .cap,.art-meta dd small,.poster-fig figcaption,.feat-fig-mf figcaption{font-size:.82rem}
+  .kick,.bar-nav a,.kbtn,.bar-cv,.meta dt,.sec-head .n,.sec-head .more,.feat-k,.btn,.row .i,.row .p,.row .d,.row .y,.xp-when,.xp .org,.verify,.cap h3,.cap a,.strip dt,.foot,.cmdk-g,.cmdk-i .k,.cmdk-f,.chip,.count,.ent .n,.ent .tags,.ent .m,.ent p.rep-badge,.rep-meta dt,.ent p.rep-act a,.rep-more,.crumb,.art-meta dt,.toc-k,.art-body th,.art-body figcaption,.art-body .fig figcaption,.art-body .tag,.mf-top,.mf-lab,.mf-steps .n,.mf-steps .t,.mf-steps code,.mf-foot,.cs-k,.cs-list dt,.doc-hint{font-size:.8rem}
+
+  /* body copy at a true 16px. Line height only rises where it was under 1.6. */
+  .feat p,.row .t,.xp ul,.cap p,.strip dd,.idx-head p.idx-x,.ent p,.art-body p,.art-body ul,.art-body ol,.doc-lede,.empty,.cs-list dd{font-size:1rem}
+  .cs-list dd,.cap p{line-height:1.65}
+  .art-body p,.ent p,.doc-lede,.empty{margin-bottom:1.05em}
+}

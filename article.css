@@ -409,3 +409,8 @@ span.dim, .dim { color: #a1a1a1 !important; }
   p, li, a, code, .draft-content p { overflow-wrap: anywhere !important; }
   img { max-width: 100% !important; height: auto !important; box-sizing: border-box !important; }
 }
+
+/* Phone reading scale, article chrome. Below 700px only. */
+@media (max-width:700px){
+  .site-bar-links a,.site-bar-read,.badge,.tag,.chip,.pill,.meta,.author,.subtitle,nav.toc a,footer,.post-nav .pn-k{font-size:.8rem}
+}
