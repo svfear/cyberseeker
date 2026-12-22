@@ -1,0 +1,67 @@
+/* ---------- mobile navigation ----------
+   Markup is server-rendered in every page. Open state is CSS (:checked).
+   nav.js only adds Escape, outside-tap and the scroll lock.
+   One stylesheet for all templates so the bar renders identically everywhere. */
+
+.mnav-t{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.mbar,.mnav{display:none}
+body.mnav-lock{overflow:hidden}
+
+@media (max-width:760px){
+  /* clear the fixed bar; template headers are replaced by it */
+  body{padding-top:56px!important}
+  .bar,.nf-bar{display:none!important}
+  .rail{display:none}
+  .tools{top:56px!important}
+
+  .mbar{
+    display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+    gap:0!important;margin:0!important;
+    position:fixed;top:0;left:0;right:0;z-index:960;height:56px;
+    align-items:center;justify-content:space-between;
+    padding:0 14px;box-sizing:border-box!important;
+    background:rgba(8,8,10,.96);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,.09);
+  }
+  .mbar-mark{
+    flex:0 0 auto;white-space:nowrap;line-height:1;
+    font-family:var(--mono,monospace);font-size:.78rem;letter-spacing:.22em;
+    color:#f2f2f4!important;text-decoration:none!important;
+  }
+  .mbar-btn{
+    flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;
+    gap:5px;align-items:flex-end;width:44px;height:44px;margin:0;cursor:pointer;
+  }
+  .mbar-btn span{display:block;width:22px;height:2px;background:#f2f2f4;transition:transform .18s ease,opacity .18s ease}
+  .mnav-t:checked ~ .mbar .mbar-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .mnav-t:checked ~ .mbar .mbar-btn span:nth-child(2){opacity:0}
+  .mnav-t:checked ~ .mbar .mbar-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  .mnav{
+    display:none;position:fixed;top:56px;left:0;right:0;bottom:0;z-index:950;
+    background:#060608;overflow-y:auto;padding:14px 18px 34px;
+  }
+  .mnav-t:checked ~ .mnav{display:block}
+  .mnav-h{
+    margin:1.1rem 0 .35rem;font-family:var(--mono,monospace);font-size:.6rem;
+    letter-spacing:.16em;text-transform:uppercase;color:#e5484d;
+  }
+  .mnav-h:first-child{margin-top:0}
+  .mnav-l{
+    display:flex;align-items:center;min-height:44px;padding:.3rem 0;
+    border-bottom:1px solid rgba(255,255,255,.07);
+    color:#f2f2f4!important;text-decoration:none!important;font-size:1rem;
+  }
+  .mnav-x,.mnav-x:visited{color:#9a9aa4!important}
+}
+
+/* ---------- pinned desktop navigation ----------
+   Subpage templates set html,body{height:100%}, which makes the body the
+   sticky containing block and scrolls the template bar away. Height auto
+   lets the bar stick for the whole document. */
+html,body{height:auto!important}
+@media (min-width:761px){
+  .bar{position:sticky!important;top:0!important;z-index:900}
+  .rail{position:sticky;top:0;align-self:start}
+}

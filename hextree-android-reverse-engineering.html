@@ -160,8 +160,39 @@ pre{max-width:100%}
 <meta name="twitter:title" content="Reverse Engineering Android Apps: Hextree Write-up | SVFEAR">
 <meta name="twitter:description" content="Hextree Reverse Engineering Android Apps and Research Device & Emulator Setup course write-up: research device and emulator setup, adb, JADX static analysis, API key recovery, APK diffing and recov... Last updated 22 Dec 2026.">
 <meta name="twitter:image" content="https://svfear.github.io/cyberseeker/og-image.jpg?v=a6da8c3fe6">
+<link rel="stylesheet" href="nav.css">
 </head>
 <body>
+<!-- mobile nav: markup in the HTML, state by CSS, JS only for Escape and scroll lock -->
+<input type="checkbox" id="mnav-t" class="mnav-t" aria-label="Open menu">
+<div class="mbar" role="banner">
+  <a class="mbar-mark" href="index.html">SVFEAR</a>
+  <label class="mbar-btn" for="mnav-t" aria-label="Menu"><span></span><span></span><span></span></label>
+</div>
+<nav class="mnav" id="mnav" aria-label="Site menu">
+  <div class="mnav-in">
+    <p class="mnav-h">Navigate</p>
+    <a class="mnav-l" href="index.html">Home</a>
+    <a class="mnav-l" href="writeups.html">Write-ups</a>
+    <a class="mnav-l" href="administrator-htb-writeup.html">Administrator</a>
+    <a class="mnav-l" href="intent-attack-surface-writeup.html">Intent</a>
+    <a class="mnav-l" href="smarthire-htb-writeup.html">SmartHire</a>
+    <a class="mnav-l" href="variatype-htb-writeup.html">Variatype</a>
+    <a class="mnav-l" href="cat-htb-writeup.html">Cat</a>
+    <a class="mnav-l" href="web-pen-methedology.html">Methodology</a>
+    <a class="mnav-l" href="index.html#capabilities">Capabilities</a>
+    <a class="mnav-l" href="index.html#experience">Experience</a>
+    <a class="mnav-l" href="index.html#credentials">Credentials</a>
+    <a class="mnav-l" href="resume.pdf">CV</a>
+    <p class="mnav-h">Elsewhere</p>
+    <a class="mnav-l mnav-x" href="https://profile.hackthebox.com/profile/019c50c2-1b66-726c-9c02-517ea6343702" target="_blank" rel="noopener noreferrer">HTB profile</a>
+    <a class="mnav-l mnav-x" href="https://github.com/svfear" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="mnav-l mnav-x" href="https://www.linkedin.com/in/ahmed-mahmoud-svfear4036742bb/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a class="mnav-l mnav-x" href="https://associate.traztech.ca/verify/TT-ASSOC-2026-0051" target="_blank" rel="noopener noreferrer">TrazTech credential</a>
+  </div>
+</nav>
+<!-- end mobile nav -->
+<script src="nav-menu.js" defer></script>
 <header class="bar">
   <div class="bar-in">
     <a class="brand" href="index.html" aria-label="Ahmed Mahmoud, home">
