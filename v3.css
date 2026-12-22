@@ -264,3 +264,9 @@
 }
 
 .stamp{margin:.5rem 0 0;font-family:var(--mono);font-size:.6rem;letter-spacing:.11em;text-transform:uppercase;color:var(--tx-3);opacity:.65}
+
+.verify{display:inline-block;margin-left:.5rem;font-family:var(--mono);font-size:.58rem;letter-spacing:.11em;text-transform:uppercase;color:var(--acc);text-decoration:none}
+.verify:hover{text-decoration:underline}
+
+.cred-lk{color:var(--tx);text-decoration:none}
+.cred-lk:hover{color:var(--acc)}
