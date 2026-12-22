@@ -177,7 +177,7 @@ pre{max-width:100%}
       <a href="index.html#contact">Contact</a>
     </nav>
     <button class="kbtn" type="button" data-cmdk aria-label="Open command palette"><span>Search</span><kbd>&#8984;K</kbd></button>
-    <a class="bar-cv" href="resume.pdf" download="Ahmed_Mahmoud_CV.pdf">CV</a>
+    <a target="_blank" rel="noopener noreferrer" class="bar-cv" href="resume.pdf" download="Ahmed_Mahmoud_CV.pdf">CV</a>
   </div>
 </header>
 
@@ -639,7 +639,7 @@ context.startActivity(exploitIntent)
       <p>The first run never reached the redirect. The Hextree app was stopped instead, and logcat carried this line:</p>
       <pre><code class="language-text">[IntentRedirect Hardening] INTENT_REDIRECT_ABORT_START_ANY_ACTIVITY_PERMISSION ... intentCreatorUid: 10241 (your PoC app); callingUid: 10239 (Hextree app); intent: cmp=io.hextree.attacksurface/.activities.Flag6Activity
 </code></pre>
-      <p>The two parentheticals are glosses added in my working notes where I pasted the line; the rest is the log. It names my app as the creator of the intent and the training app as the caller the system refused, with <code>Flag6Activity</code> as the target. That emulator was an Android 16 image, the "Medium Phone API 37.0" image in my notes. The record also covers a <code>targetSdk</code> downgrade of my app as a way round the block; it produced no flag. The block is the Android 16 default for every app on the device rather than a rule about my <code>targetSdk</code>, and the opt-out, <code>Intent.removeLaunchSecurityProtection()</code>, has to be called by the app that launches the nested intent, which here is the training app, so it was no route for me (<a href="https://blog.ostorlab.co/android-intent-redirection.html" rel="noopener">Ostorlab</a>; <a href="https://gulertech.co.uk/mobile/maswe-0032-insecure-intents/" rel="noopener">MASWE-0032</a>).</p>
+      <p>The two parentheticals are glosses added in my working notes where I pasted the line; the rest is the log. It names my app as the creator of the intent and the training app as the caller the system refused, with <code>Flag6Activity</code> as the target. That emulator was an Android 16 image, the "Medium Phone API 37.0" image in my notes. The record also covers a <code>targetSdk</code> downgrade of my app as a way round the block; it produced no flag. The block is the Android 16 default for every app on the device rather than a rule about my <code>targetSdk</code>, and the opt-out, <code>Intent.removeLaunchSecurityProtection()</code>, has to be called by the app that launches the nested intent, which here is the training app, so it was no route for me (<a target="_blank" href="https://blog.ostorlab.co/android-intent-redirection.html" rel="noopener noreferrer">Ostorlab</a>; <a target="_blank" href="https://gulertech.co.uk/mobile/maswe-0032-insecure-intents/" rel="noopener noreferrer">MASWE-0032</a>).</p>
       <p>The second attempt was a PendingIntent, on the screen I labelled "Flag 6: Bypass via PendingIntent" (Figure 6.2, status bar 5:50). That route cannot work against this source whatever the platform does: <code>Flag5Activity</code> casts the extra to <code>Intent</code> (<code>(Intent) intent2.getParcelableExtra("nextIntent")</code>), so a <code>PendingIntent</code> in that slot does not fit. What the capture shows is a different failure. Pressing Send Intent produced a toast reading "Error: Unable to find explicit activity class {io.hextree.attacksurface/io.hext…", cut off at the right edge. The toast is my own <code>catch</code> block printing the exception message, not adb output, and the cause was that the Hextree app was not yet installed on the new emulator I had just built.</p>
       <div class="img-wrap fig"><div class="frame phone"><img class="screenshot" src="figures/f06-failure.png" alt="Figure 6.2: the failed PendingIntent attempt and the error toast from my app." loading="lazy" decoding="async"></div></div>
       <p class="cap">Figure 6.2. Read the screen title and the toast at the bottom, which is the <code>catch</code> branch of my own code with the component name cut off.</p>
@@ -1521,10 +1521,10 @@ class Hijack23Activity : ComponentActivity() {
     <section id="achievement" class="card">
       <h2>Achievement</h2>
       <div class="ach">>
-        <div class="ach-card"><a href="https://app.hextree.io/map/android/intent-threat-surface/detail" rel="noopener"><img src="figures/course-complete.png" width="1200" height="630" alt="Hextree course card for Intent Attack Surface: 3/3 modules, 100% course completed, 17/17 lab progression, profile svfear" loading="lazy" decoding="async"></a></div>
+        <div class="ach-card"><a target="_blank" href="https://app.hextree.io/map/android/intent-threat-surface/detail" rel="noopener noreferrer"><img src="figures/course-complete.png" width="1200" height="630" alt="Hextree course card for Intent Attack Surface: 3/3 modules, 100% course completed, 17/17 lab progression, profile svfear" loading="lazy" decoding="async"></a></div>
         <div class="ach-txt">>
           <p>Course completed: 3/3 modules, 17/17 labs</p>
-          <p>The course: <a href="https://app.hextree.io/map/android/intent-threat-surface/detail" rel="noopener">Intent Attack Surface</a> on Hextree.</p>
+          <p>The course: <a target="_blank" href="https://app.hextree.io/map/android/intent-threat-surface/detail" rel="noopener noreferrer">Intent Attack Surface</a> on Hextree.</p>
           <p>The completion card from my Hextree profile, captured after the last lab. Two of the seventeen, labs 14 and 15, arrived with the flag pixelated in the capture itself.</p>
         </div>
       </div>
@@ -1532,9 +1532,9 @@ class Hijack23Activity : ComponentActivity() {
     <section id="references" class="card">
       <h2>References</h2>
       <ul>
-        <li><a href="https://blog.ostorlab.co/android-intent-redirection.html" rel="noopener">Android intent redirection</a> (Ostorlab)</li>
-        <li><a href="https://gulertech.co.uk/mobile/maswe-0032-insecure-intents/" rel="noopener">MASWE-0032: Insecure intents</a></li>
-        <li><a href="https://app.hextree.io/map/android/intent-threat-surface/detail" rel="noopener">Intent Attack Surface</a> (the Hextree course these labs come from)</li>
+        <li><a target="_blank" href="https://blog.ostorlab.co/android-intent-redirection.html" rel="noopener noreferrer">Android intent redirection</a> (Ostorlab)</li>
+        <li><a target="_blank" href="https://gulertech.co.uk/mobile/maswe-0032-insecure-intents/" rel="noopener noreferrer">MASWE-0032: Insecure intents</a></li>
+        <li><a target="_blank" href="https://app.hextree.io/map/android/intent-threat-surface/detail" rel="noopener noreferrer">Intent Attack Surface</a> (the Hextree course these labs come from)</li>
         <li><a href="hextree-android-reverse-engineering.html">Hextree: Hidden Activities, an API Key and a JNI Library</a> (my earlier course write-up)</li>
       </ul>
     </section>
@@ -1552,7 +1552,7 @@ class Hijack23Activity : ComponentActivity() {
       <p class="stamp">Last updated <time datetime="2026-12-22">22 Dec 2026</time></p>
           <span>&copy; 2026 Ahmed Mahmoud</span>
     <a href="index.html">Home</a>
-    <a href="resume.pdf">CV</a>
+    <a target="_blank" rel="noopener noreferrer" href="resume.pdf">CV</a>
     <span class="sp"><button class="kbtn" type="button" data-cmdk><kbd>&#8984;K</kbd> search</button></span>
   </footer>
 </main>
