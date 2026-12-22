@@ -83,19 +83,50 @@
   <header class="idx-head">
     <p class="kick">Deliverables</p>
     <h1>Report samples</h1>
-    <p>The reports themselves, published in full rather than summarised. Each one carries its scope, methodology, findings and remediation, with the evidence every finding rests on. Every entry states the environment it was written in, so a reader never has to guess whether a client was involved.</p>
+    <p>These are the reports themselves, not walkthroughs of them: what was in scope, what was found, how each finding was proved and what to fix first. Every one is a simulated engagement against an isolated lab, run end to end the way client work is run, with no client, production system or client data involved at any point.</p>
+    <p class="idx-x">The working notes behind a report live in <a href="writeups.html">the write-ups</a>; this page holds the deliverable.</p>
   </header>
+
+  <div class="tools">
+    <div class="tools-in">
+      <label class="search"><span aria-hidden="true">&#9906;</span><input id="q" type="search" placeholder="Search target, tag, finding" autocomplete="off" spellcheck="false" aria-label="Search reports"></label>
+      <div class="chips" role="group" aria-label="Filter by discipline">
+        <button class="chip" type="button" data-g="f" data-f="All" aria-pressed="true">All disciplines</button>
+        <button class="chip" type="button" data-g="f" data-f="Web" aria-pressed="false">Web</button>
+        <button class="chip" type="button" data-g="f" data-f="Active Directory" aria-pressed="false">Active Directory</button>
+        <button class="chip" type="button" data-g="f" data-f="Network" aria-pressed="false">Network</button>
+        <button class="chip" type="button" data-g="f" data-f="Android" aria-pressed="false">Android</button>
+      </div>
+      <button class="chip" type="button" id="clear" hidden>Reset</button>
+      <span class="count" id="count">1 entry</span>
+    </div>
+  </div>
+
   <div class="idx-list" id="idx">
-    <article class="ent">
+
+    <article class="ent ent--rep" data-platform="TryHackMe" data-tags="Web,File upload,Remote code execution,Privilege escalation,Reporting" data-text="unauthenticated rce root file upload suid systemctl privilege escalation internal web application php tryhackme isolated lab report">
       <span class="n">01</span>
       <div>
         <h2><a href="unauthenticated-rce-to-root.html">Unauthenticated RCE to Root: File Upload and SUID Privilege Escalation</a></h2>
+        <p class="rep-badge">Simulated engagement &middot; isolated lab &middot; no client data</p>
         <p>A full report on an internal web application in a simulated engagement against an isolated lab: an upload handler that accepts and executes PHP with no authentication, and a SUID <span class="mono">systemctl</span> binary that carries the resulting foothold to root. Two findings rated Critical and High, each judged against a named criterion, closing with a remediation roadmap ordered by what breaks the chain first.</p>
+        <dl class="rep-meta">
+          <div><dt>Target</dt><dd>Internal web application</dd></div>
+          <div><dt>Engagement</dt><dd>Simulated &middot; isolated lab</dd></div>
+          <div><dt>Findings</dt><dd><b>2</b> &middot; critical 9.8, high 7.8</dd></div>
+          <div><dt>Report</dt><dd>9 pages &middot; v1.0</dd></div>
+          <div><dt>Completed</dt><dd>22 Dec 2026</dd></div>
+        </dl>
         <p class="tags"><span>File upload</span><span>Remote code execution</span><span>Privilege escalation</span><span>Report writing</span></p>
+        <p class="rep-act"><a href="unauthenticated-rce-to-root-report.pdf">Download the PDF</a><a href="unauthenticated-rce-to-root.html">How it was run</a></p>
       </div>
-      <div class="m"><b>TryHackMe</b>Simulated engagement<br>9 pages<br>22 Dec 2026</div>
     </article>
+
   </div>
+
+  <p class="empty" id="empty" hidden>No report in that discipline yet.</p>
+  <p class="rep-more">More reports are in progress. Each one is listed here when the report is finished, not when the testing ends.</p>
+
   <footer class="foot">
       <p class="stamp">Last updated <time datetime="2026-12-22">22 Dec 2026</time></p>
     <span>&copy; 2026 Ahmed Mahmoud</span>
