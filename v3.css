@@ -340,3 +340,10 @@
   .p-exp .exp-scope,.p-exp .exp-res{font-size:1rem;line-height:1.65}
   .art-body p{margin-bottom:1.05em}
 }
+
+/* Narrow phones: the capability tool lists take the full width. The label
+   column is a fixed 9rem, so under about 355px the tool names no longer fit
+   and the panel clips them. */
+@media (max-width:360px){
+  .cap-tk{grid-template-columns:1fr}
+}
