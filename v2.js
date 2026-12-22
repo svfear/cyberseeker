@@ -9,6 +9,7 @@
     { g: 'Pages', t: 'Write-ups index', h: 'writeups.html', k: 'page', kw: 'all writeups list filter index' },
     { g: 'Pages', t: 'CV (PDF)', h: 'resume.pdf', k: 'pdf', kw: 'resume curriculum vitae cv' },
     { g: 'Pages', t: 'Contact', h: 'index.html#contact', k: 'page', kw: 'contact email hire work' },
+    { g: 'Selected work', t: 'NetProbe: async port scanner', h: 'netprobe.html', k: 'tool', kw: 'netprobe scanner python port scanner async pypi nmap benchmark tool' },
 
     { g: 'Selected work', t: 'Intent Attack Surface: seventeen Android labs', h: 'intent-attack-surface-writeup.html', k: 'research', kw: 'android intent exported component pendingintent deep link jadx adb hextree mobile' },
     { g: 'Selected work', t: 'NetProbe: async port scanner on PyPI', h: 'https://pypi.org/project/netprobe-scanner/', k: 'tool', kw: 'python scanner port scan service fingerprint tcp udp tool pypi' },
@@ -333,4 +334,12 @@
       });
     }
   })();
+})();
+
+/* load mobile navigation on every page that includes v2.js */
+(function () {
+  if (document.querySelector('script[src*="mnav.js"]')) return;
+  var s = document.createElement('script');
+  s.src = 'mnav.js'; s.defer = true;
+  document.head.appendChild(s);
 })();
