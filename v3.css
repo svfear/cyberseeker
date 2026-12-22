@@ -79,6 +79,13 @@
 .hero-proof b{color:var(--tx);font-weight:400}
 .hero-avail{margin:0 0 1.15rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--acc-2)}
 .hero-cta{display:flex;gap:.6rem;flex-wrap:wrap}
+/* Below 560 the three hero actions are two rows by decision, not by wrapping:
+   the primary on its own row at its own width, the two secondaries paired
+   underneath. Above 560 they stay on one line. */
+@media (max-width:560px){
+  .hero-cta{display:grid;grid-template-columns:max-content max-content;justify-content:start}
+  .hero-cta a.pri{grid-column:1/-1;justify-self:start}
+}
 .hero-art{position:relative;align-self:stretch;aspect-ratio:4/3;min-height:260px;width:100%;max-width:100%;min-width:0;overflow:hidden;border:1px solid var(--rule);background:#08080a}
 .hero-art .sky{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero-photo{
@@ -141,7 +148,7 @@
 /* capabilities */
 .caps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.75rem}
 .caps li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:.7rem;align-items:start}
-.caps svg{width:20px;height:20px;fill:none;stroke:var(--acc);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;margin-top:.15rem}
+.caps svg{width:20px;height:20px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:square;stroke-linejoin:miter;margin-top:.15rem}
 .caps b{display:block;font-size:.9rem;color:var(--tx);margin-bottom:.1rem}
 .caps span{display:block;font-size:.85rem;line-height:1.5;color:var(--tx-3)}
 .cap-pf{display:block;font-family:var(--mono);font-style:normal;font-size:.6rem;letter-spacing:.11em;text-transform:uppercase;color:var(--tx-3);opacity:.7;margin-top:.22rem}
@@ -149,8 +156,9 @@
 .cap-lk{display:inline-block;white-space:nowrap;margin-top:.3rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.11em;text-transform:uppercase;color:var(--acc);text-decoration:none}
 .cap-lk:hover{text-decoration:underline}
 .p-caps .caps{display:flex;flex-direction:column;gap:.85rem}
-.caps b a{color:var(--tx);text-decoration:none}
+.caps b a{color:var(--tx);text-decoration:none;display:inline-block;padding-block:.25rem;margin-block:-.25rem;position:relative}
 .caps b a:hover{color:var(--acc)}
+.caps b a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .cap-tk{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:.12rem .7rem;margin:.4rem 0 0}
 .cap-tk dt{font-family:var(--mono);font-size:.58rem;letter-spacing:.11em;text-transform:uppercase;color:var(--tx-3);opacity:.75}
 .cap-tk dd{margin:0;font-family:var(--mono);font-size:.62rem;letter-spacing:.04em;color:var(--acc);opacity:.9}
@@ -212,7 +220,10 @@
 
 /* credentials */
 .cred{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem 2.2rem}
-.cred li{display:flex;flex-direction:column;gap:.15rem;padding-bottom:.55rem;border-bottom:1px solid var(--rule-2)}
+.cred li{display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:.82rem;row-gap:.15rem;align-items:start;padding-bottom:.55rem;border-bottom:1px solid var(--rule-2)}
+.cred-g{width:20px;height:20px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:square;stroke-linejoin:miter;margin-top:.1rem}
+.cred li>b,.cred li>span{grid-column:2}
+.cred-lk-s{color:var(--tx-2)}
 .cred li:last-child{border-bottom:0;padding-bottom:0}
 .cred b{font-size:.86rem}
 .cred span{font-size:.78rem;color:var(--tx-3)}
@@ -296,3 +307,22 @@
 
 .cred-lk{color:var(--tx);text-decoration:none}
 .cred-lk:hover{color:var(--acc)}
+
+/* the mark: closes the name, and ranks a severity on the report page */
+.mk{display:inline-block;width:.16em;height:.16em;margin-left:.14em;background:var(--acc-2);vertical-align:baseline}
+/* capability counts: the artefact behind each line */
+.cap-n{margin:.6rem 0 0;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--tx-3);display:flex;flex-direction:column;gap:.4rem}
+.cap-n .ev{display:block}
+.cap-n .ev>i{display:inline-block;min-width:5.4rem;font-style:normal;letter-spacing:.14em;color:var(--tx-3)}
+.cap-n .ev>i.d{color:var(--acc-2)}
+.cap-n b{display:inline;color:var(--tx-2);font-weight:400}
+.legend{display:block;margin-top:.34rem;color:var(--tx-3);letter-spacing:.04em}
+.cap-n a{color:var(--tx-2);text-decoration:none;border-bottom:1px solid var(--rule-2)}
+.cap-n a:hover{color:var(--tx);border-bottom-color:var(--acc)}
+/* experience: scope, work, result */
+.exp-scope,.exp-res{grid-column:2;margin:.45rem 0 0;font-size:.86rem;line-height:1.55;color:var(--tx-2);max-width:74ch}
+.exp-scope b,.exp-res b{display:inline-block;min-width:3.6rem;margin-right:.6rem;font-family:var(--mono);
+  font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tx-3);font-weight:400}
+.exp-res b{color:var(--acc)}
+.exp-scope + .exp-list{margin-top:.4rem}
