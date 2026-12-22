@@ -234,9 +234,21 @@
       state = { q: '', p: 'All', f: 'All' }; if (q) q.value = ''; apply(); if (q) q.focus();
     });
 
+    /* A filter may arrive in the URL, so a filtered view can be linked. Accept
+       only values a chip actually offers; anything else falls back to All so a
+       stale or mistyped link shows the whole index rather than an empty page. */
+    var known = function (group, value) {
+      if (!value) return null;
+      for (var i = 0; i < chips.length; i++) {
+        if (chips[i].getAttribute('data-g') !== group) continue;
+        var v = chips[i].getAttribute(group === 'p' ? 'data-p' : 'data-f');
+        if (v && v.toLowerCase() === value.toLowerCase()) return v;
+      }
+      return null;
+    };
     var p = new URLSearchParams(location.search);
-    if (p.get('p')) state.p = p.get('p');
-    if (p.get('f')) state.f = p.get('f');
+    if (p.get('p')) state.p = known('p', p.get('p')) || 'All';
+    if (p.get('f')) state.f = known('f', p.get('f')) || 'All';
     if (p.get('q')) { state.q = p.get('q').toLowerCase(); if (q) q.value = p.get('q'); }
     apply();
   })();
