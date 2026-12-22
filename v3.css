@@ -43,6 +43,10 @@
   font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;color:var(--tx-3);
 }
 .rail-caps li::before{content:"/ ";color:var(--acc)}
+.rail-caps a{color:inherit;text-decoration:none}
+.rail-caps a:hover,.rail-caps a:focus-visible{color:var(--acc-2)}
+.rail-caps a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.rail-caps a{display:inline-block;padding-block:.25rem;margin-block:-.25rem;position:relative}
 .rail-spine{
   margin:auto 0 0;writing-mode:vertical-rl;transform:rotate(180deg);align-self:flex-end;
   font-family:var(--mono);font-size:.62rem;letter-spacing:.42em;text-transform:uppercase;color:var(--rule-2);

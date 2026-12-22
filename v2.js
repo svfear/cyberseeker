@@ -255,8 +255,21 @@
       }).join('') + '</ol><div class="prog"><i></i></div>';
       var links = [].slice.call(toc.querySelectorAll('a'));
       var bar = toc.querySelector('.prog i');
+      /* The line a section has to cross to count as current is the bottom edge of
+         whatever chrome is pinned to the top of the viewport right now: the sticky
+         bar on desktop, nothing at all on a phone. Measured, not assumed, because
+         the bar is not sticky at every width. */
+      var chromeBottom = function () {
+        var m = 0;
+        [doc.querySelector('.bar'), doc.querySelector('.tools')].forEach(function (e) {
+          if (!e) return;
+          var r = e.getBoundingClientRect();
+          if (r.height && r.top <= 1) m = Math.max(m, r.bottom);
+        });
+        return m;
+      };
       var spy = function () {
-        var top = window.scrollY + 140, cur = 0;
+        var top = window.scrollY + chromeBottom(), cur = 0;
         hs.forEach(function (h, i) { if (h.getBoundingClientRect().top + window.scrollY <= top) cur = i; });
         links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
         var end = body.getBoundingClientRect().bottom + window.scrollY;
