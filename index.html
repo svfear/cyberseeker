@@ -99,7 +99,7 @@
       <div class="hero-copy">
         <p class="hero-k">Offensive security &middot; penetration testing &middot; vulnerability research</p>
         <h1>Ahmed Mahmoud<span class="mk" aria-hidden="true"></span></h1>
-        <p class="hero-role">Offensive Security Associate <span>&middot;</span> TrazTech</p>
+        <p class="hero-role">Offensive Security Associate <span>&middot;</span> <a class="hero-aff" target="_blank" rel="noopener noreferrer" href="https://associate.traztech.ca/verify/TT-ASSOC-2026-0051">TrazTech</a></p>
         <p class="hero-lede">I test web applications, networks and Active Directory the way an attacker would, then write up the chain so a team can fix it.</p>
         <p class="hero-tag">Breaking assumptions. Securing systems.</p>
         <ul class="hero-proof" aria-label="Evidence">
@@ -145,7 +145,7 @@
       <article class="panel p-work" id="projects">
         <p class="panel-h"><span>Selected work</span><span class="n">01</span></p>
         <div class="work-row">
-          <a class="pcard" href="intent-attack-surface-writeup.html">
+          <a class="pcard pcard--lead" href="intent-attack-surface-writeup.html">
             <span class="pcard-fig"><span class="mf mf--card pcard-mf">
                 <span class="mf-top"><span>AndroidManifest.xml</span><span class="mf-tally"><b>13</b> of 17 exported</span></span>
                 <pre class="mf-code"><span class="c-t">&lt;activity</span>
@@ -155,11 +155,12 @@
   <span class="c-a">android:name=</span><span class="c-s">".Flag6Activity"</span>
   <span class="c-a">android:exported=</span><span class="c-off">"false"</span> <span class="c-t">/&gt;</span></pre>
               </span></span>
+            <span class="pcard-k"><span class="chip-d">Android</span><span class="pcard-src">Hextree · 17/17 labs</span></span>
             <b>Seventeen Android labs</b>
-            <span class="pcard-sub">Intent attack surface · Hextree · 17/17 labs</span>
+            <span class="pcard-sub">Seventeen labs on Android's exported-component surface, from the manifest to a working intent chain.</span>
             <em>Read the piece &rarr;</em>
           </a>
-          <a class="pcard pcard--wide" href="unauthenticated-rce-to-root.html">
+          <a class="pcard pcard--lead" href="unauthenticated-rce-to-root.html">
             <span class="pcard-fig"><span class="mf mf--card pcard-mf">
                 <span class="mf-top"><span>report.pdf</span><span class="mf-tally"><b>9</b> pages</span></span>
                 <pre class="mf-code"><span class="c-a">$ </span><span class="c-t">curl -s -G ".../internal/uploads/rce.phtml" \</span>
@@ -169,10 +170,13 @@
 <span class="c-a">FINDING 1  </span><span class="c-on">critical 9.8</span> <span class="c-t">CWE-434</span>
 <span class="c-a">FINDING 2  </span><span class="c-on">high 7.8</span>     <span class="c-t">SUID systemctl &rarr; root</span></pre>
               </span></span>
+            <span class="pcard-k"><span class="chip-d">Reporting</span><span class="pcard-src">Simulated engagement · isolated lab</span></span>
             <b>Penetration test report</b>
-            <span class="pcard-sub">Simulated engagement · isolated lab · two findings</span>
+            <span class="pcard-sub">Unauthenticated upload to root on an isolated lab, written up as a full report: two findings, nine pages.</span>
             <em>Read the report &rarr;</em>
           </a>
+        </div>
+        <div class="work-minor">
           <a class="pcard" href="netprobe.html">
             <span class="pcard-fig"><span class="mf mf--card pcard-mf">
                 <span class="mf-top"><span>benchmark</span><span class="mf-tally"><b>1</b> of 3 won</span></span>
@@ -181,8 +185,9 @@
 <span class="c-a">$ </span><span class="c-t">nmap -p 1-65535 scanme.nmap.org</span>
 <span class="c-off">8.3 s · nmap 2.2x faster</span></pre>
               </span></span>
+            <span class="pcard-k"><span class="chip-d">Tooling</span><span class="pcard-src">PyPI · 142 tests</span></span>
             <b>NetProbe</b>
-            <span class="pcard-sub">Async port scanner, on PyPI</span>
+            <span class="pcard-sub">An async port scanner with a benchmark that reports where it loses to nmap.</span>
             <em>Project page &rarr;</em>
           </a>
           <a class="pcard" href="administrator-htb-writeup.html">
@@ -203,8 +208,9 @@
               <line x1="8" y1="86" x2="192" y2="86" stroke="#1f1f25"/>
               <text x="16" y="95" font-size="6.4" fill="#e04a38" font-family="monospace">ethan · DCSync → Administrator</text>
             </svg></span>
+            <span class="pcard-k"><span class="chip-d">Active Directory</span><span class="pcard-src">HTB · ACL abuse</span></span>
             <b>Administrator</b>
-            <span class="pcard-sub">ACL abuse to domain admin</span>
+            <span class="pcard-sub">One supplied user to domain admin: ACL abuse, an offline-cracked vault, kerberoast and DCSync.</span>
             <em>Read the write-up &rarr;</em>
           </a>
           <a class="pcard" href="smarthire-htb-writeup.html">
@@ -221,8 +227,9 @@
               <line x1="6" y1="50" x2="192" y2="50" stroke="#1f1f25" opacity=".5"/>
               <line x1="6" y1="78" x2="192" y2="78" stroke="#1f1f25" opacity=".5"/>
             </svg></span>
+            <span class="pcard-k"><span class="chip-d">Web</span><span class="pcard-src">HTB · CVE-2024-37054</span></span>
             <b>SmartHire</b>
-            <span class="pcard-sub">MLflow to root, four steps</span>
+            <span class="pcard-sub">MLflow 2.14.1 on default credentials, a pickle deserialization CVE, then sudo to root.</span>
             <em>Read the write-up &rarr;</em>
           </a>
           <a class="pcard" href="variatype-htb-writeup.html">
@@ -237,8 +244,9 @@
               <text x="6" y="84" font-size="6.4" fill="#e04a38" font-family="monospace">removal commit · still reachable</text>
               <text x="6" y="93" font-size="5.6" fill="#4a4a52" font-family="monospace">portal.variatype.htb</text>
             </svg></span>
+            <span class="pcard-k"><span class="chip-d">Web</span><span class="pcard-src">HTB · exposed .git</span></span>
             <b>Variatype</b>
-            <span class="pcard-sub">Exposed git to full host</span>
+            <span class="pcard-sub">An exposed .git directory, and the commit that removed the credentials still reachable.</span>
             <em>Read the write-up &rarr;</em>
           </a>
         </div>
@@ -254,7 +262,7 @@
         <p class="panel-h"><span>Professional experience</span><span class="n">02</span></p>
         <ol class="exp">
           <li>
-            <p class="exp-when">Dec 2026 &ndash; Present</p>
+            <p class="exp-when">Dec 2026 to present</p>
             <p class="exp-what"><b>Offensive Security Associate</b><span>TrazTech &middot; Independent contractor &middot; Remote</span><a class="verify" target="_blank" rel="noopener noreferrer" href="https://associate.traztech.ca/verify/TT-ASSOC-2026-0051">Verify credential &#8599;</a></p>
             <p class="exp-scope"><b>Scope</b> Web application, network and infrastructure testing under defined scopes and accepted work orders.</p>
             <ul class="exp-list">
@@ -265,7 +273,7 @@
             <p class="exp-res"><b>Result</b> Credentialled by TrazTech Inc. on 10 December 2026, and available now through their associate network.</p>
           </li>
           <li>
-            <p class="exp-when">Jul 2026 &ndash; Aug 2026</p>
+            <p class="exp-when">Jul 2026 to Aug 2026</p>
             <p class="exp-what"><b>Offensive Security Engineer Intern</b><span>ExploitUs</span></p>
             <p class="exp-scope"><b>Scope</b> Web and mobile vulnerability research, and the design of training environments.</p>
             <ul class="exp-list">
@@ -276,7 +284,7 @@
             <p class="exp-res"><b>Result</b> Lab specifications delivered and used as training and assessment environments.</p>
           </li>
           <li>
-            <p class="exp-when">Jun 2025 &ndash; Sep 2025</p>
+            <p class="exp-when">Jun 2025 to Sep 2025</p>
             <p class="exp-what"><b>GRC Intern</b><span>Vosyn AI</span></p>
             <p class="exp-scope"><b>Scope</b> A WordPress environment audited against a 35-question checklist, alongside ISO 27001 and NIST CSF alignment.</p>
             <ul class="exp-list">

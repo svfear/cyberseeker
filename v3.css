@@ -62,14 +62,16 @@
   align-items:center;padding-bottom:clamp(1.4rem,3vw,2.4rem);border-bottom:1px solid var(--rule);
 }
 .hero-k{margin:0 0 .9rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--tx-3)}
-.hero h1{margin:0;font-size:clamp(1.6rem,2.2vw,2.1rem);letter-spacing:-.01em;font-weight:600;color:var(--tx)}
+.hero h1{margin:.1rem 0 0;font-size:clamp(2.15rem,3.1vw,3rem);letter-spacing:-.032em;line-height:1.04;font-weight:600;color:var(--tx)}
 .hero-line{
   margin:.5rem 0 1rem;font-size:clamp(1.9rem,4.4vw,3.5rem);line-height:1.02;letter-spacing:-.03em;
   font-weight:600;color:var(--tx);
 }
-.hero-role{margin:.55rem 0 .9rem;font-family:var(--mono);font-size:.86rem;letter-spacing:.08em;text-transform:uppercase;color:var(--acc-2)}
+.hero-role{margin:.7rem 0 1rem;font-family:var(--mono);font-size:.82rem;letter-spacing:.07em;text-transform:uppercase;color:var(--acc-2)}
 .hero-role span{color:var(--tx-3)}
-.hero-lede{margin:0 0 1.4rem;max-width:46ch;color:var(--tx-2);font-size:1rem}
+.hero-aff{color:inherit;border-bottom:1px dotted var(--tx-3)}
+.hero-aff:hover{color:var(--acc-2);border-bottom-color:var(--acc-2)}
+.hero-lede{margin:0 0 1.3rem;max-width:44ch;color:var(--tx-2);font-size:1.02rem;line-height:1.62}
 .hero-tag{margin:0 0 1.15rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--tx-3)}
 .hero-proof{
   list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.4rem;
@@ -81,7 +83,7 @@
 .hero-proof a{color:var(--tx-2);border:0}
 .hero-proof a:hover{color:var(--acc-2)}
 .hero-proof b{color:var(--tx);font-weight:400}
-.hero-avail{margin:0 0 1.15rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--acc-2)}
+.hero-avail{margin:0 0 1.15rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--tx-2)}
 .hero-cta{display:flex;gap:.6rem;flex-wrap:wrap}
 /* Below 560 the three hero actions are two rows by decision, not by wrapping:
    the primary on its own row at its own width, the two secondaries paired
@@ -128,16 +130,19 @@
 }
 .panel-h .n{color:var(--acc)}
 .panel-h > span:first-child::before{content:"// ";color:var(--acc);letter-spacing:0}
-.panel p{margin:0 0 .7rem;font-size:.92rem;line-height:1.55;color:var(--tx-2)}
+.panel p{margin:0 0 .7rem;font-size:.95rem;line-height:1.6;color:var(--tx-2)}
 .panel p:last-child{margin-bottom:0}
 .panel b{color:var(--tx);font-weight:600}
 .panel code{font-family:var(--mono);font-size:.82em;color:var(--tx-2)}
 
-.p-about{grid-column:span 2;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}
+.p-about{grid-column:span 4;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:1rem 2.6rem;align-items:start}
+.p-about .panel-h{grid-column:1/-1}
+.p-about p{grid-column:1;max-width:66ch}
+.p-about .panel-facts{grid-column:2;grid-row:2 / span 3;display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;margin:0!important;padding:0 0 0 1.4rem;border-top:0;border-left:1px solid var(--rule-2)}
 .p-caps{grid-column:span 2;align-self:stretch}
 .p-exp{grid-column:span 2;align-self:stretch}
 .p-work{grid-column:span 4}
-.p-method{grid-column:span 2;align-self:stretch}
+.p-method{grid-column:span 4;align-self:stretch}
 .p-cred{grid-column:span 4;display:flex;flex-direction:column}
 .p-quote{grid-column:span 4;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.8rem 2.4rem;align-items:center}
 .p-quote .panel-h{grid-column:1/-1}
@@ -170,12 +175,13 @@
 
 /* experience */
 .exp{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.9rem}
-.exp li{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:.15rem 1rem;padding-bottom:.9rem;border-bottom:1px solid var(--rule-2)}
+.exp li{display:grid;grid-template-columns:12.5rem minmax(0,1fr);gap:.15rem 1rem;padding-bottom:.9rem;border-bottom:1px solid var(--rule-2)}
 .exp li:last-child{border-bottom:0;padding-bottom:0}
 .exp-when{margin:0!important;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--tx-3)}
 .exp-what{margin:0!important;display:flex;flex-direction:column;gap:.15rem}
 .exp-what b{font-size:.95rem}
 .exp-what span{font-size:.8rem;color:var(--tx-3)}
+.exp-what .verify{align-self:flex-start;margin-left:0}
 .exp-note{margin:.4rem 0 0!important;grid-column:2;font-size:.86rem;color:var(--tx-2)}
 .exp-list{list-style:none;margin:.5rem 0 0;padding:0;grid-column:2;display:flex;flex-direction:column;gap:.22rem}
 .exp-list li{display:flex;gap:.5rem;font-size:.84rem;line-height:1.45;color:var(--tx-2);border:0;padding:0}
@@ -194,19 +200,30 @@
 
 
 
-/* selected work row */
+/* selected work: two lead artefacts, then the four that support them.
+   Same card anatomy on all six, so the eye can compare them: figure,
+   category and provenance, title, one line, the action. Scale and a red
+   top edge are what separate the two he would lead with. */
 .work-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
-.pcard:first-child{grid-column:span 2}
-.pcard--wide{grid-column:span 2}
-.pcard{display:flex;flex-direction:column;gap:.35rem;border:1px solid var(--rule-2);background:var(--ink);padding:.7rem .75rem .8rem;min-width:0}
-.pcard:hover{border-color:var(--rule-2);background:var(--ink-3)}
-.pcard-fig{display:block;border:1px solid var(--rule);background:#06060a;margin-bottom:.55rem;overflow:hidden;height:auto}
+.work-minor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-top:.75rem}
+.pcard{display:flex;flex-direction:column;gap:.4rem;border:1px solid var(--rule-2);background:var(--ink);padding:.75rem .8rem .85rem;min-width:0;transition:border-color .16s ease,background .16s ease}
+.pcard:hover{border-color:var(--acc-dim);background:var(--ink-3)}
+.pcard--lead{border-top:2px solid var(--acc-dim);padding-top:.8rem}
+.pcard--lead:hover{border-top-color:var(--acc)}
+.pcard-fig{display:block;border:1px solid var(--rule);background:#06060a;margin-bottom:.6rem;overflow:hidden;height:auto}
 .pcard-fig svg{display:block;width:100%;height:100%}
 .pcard-fig img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 34%;filter:brightness(.62) contrast(1.12)}
-.pcard:first-child .pcard-fig{height:auto}
-.pcard b{font-size:.86rem;color:var(--tx);line-height:1.25}
-.pcard-sub{font-size:.74rem;color:var(--tx-3);line-height:1.4}
-.pcard em{margin-top:auto;padding-top:.5rem;font-style:normal;font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--acc-2)}
+.work-minor .pcard-fig{height:150px;display:flex;align-items:center;justify-content:center}
+.work-minor .pcard-fig svg{height:150px;width:auto;max-width:100%}
+.work-minor .pcard-fig .pcard-mf{width:100%}
+.pcard-k{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.09em;text-transform:uppercase;color:var(--tx-3)}
+.chip-d{color:var(--tx-2);border:1px solid var(--rule-2);border-radius:2px;padding:.08rem .34rem;letter-spacing:.11em;white-space:nowrap}
+.pcard-src{color:var(--tx-3)}
+.pcard b{font-size:.94rem;color:var(--tx);line-height:1.3;letter-spacing:-.005em}
+.pcard--lead b{font-size:1.06rem}
+.pcard-sub{font-size:.84rem;color:var(--tx-2);line-height:1.5;max-width:52ch}
+.work-minor .pcard-sub{font-size:.8rem;color:var(--tx-3)}
+.pcard em{margin-top:auto;padding-top:.55rem;font-style:normal;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--acc-2)}
 .pcard-mf{display:block}
 .pcard-mf .mf-top{padding:.3rem .4rem;font-size:.5rem;gap:.3rem}
 .pcard-mf .mf-code{font-size:.62rem;line-height:1.75;padding:.6rem .7rem}
@@ -214,13 +231,17 @@
 .work-foot{margin:.85rem 0 0!important;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}
 .work-foot a{color:var(--tx-2);border:0}
 
-/* methodology */
-.method{list-style:none;margin:0;padding:0;columns:2;column-gap:1.8rem}
-.method li{display:grid;grid-template-columns:1.6rem minmax(0,1fr);gap:.1rem .6rem;padding:.55rem 0;border-bottom:1px solid var(--rule-2);break-inside:avoid}
-.method li:last-child{border-bottom:0}
-.method .n{font-family:var(--mono);font-size:.66rem;color:var(--acc);letter-spacing:.1em;padding-top:.15rem}
-.method b{font-size:.9rem;color:var(--tx)}
-.method em{grid-column:2;font-style:normal;font-size:.84rem;line-height:1.5;color:var(--tx-3)}
+/* methodology: the six steps as one left-to-right band, so the sequence
+   reads as a sequence. Each step keeps its number, its name and one line. */
+.method{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0 1.1rem;columns:auto}
+.method li{display:block;position:relative;padding:.9rem 0 0;border:0;border-top:1px solid var(--rule-2);margin:0;break-inside:auto}
+.method li::before{content:"";position:absolute;top:-2px;left:0;width:16px;height:3px;background:var(--acc)}
+.method .n{display:block;font-family:var(--mono);font-size:.64rem;color:var(--acc-2);letter-spacing:.12em}
+.method b{display:block;margin:.32rem 0 .34rem;font-size:.9rem;line-height:1.3;color:var(--tx)}
+.method em{display:block;font-style:normal;font-size:.82rem;line-height:1.55;color:var(--tx-3)}
+/* the six-across band aligns its descriptions on a common line, whatever the
+   title length */
+@media (min-width:1181px){.method b{min-height:2.6em}}
 
 /* credentials */
 .cred{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem 2.2rem}
@@ -264,15 +285,25 @@
 @media (max-width:1180px){
   .shell{grid-template-columns:236px minmax(0,1fr)}
   .hero{grid-template-columns:1fr}
-  .hero-art{order:-1}
+  /* the name leads at every size; the photograph follows it as a wide band
+     instead of pushing the identity below the fold */
+  .hero-art{order:2;margin-top:1.4rem;aspect-ratio:16/9;max-height:360px;min-height:0}
+  .method{grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem 1.1rem}
 }
 @media (max-width:900px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .p-about,.p-caps,.p-exp,.p-work,.p-method,.p-cred,.p-quote{grid-column:span 4;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.8rem 2.4rem;align-items:center}
-.p-quote .panel-h{grid-column:1/-1}
-.p-quote .ask{grid-column:1;margin:0!important}
-.p-quote .quote-note{grid-column:1;margin:0!important;max-width:56ch}
-.p-quote .quote-cta{grid-column:2;grid-row:2 / span 2;margin:0;align-self:center}
+  /* every panel takes the full width and stacks; only the contact panel keeps
+     its two-column arrangement at this size */
+  .p-about,.p-caps,.p-exp,.p-work,.p-method,.p-cred,.p-quote{grid-column:span 4}
+  .p-about{display:block}
+  .p-about .panel-facts{margin-top:1rem!important;padding:.85rem 0 0;border-left:0;border-top:1px solid var(--rule-2);flex-direction:row;flex-wrap:wrap;gap:.5rem 1.2rem}
+  .p-quote{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.8rem 2.4rem;align-items:center}
+  .p-quote .panel-h{grid-column:1/-1}
+  .p-quote .ask{grid-column:1;margin:0!important}
+  .p-quote .quote-note{grid-column:1;margin:0!important;max-width:56ch}
+  .p-quote .quote-cta{grid-column:2;grid-row:2 / span 2;margin:0;align-self:center}
+  /* below this width the two work columns are too narrow for the code excerpts */
+  .work-row,.work-minor{grid-template-columns:1fr}
 }
 @media (max-width:760px){
   .shell{grid-template-columns:1fr}
@@ -283,25 +314,26 @@
   .rail-spine{display:none}
   .main{padding:1rem .9rem 1.4rem}
   .hero{padding-bottom:1.2rem}
-  .hero-art{order:2;margin-top:1.2rem}
+  .hero-art{order:2;margin-top:1.2rem;aspect-ratio:3/2}
   .hero-line{font-size:clamp(1.9rem,9vw,2.6rem)}
   .grid{grid-template-columns:1fr}
   .p-about,.p-caps,.p-exp,.p-work,.p-method,.p-cred,.p-quote{grid-column:span 1;display:block}
-  .work-lead{grid-template-columns:1fr}
   .work-row{grid-template-columns:1fr}
-  .pcard:first-child{grid-column:auto}
-  .pcard--wide{grid-column:auto}
+  .work-minor{grid-template-columns:1fr}
+  .work-minor .pcard-fig{height:170px}
+  .work-minor .pcard-fig svg{height:170px}
   .hero-proof{grid-template-columns:1fr;gap:0}
   .hero-k{font-size:.58rem;letter-spacing:.12em}
   .hero-role{font-size:.76rem;letter-spacing:.05em}
   .exp-list{grid-column:1}
   .p-exp .exp-scope,.p-exp .exp-res{grid-column:1}
   .cred{grid-template-columns:1fr}
-  .method{columns:1}
 
   .exp li{grid-template-columns:1fr}
   .exp-note{grid-column:1}
-  .method li{grid-template-columns:1.7rem minmax(0,1fr)}
+  .method{grid-template-columns:1fr;gap:0}
+  .method li{border-top:0;border-left:1px solid var(--rule-2);padding:.2rem 0 .95rem .95rem}
+  .method li::before{top:.3rem;left:-2px;width:3px;height:15px}
   .foot{flex-direction:column;align-items:flex-start}
 }
 
