@@ -366,10 +366,12 @@ BLOCKS = [
     # His words, 11:32, unchanged: a description of how he works, not a list of
     # projects. Do not rewrite this to name the report or NetProbe again.
     ("para", [("t",
-        "Offensive Security Associate on TrazTech's consultant bench, assessing web, network and "
-        "Android systems. Works from scope and rules of engagement outward: every finding "
-        "reproduced and proved before it is written, mapped to CWE and OWASP ASVS, with "
-        "remediation an engineer can act on first time.")]),
+        "Offensive security practitioner with professional experience in web and mobile "
+        "vulnerability research, exploitability validation, and security lab development. "
+        "Focused on web applications, network infrastructure and Active Directory security, with "
+        "additional Android reverse-engineering experience and Python security tooling. "
+        "Experienced in documenting technical findings with reproducible evidence, impact "
+        "analysis and actionable remediation.")]),
 
     ("section", "Professional Experience"),
     ("entry", [("b", "Associate, Offensive Security"),
