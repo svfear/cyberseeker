@@ -315,6 +315,11 @@
   .main{padding:1rem .9rem 1.4rem}
   .hero{padding-bottom:1.2rem}
   .hero-art{order:2;margin-top:1.2rem;aspect-ratio:3/2}
+  /* phone: card figures wrap instead of hiding the end of a line, and
+     capability labels sit above their terms rather than squeezing them */
+  .pcard-fig .mf-code{white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:hidden}
+  .cap-tk{grid-template-columns:1fr;gap:.05rem 0}
+  .cap-tk dt{margin-top:.45rem}
   .hero-line{font-size:clamp(1.9rem,9vw,2.6rem)}
   .grid{grid-template-columns:1fr}
   .p-about,.p-caps,.p-exp,.p-work,.p-method,.p-cred,.p-quote{grid-column:span 1;display:block}
