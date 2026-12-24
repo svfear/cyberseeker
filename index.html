@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2002c4ffe2">
 <link rel="stylesheet" href="fonts.css?v=61d304cc16">
 <link rel="stylesheet" href="v2.css?v=1a51d7537c">
-<link rel="stylesheet" href="v3.css?v=232747d47a">
+<link rel="stylesheet" href="v3.css?v=4dcd9912ae">
 <link rel="stylesheet" href="nav.css?v=35bec05980">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ahmed Mahmoud","alternateName":"svfear","url":"https://svfear.github.io/","jobTitle":"Offensive Security Associate","worksFor":{"@type":"Organization","name":"TrazTech"},"sameAs":["https://github.com/svfear","https://www.linkedin.com/in/ahmed-mahmoud-svfear4036742bb/","https://profile.hackthebox.com/profile/019c50c2-1b66-726c-9c02-517ea6343702","https://pypi.org/project/netprobe-scanner/"],"knowsAbout":["Web application penetration testing","API security testing","Network and infrastructure penetration testing","Active Directory assessment","Attack-path analysis","Android application security","Vulnerability research","Exploitability assessment","Penetration test reporting"]}</script>
 </head>
@@ -77,8 +77,6 @@
       <a href="#experience">Experience</a>
       <a href="#credentials">Credentials</a>
       <a href="#capabilities">Capabilities</a>
-      <a href="#about">About</a>
-      <a href="#method">Methodology</a>
       <a href="#contact">Contact</a>
     </nav>
 
@@ -97,22 +95,13 @@
   <main id="main" class="main">
     <section class="hero" aria-label="Introduction">
       <div class="hero-copy">
-        <p class="hero-k">Offensive security &middot; penetration testing &middot; vulnerability research</p>
         <h1>Ahmed Mahmoud<span class="mk" aria-hidden="true"></span></h1>
         <p class="hero-role">Offensive Security Associate <span>&middot;</span> <a class="hero-aff" target="_blank" rel="noopener noreferrer" href="https://associate.traztech.ca/verify/TT-ASSOC-2026-0051">TrazTech</a></p>
         <p class="hero-lede">I test web applications, networks and Active Directory the way an attacker would, then write up the chain so a team can fix it.</p>
-        <p class="hero-tag">Breaking assumptions. Securing systems.</p>
-        <ul class="hero-proof" aria-label="Evidence">
-          <li><a target="_blank" rel="noopener noreferrer" href="https://associate.traztech.ca/verify/TT-ASSOC-2026-0051"><b>Verify credential</b> &#8599;</a></li>
-          <li><a href="netprobe.html"><b>NetProbe</b> on PyPI</a></li>
-          <li><a href="writeups.html"><b>28/28</b> Android labs</a></li>
-          <li><a target="_blank" rel="noopener noreferrer" href="https://profile.hackthebox.com/profile/019c50c2-1b66-726c-9c02-517ea6343702"><b>HTB Master</b> &#8599;</a></li>
-        </ul>
-        <p class="hero-avail">Open to offensive security roles &middot; remote, hybrid or relocation &middot; Alexandria, EG</p>
+        <p class="hero-avail">Open to work &middot; remote, hybrid or relocation &middot; Alexandria, EG</p>
         <div class="hero-cta">
-          <a class="btn pri" href="unauthenticated-rce-to-root.html">Read the pentest report</a>
-          <a class="btn" href="writeups.html">Read the write-ups</a>
-          <a target="_blank" rel="noopener noreferrer" class="btn" href="resume.pdf?v=b3ac545a02">View CV</a>
+          <a class="btn pri" href="unauthenticated-rce-to-root.html">Report</a>
+          <a target="_blank" rel="noopener noreferrer" class="btn" href="resume.pdf?v=b3ac545a02">CV</a>
         </div>
       </div>
       <div class="hero-art">
@@ -142,7 +131,7 @@
       </div>
     </section>
     <section class="grid" aria-label="Overview">
-      <article class="panel p-work" id="projects">
+      <article class="panel p-work" id="work"><span id="projects"></span>
         <p class="panel-h"><span>Selected work</span><span class="n">01</span></p>
         <div class="work-row">
           <a class="pcard pcard--lead" href="intent-attack-surface-writeup.html">
@@ -213,42 +202,6 @@
             <span class="pcard-sub">One supplied user to domain admin: ACL abuse, an offline-cracked vault, kerberoast and DCSync.</span>
             <em>Read the write-up &rarr;</em>
           </a>
-          <a class="pcard" href="smarthire-htb-writeup.html">
-            <span class="pcard-fig"><svg viewBox="0 0 200 96" role="img" aria-label="SmartHire spec block: MLflow 2.14.1, default credentials admin:password, CVE-2024-37054 pickle deserialization CVSS 8.8, sudo NOPASSWD on mlflowctl.py">
-              <g font-family="monospace" font-size="6.6" fill="#a6a6ad">
-                <text x="6" y="18" fill="#74747d">service</text><text x="66" y="18">mlflow</text>
-                <text x="6" y="32" fill="#74747d">version</text><text x="66" y="32">2.14.1</text>
-                <text x="6" y="46" fill="#74747d">auth</text><text x="66" y="46">admin:password</text>
-                <text x="6" y="60" fill="#74747d">cve</text><text x="66" y="60" fill="#e04a38">CVE-2024-37054</text>
-                <text x="6" y="74" fill="#74747d">cvss</text><text x="66" y="74">8.8</text>
-                <text x="6" y="88" fill="#74747d">sudo</text><text x="66" y="88">mlflowctl.py · NOPASSWD</text>
-              </g>
-              <line x1="6" y1="22" x2="192" y2="22" stroke="#1f1f25" opacity=".5"/>
-              <line x1="6" y1="50" x2="192" y2="50" stroke="#1f1f25" opacity=".5"/>
-              <line x1="6" y1="78" x2="192" y2="78" stroke="#1f1f25" opacity=".5"/>
-            </svg></span>
-            <span class="pcard-k"><span class="chip-d">Web</span><span class="pcard-src">HTB · CVE-2024-37054</span></span>
-            <b>SmartHire</b>
-            <span class="pcard-sub">MLflow 2.14.1 on default credentials, a pickle deserialization CVE, then sudo to root.</span>
-            <em>Read the write-up &rarr;</em>
-          </a>
-          <a class="pcard" href="variatype-htb-writeup.html">
-            <span class="pcard-fig"><svg viewBox="0 0 200 96" role="img" aria-label="Exposed repository: .git directory reachable from the web root, with the commit that removed the credentials still reachable">
-              <g font-family="monospace" font-size="7" fill="#a6a6ad">
-                <text x="6" y="18" fill="#e04a38">.git/</text>
-                <text x="14" y="32" fill="#74747d">objects/</text>
-                <text x="14" y="46" fill="#74747d">logs/HEAD</text>
-                <text x="14" y="60" fill="#74747d">refs/heads/main</text>
-              </g>
-              <line x1="6" y1="70" x2="192" y2="70" stroke="#1f1f25"/>
-              <text x="6" y="84" font-size="6.4" fill="#e04a38" font-family="monospace">removal commit · still reachable</text>
-              <text x="6" y="93" font-size="5.6" fill="#4a4a52" font-family="monospace">portal.variatype.htb</text>
-            </svg></span>
-            <span class="pcard-k"><span class="chip-d">Web</span><span class="pcard-src">HTB · exposed .git</span></span>
-            <b>Variatype</b>
-            <span class="pcard-sub">An exposed .git directory, and the commit that removed the credentials still reachable.</span>
-            <em>Read the write-up &rarr;</em>
-          </a>
         </div>
         <p class="work-foot"><a href="writeups.html">All 14 write-ups &rarr;</a></p>
       </article>
@@ -310,12 +263,20 @@
       <article class="panel p-cred" style="--bg:url('figures/f22-flag.png')" id="credentials">
         <p class="panel-h"><span>Credentials</span><span class="n">03</span></p>
         <p class="panel-sub"><span class="legend">Glyph marks the discipline: web, network, enterprise, mobile, reporting</span></p>
+
         <ul class="cred">
           <li><svg class="cred-g" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="7"/><rect x="4" y="14" width="16" height="7"/><path d="M12 10v4"/></svg><b>Hack The Box</b><span>Master rank, level 61 &middot; 18 machines<br><a class="cred-lk cred-lk-s" target="_blank" rel="noopener noreferrer" href="https://labs.hackthebox.com/achievement/badge/168485/215">Hacker rank on Labs</a>, earned through ownership of active machines and challenges</span></li>
           <li><svg class="cred-g" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="3" width="8" height="18"/><path d="M11 18h2"/></svg><b><a class="cred-lk" href="writeups.html">Hextree</a></b><span>28 Android labs: 11 reversing, 17 intent attack surface</span></li>
           <li><svg class="cred-g" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="4"/><rect x="2" y="16" width="8" height="5"/><rect x="14" y="16" width="8" height="5"/><path d="M12 7v5M6 16v-5h12v5"/></svg><b><a class="cred-lk" target="_blank" rel="noopener noreferrer" href="https://academy.hackthebox.com/achievement/badge/2edb4795-49fc-11f1-82d1-bea50ffe6cb4">HTB Penetration Tester (CPTS) path</a></b><span>Path completed &middot; exam not yet sat</span></li>
           <li><svg class="cred-g" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="4"/><rect x="2" y="16" width="8" height="5"/><rect x="14" y="16" width="8" height="5"/><path d="M12 7v5M6 16v-5h12v5"/></svg><b>HTB CWES path</b><span>Path completed &middot; exam not yet sat</span></li>
           <li><svg class="cred-g" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="3" width="8" height="18"/><path d="M11 18h2"/></svg><b><a class="cred-lk" target="_blank" rel="noopener noreferrer" href="https://academy.hackthebox.com/achievement/badge/e5cb67c8-f822-11f1-8591-0affe7dfeb45">Android Fundamentals</a></b><span>HTB module, completed 15 Dec 2026</span></li>
+        </ul>
+
+        <details class="cred-more">
+
+          <summary>Show all 18 credentials</summary>
+
+          <ul class="cred">
           <li><svg class="cred-g" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="4"/><rect x="2" y="16" width="8" height="5"/><rect x="14" y="16" width="8" height="5"/><path d="M12 7v5M6 16v-5h12v5"/></svg><b><a class="cred-lk" target="_blank" rel="noopener noreferrer" href="https://academy.hackthebox.com/achievement/badge/2ecff830-49fc-11f1-82d1-bea50ffe6cb4">Attacking Enterprise Networks</a></b><span>HTB module, completed 7 May 2026</span></li>
           <li><svg class="cred-g" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="4"/><rect x="2" y="16" width="8" height="5"/><rect x="14" y="16" width="8" height="5"/><path d="M12 7v5M6 16v-5h12v5"/></svg><b><a class="cred-lk" target="_blank" rel="noopener noreferrer" href="https://academy.hackthebox.com/achievement/badge/a4d42e8c-45f6-11f1-9254-bea50ffe6cb4">Active Directory Enumeration &amp; Attacks</a></b><span>HTB module, completed 2 May 2026</span></li>
 <li><svg class="cred-g" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="4"/><rect x="2" y="16" width="8" height="5"/><rect x="14" y="16" width="8" height="5"/><path d="M12 7v5M6 16v-5h12v5"/></svg><b><a class="cred-lk" target="_blank" rel="noopener noreferrer" href="https://academy.hackthebox.com/achievement/badge/74399445-49f7-11f1-82d1-bea50ffe6cb4">Windows Privilege Escalation</a></b><span>HTB module, completed 7 May 2026</span></li>
@@ -329,7 +290,9 @@
           <li><svg class="cred-g" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><b>Re-Testing</b><span>TryHackMe module</span></li>
           <li><svg class="cred-g" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><b>Writing Pentest Reports</b><span>TryHackMe module</span></li>
           <li><svg class="cred-g" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><b><a class="cred-lk" target="_blank" rel="noopener noreferrer" href="https://academy.hackthebox.com/achievement/badge/4c130e2f-49fa-11f1-82d1-bea50ffe6cb4">Documentation &amp; Reporting</a></b><span>HTB module, completed 7 May 2026</span></li>
-</ul>
+          </ul>
+
+        </details>
         <p class="cred-foot"><a target="_blank" rel="noopener noreferrer" href="https://profile.hackthebox.com/profile/019c50c2-1b66-726c-9c02-517ea6343702">HTB profile &rarr;</a></p>
       </article>
       <article class="panel p-caps" style="--bg:url('figures/netprobe-run.png')" id="capabilities">
@@ -358,28 +321,16 @@
           </li>
 </ul>
       </article>
-      <article class="panel p-about" style="--bg:url('figures/f22-app.png')" id="about">
-        <p class="panel-h"><span>About</span><span class="n">05</span></p>
-        <p>I'm an offensive security practitioner with professional experience in web and mobile vulnerability research, exploitability validation and security lab development. I focus on web applications, network infrastructure and Active Directory security, with additional Android reverse-engineering experience and Python security tooling, and I document findings with reproducible evidence, impact analysis and actionable remediation.</p>
-        <p>The habit behind the work is the same everywhere: read what the system declares about itself, find the boundary nobody checked, and prove the path rather than the theory.</p>
-        <p class="panel-facts"><span><b>18</b> HTB machines</span><span><b>Master</b> rank</span><span><b>28</b> Android labs</span><span><b>14</b> write-ups</span><span><b>142</b> tests in NetProbe</span><span><b>A2</b> German, working toward B1</span><span><b>Since 2023</b> bug bounty on Intigriti</span></p>
-      </article>
-      <article class="panel p-method" style="--bg:url('figures/f11-success.png')" id="method">
-        <p class="panel-h"><span>Methodology</span><span class="n">06</span></p>
-        <ol class="method">
-          <li><span class="n">01</span><b>Scope and authorization</b><em>Targets, rules of engagement and limits agreed before anything is sent.</em></li>
-          <li><span class="n">02</span><b>Enumeration</b><em>Ports, services, hosts and identities, mapped before they are touched.</em></li>
-          <li><span class="n">03</span><b>Surface analysis</b><em>What the system declares about itself, and which of it is reachable.</em></li>
-          <li><span class="n">04</span><b>Validation</b><em>Each finding proven, with the failed attempts kept in the record.</em></li>
-          <li><span class="n">05</span><b>Reporting</b><em>Severity, impact and remediation, with reproducible steps.</em></li>
-          <li><span class="n">06</span><b>Retesting</b><em>The fix checked against the same path that found the issue.</em></li>
-        </ol>
-      </article>
       <article class="panel p-quote" id="contact">
-        <p class="panel-h"><span>Contact</span><span class="n">07</span></p>
-        <p class="ask">Hiring for offensive security? I'm available for scoped engagement work as an independent consultant through the TrazTech associate network.</p>
-        <p class="quote-note">Every claim here that can be checked is linked: a write-up, a repository, or a credential the issuer verifies.</p>
-        <p class="quote-note">Open to penetration testing, red team and vulnerability research roles. Remote, hybrid or relocation, from Alexandria, Egypt. English C1, German A2.</p>
+        <p class="panel-h"><span>Contact</span><span class="n">05</span></p>
+        <div class="quote-body">
+          <p class="ask">Hiring for offensive security? I'm available for scoped engagement work as an independent consultant through the TrazTech associate network.</p>
+          <p>I'm an offensive security practitioner with professional experience in web and mobile vulnerability research, exploitability validation and security lab development. I focus on web applications, network infrastructure and Active Directory security, with additional Android reverse-engineering experience and Python security tooling, and I document findings with reproducible evidence, impact analysis and actionable remediation.</p>
+          <p>The habit behind the work is the same everywhere: read what the system declares about itself, find the boundary nobody checked, and prove the path rather than the theory.</p>
+          <p class="quote-note">Every claim here that can be checked is linked: a write-up, a repository, or a credential the issuer verifies.</p>
+          <p class="quote-note">Open to penetration testing, red team and vulnerability research roles. Remote, hybrid or relocation, from Alexandria, Egypt. English C1, German A2.</p>
+          <p class="panel-facts"><span><b>18</b> HTB machines</span><span><b>Master</b> rank</span><span><b>28</b> Android labs</span><span><b>14</b> write-ups</span><span><b>142</b> tests in NetProbe</span><span><b>A2</b> German, working toward B1</span><span><b>Since 2023</b> bug bounty on Intigriti</span></p>
+        </div>
         <div class="quote-cta">
           <a class="btn pri" href="mailto:ahmedmahmou5577@gmail.com?subject=Offensive%20security%20role">Email me</a>
           <a target="_blank" rel="noopener noreferrer" class="btn" href="resume.pdf?v=b3ac545a02">View CV</a>
