@@ -34,7 +34,6 @@ BASE = "https://svfear.github.io/"
 # never in the sitemap
 EXCLUDED = {
     "404.html",                      # error page
-    "index-classic.html",            # superseded home page, nothing links to it
     "googlef2ba1d353c991d65.html",   # Search Console verification file, plain text
 }
 
